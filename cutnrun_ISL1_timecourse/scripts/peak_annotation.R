@@ -2,7 +2,8 @@
 # Inputs: <homer annotation dir>/{D15,D18,D22,genome_random}.annotatePeaks.txt (step 10c),
 #   <out dir>/{set}.repeats.tsv (window centre in RepeatMasker; peak, name, family, class).
 # Output in <out dir>: peaks.tsv (set, peak, HOMER annotation, repeat name / family / class, class),
-#   summary.tsv (set, class, n, pct), peak_annotation.pdf (peak counts per day | % per day and random genome windows).
+#   summary.tsv (set, class, n, pct), peak_annotation.pdf (horizontal stacked bars, D15 / D18 / D22: peak counts | % of peaks; the random genome
+#   windows are in summary.tsv only).
 #   Rscript peak_annotation.R <homer annotation dir> <out dir>
 suppressPackageStartupMessages({ library(data.table); library(ggplot2) })
 a <- commandArgs(TRUE); A <- a[1]; O <- a[2]
@@ -32,21 +33,27 @@ setorder(s[, `:=`(o1 = match(set, names(SETS)), o2 = match(class, CLS))], o1, o2
 fwrite(s[, .(set, class, n = N, pct = round(pct, 2))], file.path(O, "summary.tsv"), sep = "\t")
 print(dcast(s, class ~ set, value.var = "N")[match(CLS, class)])
 
-s[, `:=`(setl = factor(SETS[set], levels = SETS), class = factor(class, levels = rev(CLS)))]
+s[, class := factor(class, levels = rev(CLS))]
+d <- s[set != "genome_random"]; d[, setl := factor(set, levels = rev(c("D15", "D18", "D22")))]
 th <- theme_classic(base_size = 7, base_family = "Arial") +
-  theme(axis.text = element_text(colour = "black"), legend.key.size = unit(0.3, "cm"), plot.title = element_text(size = 7))
-g1 <- ggplot(s[set != "genome_random"], aes(setl, N, fill = class)) + geom_col(width = 0.7, colour = NA) +
+  theme(axis.text = element_text(colour = "black"), legend.key.size = unit(0.25, "cm"), legend.position = "bottom",
+        legend.margin = margin(0, 0, 0, 0))
+g1 <- ggplot(d, aes(N, setl, fill = class)) + geom_col(width = 0.7, colour = NA) +
   scale_fill_manual(values = COL, breaks = CLS, name = NULL) +
-  scale_y_continuous(expand = expansion(c(0, 0.03)), labels = scales::comma) +
-  labs(x = NULL, y = "Consensus peaks", title = "Peaks") + th
-g2 <- ggplot(s, aes(setl, pct, fill = class)) + geom_col(width = 0.7, colour = NA) +
+  scale_x_continuous(expand = expansion(c(0, 0.03)), labels = scales::comma) +
+  labs(x = "Consensus peaks", y = NULL) + th
+g2 <- ggplot(d, aes(pct, setl, fill = class)) + geom_col(width = 0.7, colour = NA) +
   scale_fill_manual(values = COL, breaks = CLS, name = NULL) +
-  scale_y_continuous(expand = expansion(c(0, 0)), limits = c(0, 100.01)) +
-  labs(x = NULL, y = "% of peaks / windows", title = "Fraction") + th
+  scale_x_continuous(expand = expansion(c(0, 0)), limits = c(0, 100.01), breaks = seq(0, 100, 25)) +
+  labs(x = "% of peaks", y = NULL) + th + theme(axis.text.y = element_blank(), plot.margin = margin(5.5, 9, 5.5, 5.5))
 f <- file.path(O, "peak_annotation.pdf")
-cairo_pdf(f, width = 4.2, height = 2.1, family = "Arial")
-grid::grid.newpage(); lay <- grid::grid.layout(1, 2, widths = grid::unit(c(1.75, 2.45), "in"))
+cairo_pdf(f, width = 4.2, height = 1.35, family = "Arial")
+grid::grid.newpage()
+lay <- grid::grid.layout(2, 2, widths = grid::unit(c(2.2, 2.0), "in"), heights = grid::unit(c(1.15, 0.2), "in"))
 grid::pushViewport(grid::viewport(layout = lay))
-print(g1 + theme(legend.position = "none"), vp = grid::viewport(layout.pos.col = 1))
-print(g2, vp = grid::viewport(layout.pos.col = 2))
+print(g1 + theme(legend.position = "none"), vp = grid::viewport(layout.pos.row = 1, layout.pos.col = 1))
+print(g2 + theme(legend.position = "none"), vp = grid::viewport(layout.pos.row = 1, layout.pos.col = 2))
+leg <- ggplotGrob(g1 + guides(fill = guide_legend(nrow = 1, reverse = FALSE)))
+k <- which(grepl("guide-box", leg$layout$name) & !sapply(leg$grobs, inherits, "zeroGrob")); leg <- leg$grobs[[k[1]]]
+grid::pushViewport(grid::viewport(layout.pos.row = 2, layout.pos.col = 1:2)); grid::grid.draw(leg); grid::popViewport()
 invisible(dev.off()); cat("wrote", f, "\n")
