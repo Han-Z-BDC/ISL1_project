@@ -16,7 +16,7 @@
 #                            reports/labels/D22/sct_umaps.csv.gz and cells_all.csv.gz); high-resolution cores
 #                            png/umap_{beta,EC}_score_{ctr,KO}.png (6 cm at 600 dpi, panel only)
 # Usage (from scRNAseq/): Rscript analysis/scripts/fig_ec_beta.R
-suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(ggrepel) })
+suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(ggrepel); library(grid) })
 PLOT <- file.path(Sys.getenv("PLOT_DIR", "plot/D22D40"), "ec_beta"); dir.create(PLOT, showWarnings = FALSE, recursive = TRUE)
 D <- "reports/ec_beta_D22"
 pal <- fread("study_config/annotation/label_colours.tsv"); pal <- setNames(pal$colour, pal$label)
@@ -27,7 +27,8 @@ GCOL <- c(ctr_EC1 = pal[["SC_EC1"]], KO_EC1 = pal[["SC_EC1"]], ctr_EC2 = pal[["S
           ctr_beta = pal[["SC_beta"]])
 GALPHA <- c(ctr_EC1 = 0.9, KO_EC1 = 0.35, ctr_EC2 = 0.9, KO_EC2 = 0.35, ctr_beta = 0.9)
 # quadrant plot genes (user, 2026-11-23: show only these, coloured by their category)
-MARK <- c("PDX1", "G6PC2", "IAPP", "PCSK1", "MAFA", "ERO1B", "TPH1", "SLC18A1", "FEV", "LMX1A", "DDC")
+MARK <- c("PDX1", "G6PC2", "IAPP", "PCSK1", "MAFA", "ERO1B", "TPH1", "SLC18A1", "FEV", "LMX1A", "DDC",
+          "SLC30A8", "GJD2", "TTR")   # + INS below (user, 2026-11-29)
 base <- theme_classic(base_size = 8) + theme(strip.background = element_blank(), strip.text = element_text(face = "bold"),
                                              plot.title = element_text(face = "bold"))
 
@@ -39,30 +40,56 @@ q[, quadrant := factor(quadrant, levels = names(QCOL))]
 q[, panel := factor(sprintf("%s: shift toward beta %.2f, Spearman %.2f (%s axis genes)", ec, sh$slope[match(ec, sh$ec)],
                             sh$spearman[match(ec, sh$ec)], format(sh$axis_genes[match(ec, sh$ec)], big.mark = ",")))]
 # all axis genes coloured by quadrant; the selected genes (MARK) larger, outlined and labelled (user, 2026-11-23)
+# + SLC30A8, GJD2, TTR and INS (user, 2026-11-29). INS is not an axis gene (left out of the axis and the shift fit
+# because of ambient INS), so it is added as a labelled point only, from de_wide.csv with the same KO call
 qm <- q[gene %in% MARK]
+w_ins <- fread(file.path(D, "de_wide.csv"))[gene == "INS"]
+ins <- rbindlist(lapply(c("EC1", "EC2"), function(k) {
+  x <- w_ins[[paste0("lfc_ctr_beta_vs_ctr_", k)]]; y <- w_ins[[sprintf("lfc_KO_%s_vs_ctr_%s", k, k)]]
+  f <- w_ins[[sprintf("FDR_KO_%s_vs_ctr_%s", k, k)]]; cl <- f < 0.05 & abs(y) >= 0.5
+  data.table(ec = k, gene = "INS", beta_vs_EC = x, KO_vs_ctr_EC = y, FDR_KO = f, called = cl,
+             quadrant = fifelse(!cl, "not changed in KO", fifelse(x > 0, fifelse(y > 0, "beta-high, up in KO EC",
+               "beta-high, down in KO EC (check ambient)"), fifelse(y < 0, "EC-high, down in KO EC", "EC-high, up in KO EC"))))
+}))
+ins[, quadrant := factor(quadrant, levels = names(QCOL))]
+ins[, panel := q$panel[match(ec, q$ec)]]
+qm <- rbind(qm, ins[, names(qm), with = FALSE])
 miss <- lapply(c("EC1", "EC2"), function(k) setdiff(MARK, qm[ec == k, gene]))
 cat("quadrant genes not on the axis: EC1", miss[[1]], "| EC2", miss[[2]], "\n")
+# panel titles on two lines (small panels): EC type + axis genes, then fitted shift and Spearman r
+q[, panel := factor(sprintf("%s (%s genes)\nshift %.2f, r = %.2f", ec, format(sh$axis_genes[match(ec, sh$ec)], big.mark = ","),
+                            sh$slope[match(ec, sh$ec)], sh$spearman[match(ec, sh$ec)]))]
+qm[, panel := q$panel[match(ec, q$ec)]]
 setorder(q, -quadrant)
+# size (user, 2026-11-29): each panel 80 x 80 pt, then "too busy, how about 120pt x 120pt"; axis titles 8 pt, gene labels 8 pt; legend and notes outside the panels
+PANEL_PT <- 120
 p <- ggplot(q, aes(beta_vs_EC, KO_vs_ctr_EC)) +
-  geom_hline(yintercept = 0, linewidth = 0.3, colour = "grey50") + geom_vline(xintercept = 0, linewidth = 0.3, colour = "grey50") +
-  geom_abline(slope = 1, intercept = 0, linetype = "dotted", linewidth = 0.35) +
+  geom_hline(yintercept = 0, linewidth = 0.25, colour = "grey50") + geom_vline(xintercept = 0, linewidth = 0.25, colour = "grey50") +
+  geom_abline(slope = 1, intercept = 0, linetype = "dotted", linewidth = 0.3) +
   geom_point(aes(colour = quadrant), size = 0.7, stroke = 0) +
   geom_abline(data = q[, .(slope = sh$slope[match(ec[1], sh$ec)]), by = panel], aes(slope = slope, intercept = 0),
-              colour = "black", linewidth = 0.5) +
-  geom_point(data = qm, aes(fill = quadrant), shape = 21, size = 2.4, colour = "black", stroke = 0.4, show.legend = FALSE) +
-  geom_text_repel(data = qm, aes(label = gene), size = 2.4, segment.size = 0.25, min.segment.length = 0,
-                  box.padding = 0.4, max.overlaps = Inf, seed = 1) +
+              colour = "black", linewidth = 0.4) +
+  geom_point(data = qm, aes(fill = quadrant), shape = 21, size = 1.3, colour = "black", stroke = 0.3, show.legend = FALSE) +
+  geom_text_repel(data = qm, aes(label = gene), size = 8 / .pt, segment.size = 0.2, min.segment.length = 0,
+                  box.padding = 0.12, point.padding = 0.08, force = 8, force_pull = 0.3, max.time = 5, max.iter = 1e5, max.overlaps = Inf, seed = 3) +
   facet_wrap(~panel, nrow = 1) +
   scale_colour_manual(values = QCOL, name = NULL, drop = FALSE) +
   scale_fill_manual(values = QCOL, drop = FALSE) +
-  guides(colour = guide_legend(override.aes = list(size = 2.2), nrow = 2)) +
-  labs(x = "log2FC control beta vs control EC", y = "log2FC ISL1 KO EC vs control EC",
-       title = "D22: are KO EC shifted toward beta?",
-       subtitle = paste0("beta-axis genes (control beta vs control EC, FDR < 0.05, |log2FC| >= 1, INS left out); colour = KO call ",
-                         "(FDR < 0.05, |log2FC| >= 0.5); large outlined = selected identity genes\n",
-                         "solid = fitted shift (0 = like control EC, 1 = like beta); dotted = y = x (fully beta-like)")) +
-  base + theme(legend.position = "bottom")
-ggsave(file.path(PLOT, "ec_beta_quadrant.pdf"), p, width = 9, height = 5, useDingbats = FALSE)
+  guides(colour = guide_legend(override.aes = list(size = 2), ncol = 1)) +
+  labs(x = "log2FC control beta vs control EC", y = "log2FC ISL1 KO EC\nvs control EC",
+       caption = paste0("Points: beta-axis genes (control beta vs control EC, FDR < 0.05, |log2FC| >= 1; INS not an axis gene,\n",
+                        "shown as a labelled point only). Colour: KO call (FDR < 0.05, |log2FC| >= 0.5).\n",
+                        "Solid: fitted shift (0 = like control EC, 1 = like beta); dotted: y = x.")) +
+  base + theme(axis.title = element_text(size = 8), axis.text = element_text(size = 6), strip.text = element_text(size = 7),
+               legend.position = "right", legend.text = element_text(size = 6), legend.key.size = unit(0.25, "cm"),
+               plot.caption = element_text(size = 5.5, hjust = 0), plot.caption.position = "plot",
+               panel.spacing = unit(8, "pt"))
+g <- ggplotGrob(p); pp <- g$layout[grepl("^panel", g$layout$name), ]
+for (i in unique(pp$l)) g$widths[i] <- unit(PANEL_PT, "pt")
+for (i in unique(pp$t)) g$heights[i] <- unit(PANEL_PT, "pt")
+w <- convertWidth(sum(g$widths), "in", valueOnly = TRUE); h <- convertHeight(sum(g$heights), "in", valueOnly = TRUE)
+pdf(file.path(PLOT, "ec_beta_quadrant.pdf"), width = w, height = h, useDingbats = FALSE, bg = "white"); grid.draw(g)
+invisible(dev.off()); cat(sprintf("ec_beta_quadrant.pdf: %.2f x %.2f in, panels %d x %d pt\n", w, h, PANEL_PT, PANEL_PT))
 
 # 2. scores
 x <- fread(cmd = "gzcat reports/ec_beta_D22/cells.csv.gz")
@@ -184,14 +211,25 @@ for (sc_ in names(SCORE_SCALE)) {
 }
 } else cat("cells_all.csv.gz not there yet: score UMAPs skipped\n")
 
-# 6. identity-gene heatmap (user, 2026-11-23): curated beta and EC identity genes; left = group means of the 7.1m
-#    pseudobulks (TMM logCPM, >= 20 cells, scaled per gene across the 5 groups); right = log2FC KO EC vs control EC
-#    from the 7.1o model, * = FDR < 0.05 and |log2FC| >= 0.5. INS kept here (ambient INS in control samples: its
-#    control EC level is partly background)
-suppressPackageStartupMessages(library(edgeR))
-ID_GENES <- list(beta = c("INS", "ISL1", "PDX1", "NKX6-1", "MAFA", "MAFB", "NKX2-2", "NEUROD1", "PAX6", "IAPP", "G6PC2",
-                          "HADH", "PCSK1", "ERO1B", "GCK", "ABCC8", "SLC30A8", "ADCYAP1"),
-                 EC = c("TPH1", "SLC18A1", "DDC", "FEV", "LMX1A", "TAC1", "ADRA2A", "CHGA"))
+# 6. identity-gene heatmap (user, 2026-11-23; main-figure version 2026-11-29): curated beta and EC identity genes;
+#    left = group means of the 7.1m pseudobulks (TMM logCPM, >= 20 cells, scaled per gene across the 5 groups); right =
+#    log2FC KO EC vs control EC from the 7.1o model, * = FDR < 0.05 and |log2FC| >= 0.5.
+#    Genes (user, 2026-11-29): beta block without ISL1 (KO allele still detected), NKX2-2 / NEUROD1 / PAX6 / MAFB
+#    (pan-endocrine or not beta-specific), ADCYAP1 (higher in EC) and NKX6-1 (TMM logCPM 7.2-7.4 in control EC vs 6.6 in
+#    control beta, both replicates: real, so not a beta-vs-EC discriminator here); + GJD2 as in the quadrant plot; EC
+#    block without CHGA (pan-endocrine). INS kept (ambient INS in control samples: its control EC level is partly background).
+#    Size (user, 2026-11-29): group-mean grid 100 pt wide, 8 pt per gene row, gene names and legends 8 pt, other text 10 pt
+suppressPackageStartupMessages({ library(edgeR); library(patchwork) })
+ID_GENES <- list(beta = c("INS", "PDX1", "MAFA", "IAPP", "G6PC2", "GCK", "HADH", "PCSK1", "ERO1B", "ABCC8", "SLC30A8", "GJD2"),
+                 EC = c("TPH1", "SLC18A1", "DDC", "FEV", "LMX1A", "TAC1", "ADRA2A"))
+SETLAB <- c(beta = "\u03b2", EC = "EC")   # short block labels: the 80 pt grid leaves ~30 pt for the EC block
+HLAB <- c(ctr_EC1 = "Ctrl EC1", KO_EC1 = "KO EC1", ctr_EC2 = "Ctrl EC2", KO_EC2 = "KO EC2", ctr_beta = "Ctrl \u03b2")
+# then (2026-11-29) "smaller, I want 80pt x 80pt": the grid is 80 x 80 pt, so a gene row is ~4 pt; gene names shrink to
+# the row height (8 pt names cannot fit) and the log2FC cells show the * only (no room for the numbers)
+GRID_W <- 80; GRID_H <- 100   # then "80 (W) x 100 (H)", block labels dropped (blocks kept apart by a gap)
+# then "gene name at 8pt and keep the heatmap height at 80pt, others don't count in the size"; 80 pt height overlaps
+# the 8 pt names (19 rows), so the user chose 80 (W) x 155 (H) pt (~8 pt per gene)
+GRID_W <- as.numeric(Sys.getenv("HM_W", 80)); GRID_H <- as.numeric(Sys.getenv("HM_H", 155))
 cnt <- fread("reports/ec_similarity/pb_counts_D22.csv.gz"); gn <- cnt[[1]]; cm2 <- as.matrix(cnt[, -1]); rownames(cm2) <- gn
 ps <- fread("reports/ec_similarity/pb_samples_D22.csv")[match(colnames(cm2), pb)]
 ps[, grp := paste(genotype, sub("^SC_", "", label), sep = "_")]
@@ -200,33 +238,44 @@ lc <- cpm(calcNormFactors(DGEList(cm2[, k2])), log = TRUE, prior.count = 2)
 gm <- sapply(GROUPS, function(g) rowMeans(lc[, ps$grp[k2] == g, drop = FALSE]))
 hg <- data.table(gene = unlist(ID_GENES), set = rep(names(ID_GENES), lengths(ID_GENES)))
 hg <- hg[gene %in% rownames(gm)]
+nr <- nrow(hg); ROW_PT <- (GRID_H - 3) / nr; GENE_PT <- 8
 z <- gm[hg$gene, ]; z <- (z - rowMeans(z)) / apply(z, 1, sd)
-hz <- as.data.table(z, keep.rownames = "gene")
-hz <- melt(hz, id.vars = "gene", variable.name = "group", value.name = "z")
-hz[, group := factor(group, levels = GROUPS, labels = GLAB[GROUPS])]
-hz[, gene := factor(gene, levels = rev(hg$gene))]
+hz <- melt(as.data.table(z, keep.rownames = "gene"), id.vars = "gene", variable.name = "group", value.name = "z")
+hz[, group := factor(group, levels = GROUPS, labels = HLAB[GROUPS])]
 w <- fread(file.path(D, "de_wide.csv"))
-fc <- rbindlist(lapply(c("EC1", "EC2"), function(k) w[gene %in% hg$gene, .(gene, col = sprintf("KO vs control %s", k),
+fc <- rbindlist(lapply(c("EC1", "EC2"), function(k) w[gene %in% hg$gene, .(gene, col = k,
   lfc = get(sprintf("lfc_KO_%s_vs_ctr_%s", k, k)), FDR = get(sprintf("FDR_KO_%s_vs_ctr_%s", k, k)))]))
 fc[, star := fifelse(FDR < 0.05 & abs(lfc) >= 0.5, "*", "")]
-fc[, gene := factor(gene, levels = rev(hg$gene))]
-nb <- sum(hg$set == "beta")
-th <- theme_classic(base_size = 8) + theme(axis.line = element_blank(), axis.ticks = element_blank(),
-  axis.text.x = element_text(angle = 40, hjust = 1), plot.title = element_text(face = "bold"), legend.key.width = unit(0.25, "cm"))
+for (d in list(hz, fc)) {
+  d[, set := factor(SETLAB[hg$set[match(gene, hg$gene)]], SETLAB)]
+  d[, gene := factor(gene, levels = rev(hg$gene))]
+}
+th <- theme_classic(base_size = 10) + theme(axis.line = element_blank(), axis.ticks = element_blank(),
+  axis.text.y = element_text(size = GENE_PT, colour = "black"), axis.text.x = element_text(size = 10, colour = "black", angle = 90,
+  hjust = 1, vjust = 0.5), plot.title = element_text(size = 10, face = "bold", hjust = 0.5),
+  legend.title = element_text(size = 8), legend.text = element_text(size = 8), legend.key.width = unit(9, "pt"),
+  legend.key.height = unit(5, "pt"), legend.position = "bottom", legend.title.position = "top", legend.margin = margin(0, 4, 0, 4), strip.background = element_blank(), strip.text = element_blank(),
+  strip.placement = "outside", panel.spacing.y = unit(3, "pt"))
 p1 <- ggplot(hz, aes(group, gene, fill = z)) + geom_tile(colour = "white", linewidth = 0.3) +
-  geom_hline(yintercept = length(hg$gene) - nb + 0.5, linewidth = 0.5) +
+  facet_grid(set ~ ., scales = "free_y", space = "free_y", switch = "y") +
   scale_fill_gradient2(low = "#2166ac", mid = "white", high = "#b2182b", limits = c(-2, 2), oob = scales::squish,
-                       name = "scaled\nlogCPM") +
-  labs(x = NULL, y = NULL, title = "Group means (pseudobulk)") + th
+                       breaks = c(-2, 0, 2), name = "scaled logCPM") +
+  scale_x_discrete(expand = c(0, 0)) + scale_y_discrete(expand = c(0, 0)) +
+  labs(x = NULL, y = NULL, title = "Group mean") + th
 p2 <- ggplot(fc, aes(col, gene, fill = lfc)) + geom_tile(colour = "white", linewidth = 0.3) +
-  geom_text(aes(label = sprintf("%.1f%s", lfc, star)), size = 2) +
-  geom_hline(yintercept = length(hg$gene) - nb + 0.5, linewidth = 0.5) +
+  geom_text(aes(label = star), size = 7 / .pt, vjust = 0.75) +
+  facet_grid(set ~ ., scales = "free_y", space = "free_y") +
   scale_fill_gradient2(low = "#4d9221", mid = "white", high = "#c51b7d", limits = c(-3, 3), oob = scales::squish,
-                       name = "log2FC\nKO - ctr") +
-  labs(x = NULL, y = NULL, title = "KO EC vs control EC") + th + theme(axis.text.y = element_blank())
-suppressPackageStartupMessages(library(patchwork))
-ggsave(file.path(PLOT, "ec_beta_identity_heatmap.pdf"), p1 + p2 + plot_layout(widths = c(5, 2)),
-       width = 6.6, height = 0.15 * nrow(hg) + 1.6, useDingbats = FALSE)
+                       breaks = c(-3, 0, 3), name = "log2FC KO vs ctrl") +
+  scale_x_discrete(expand = c(0, 0)) + scale_y_discrete(expand = c(0, 0)) +
+  labs(x = NULL, y = NULL, title = "KO vs ctrl") + th + theme(axis.text.y = element_blank(), strip.text = element_blank())
+hp <- p1 + p2 + plot_layout(widths = unit(c(GRID_W, 2 * GRID_W / length(GROUPS)), "pt"),
+                            heights = unit(GRID_H, "pt"), guides = "collect") & theme(legend.position = "bottom")
+gh <- patchwork::patchworkGrob(hp)
+hw <- convertWidth(sum(gh$widths), "in", valueOnly = TRUE) + 0.1; hh <- convertHeight(sum(gh$heights), "in", valueOnly = TRUE) + 0.1
+cairo_pdf(file.path(PLOT, "ec_beta_identity_heatmap.pdf"), width = hw, height = hh, bg = "white")   # cairo: the beta symbol
+grid.draw(gh); invisible(dev.off())
+cat(sprintf("ec_beta_identity_heatmap.pdf: %.2f x %.2f in; grid %d x %d pt, gene names %.1f pt\n", hw, hh, GRID_W, GRID_H, GENE_PT))
 cat("identity genes not in the tested set:", setdiff(unlist(ID_GENES), hg$gene), "\n")
 # 7. enrichment of the EC1 quadrant categories (user, 2026-11-23; 7.1o_ec_beta_enrich.R): GO BP / MF / CC, KEGG Medicus,
 #    KEGG Legacy, Reactome, WikiPathways and Hallmark (MSigDB) in one plot; rows = top 5 terms (padj < 0.05) per

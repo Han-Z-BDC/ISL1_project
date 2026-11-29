@@ -764,6 +764,28 @@ Cells kept after 1.3: 46,477 (per-sample table from `analysis/scripts/1.4_qc_cel
       quadrant counts are adhesion / developmental / ECM / cilium / synaptic genes. The ECM / EMT / adhesion part may
       partly be contaminating mesenchymal RNA in the control samples; the cilium genes look like a control EC1 feature
       lost in KO.
+  - Identity markers among the coloured quadrant genes (user, 2026-11-29: "Any genes within those are beta, alpha or EC
+    marker/identity genes"; both a curated list and markers from our own cells; `ec_beta_quadrant_markers.R`, run on
+    Alpine in the single.cell env for edgeR; outputs `quadrant_identity_genes.csv`, `quadrant_identity_summary.csv`,
+    `data_markers_D22.csv` in `ec_beta_D22/`). Data markers: D22 control endocrine pseudobulks (beta, alpha, EC1, EC2,
+    delta, GHRL+, ENP; >= 20 cells), edgeR QL ~ type + replicate, up (log2FC >= 1, FDR < 0.05) against every other
+    endocrine type (EC: EC1 or EC2 against all non-EC types): beta 77, alpha 55, EC 343 (broad).
+    - The core identity genes are not called in KO EC (INS, PDX1, NKX6-1, IAPP, G6PC2; TPH1, SLC18A1, DDC, FEV, LMX1A;
+      GCG, ARX); MAFA (EC1, -1.6) is the exception, in the ambient-prone beta-high down group. Beta-high up in KO EC
+      holds only minor beta genes (EC1 SLC30A8, FIRRE, CHRNA5, LIPC; EC2 DLK1, GJD2, CD9, PCP4, PRR16) and alpha / L-cell
+      genes (PYY, TTR, C2CD4A); most beta markers sit in beta-high down (22 EC1 / 27 EC2: HADH, ERO1B, ENTPD3, SKOR2...);
+      EC markers change both ways (EC1 16 down incl. NTS, 35 up incl. ADRA2A); ISL1 is up in both (KO allele detected).
+  - Quadrant plot redrawn (user, 2026-11-29): + SLC30A8, GJD2, TTR and INS labelled (INS is not an axis gene: a labelled
+    point only, from de_wide.csv with the same KO call, not in the shift fit); panels 120 x 120 pt (80 pt too busy),
+    axis titles and gene labels 8 pt, background dots 0.7; two-line panel titles, legend right, notes as a caption.
+  - Identity heatmap, main-figure version (user, 2026-11-29: heatmap over the quadrant plot for the main figure, quadrant
+    plot to the supplement). Genes: beta INS, PDX1, MAFA, IAPP, G6PC2, GCK, HADH, PCSK1, ERO1B, ABCC8, SLC30A8, GJD2;
+    EC TPH1, SLC18A1, DDC, FEV, LMX1A, TAC1, ADRA2A. Dropped: ISL1 (KO allele), MAFB / NKX2-2 / NEUROD1 / PAX6 / CHGA
+    (pan-endocrine or not beta-specific), ADCYAP1 (higher in EC) and NKX6-1 (checked: TMM log2CPM 7.39 / 7.20 in control
+    EC1 / EC2 vs 6.58 in control beta, both replicates and raw counts agree; real in these SC-EC, so no discriminator).
+    Group-mean grid 80 (W) x 155 (H) pt (80 x 80 overlapped the 8 pt names), gene names and legends 8 pt, other text
+    10 pt, no block labels (gap only), log2FC cells show * only; cairo_pdf for the beta symbol. edgeR installed in the
+    local R (Bioconductor) for the TMM logCPM.
 
 - D15 endocrine UMAP dot size (user, 2026-11-23: "make the dots a bit larger, the cell number is low, and look too
   sparse"): `fig_umap_labels.R` uses point size 1.1 for `D15_endocrine` (was 0.6, still used for D22 / D40);
