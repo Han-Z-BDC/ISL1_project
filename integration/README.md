@@ -68,6 +68,7 @@ Run on Alpine from this folder with `sbatch`; outputs in `results/` (not in git)
 | 10 Pre-specified beta − alpha binding contrast | `scripts/10_beta_alpha_contrast.sb` (acpu, 1 CPU, 3 GB; `MODE=dry_run` now, `primary` for the unified time course) | `results/10_beta_alpha_contrast/`: `sets.tsv`, `set_sites.tsv`, `library_values.tsv`, `contrasts.tsv`, `site_level.tsv` |
 | 11 Direct-activated and direct-repressed genes with a stage-specific KO effect | `scripts/11_direct_stage.sb` (acpu, 2 CPUs, 7 GB; needs step 02; runs `11_direct_stage.R` for each label) | `results/11_activated_stage/`, `results/11_repressed_stage/`: `genes.tsv` (per gene of the label: pattern, LRT_interaction padj, scaled profile, clusters k2-k8, group: the k = 4 cluster or constant), `elbow.tsv`, `centers.tsv`, `patterns.tsv`, `groups.tsv` (per group: genes, median log2FC, significant on all days) |
 | 12 ISL1 binding of the D15 scRNA-seq trajectory gene clusters | `scripts/12_trajectory_binding.sb` (acpu, 4 CPUs, 15 GB; needs CUT&RUN steps 08 and 13, scRNAseq 7.3h / 7.3l) | `results/12_trajectory_binding/`: `genes.tsv` (per gene: cluster or background, bound per stage, TSS-bound), `binding_by_cluster.tsv` (fraction bound, odds ratio, BH FDR vs background), `tss.bed`, `tss_matrix.gz` (deepTools), `tss_signal.tsv` (per gene and day, ±500 bp), `target_sites.bed`, `target_sites_matrix.gz` (heatmap sites), `target_signal.tsv` (heatmap rows: gene, TSS or enhancer, site, signal per day over ±500 bp), `genes_mode.tsv` and `binding_mode.tsv` (binding mode per stage: fraction, Fisher and adjusted odds ratios), `genes_timing.tsv`, `timing_tests.tsv`, `timing_classes.tsv`, `timing_overall.tsv` (first-bound stage, cluster x stage), `within_clusters.tsv`, `within_chisq.tsv` (each cluster vs the other clusters), `isl1_binding_by_cluster.pdf`, `isl1_binding_mode.pdf`, `isl1_target_timing.pdf`, `isl1_target_within_clusters.pdf`, `isl1_tss_heatmap.pdf`, `isl1_tss_profile.pdf` |
+| 12 ISL1 signal at enhancer vs TSS sites of the cluster targets | `scripts/12_element_signal.sb` (acpu, 2 CPUs, 7 GB; after `12_trajectory_binding.sb`) | `results/12_trajectory_binding/`: `target_all_sites.tsv`, `target_all_sites.bed`, `target_all_sites_matrix.gz` (every candidate site), `element_tests.tsv` (level, change, within, sensitivity tests; BH FDR), `element_vs_rest.tsv` (each cluster vs the other nine), `isl1_element_signal.pdf` |
 
 Step 02 reads `timecourse_clusters_LRT_interaction.tsv`, which the bulk report builder writes on the Mac; it is
 copied to `bulkRNAseq_ISL1_KO_timecourse/results/DE_DESeq2/` on Alpine.
@@ -430,6 +431,30 @@ k = 10) have an ISL1 site, per CUT&RUN stage and at any stage, and the ISL1 sign
   cap = 99th percentile of these rows. Sized to sit next to the scRNAseq gene-pattern heatmap (panel area 3.5 in
   tall, cluster heights in proportion to their targets, each day as wide as one beta / alpha curve there, 0.41 in). The mean profiles keep the background (dashed). The bigWigs are copied to node-local disk first (read from
   /scratch, the parallel workers stalled on I/O).
+
+Enhancer vs TSS signal (user, 2026-12-01: "test per cluster enhancer vs TSS peak signal and whether this signal changes
+over time"; `12_element_signal.R`): one site per target gene as the heatmap (1,349 TSS-bound, 1,008 enhancer-only),
+y = log2(signal ±500 bp + 0.05); Wilcoxon rank-sum enhancer vs TSS per cluster and day (level) and on the change
+D18 / D22 vs D15; signed-rank on the change within each element; lm(outcome ~ element x this cluster vs the other
+nine); sensitivity: number of candidate sites as covariate, and every candidate site with a gene random effect (nlme).
+
+| | level D15 | level D18 | level D22 | change D18 vs D15 (enh - TSS) | change D22 vs D15 (enh - TSS) |
+|---|---|---|---|---|---|
+| C4 | +0.28 (FDR 7e-4) | +0.59 (4e-10) | +0.35 (1e-3) | +0.30 (2e-10) | +0.04 (0.42) |
+| C9 | +0.18 (0.02) | +0.59 (5e-9) | +0.16 (0.09) | +0.33 (7e-13) | -0.02 (0.68) |
+| C1 | +0.18 (0.02) | +0.30 (7e-4) | +0.05 (0.30) | +0.11 (7e-3) | -0.02 (0.18) |
+| all targets | +0.14 | +0.35 | +0.12 | +0.19 | -0.02 |
+
+(level = log2 ratio of the enhancer / TSS medians; change = difference of the median log2 changes; BH FDR.)
+- Enhancer-only targets carry stronger ISL1 signal than TSS-bound targets in most clusters at D18; C4 is the only
+  cluster where the difference holds at all three days, and its enhancer advantage is the largest vs the other nine
+  (interaction D18 FDR 0.03, D22 0.09).
+- Timing: enhancer sites gain signal earlier (median change D18 vs D15: enhancer +0.26, TSS +0.07), TSS sites catch up
+  by D22 (D22 vs D15: both about +0.55; no cluster differs except C5, enhancer smaller, FDR 0.047). The data do not
+  support enhancer binding changing less than TSS binding; it changes earlier.
+- Sensitivity: with the number of candidate sites as a covariate, or with every candidate site, the D18 level
+  difference and the D18 vs D15 change stay significant in C4, C8 and C9 (C4 all sites: level D18 FDR 1e-6, change
+  5e-10); the D15 / D22 level differences do not.
 
 | Bound (TSS or enhancer) | any stage | D15 | D18 | D22 |
 |---|---|---|---|---|
