@@ -217,7 +217,7 @@ p <- ggplot(x, aes(UMAP1, UMAP2)) + geom_point(colour = GREY, size = POINT_SIZE,
   bias_layers(ab) +
   facet_wrap(~panel, nrow = 1) + BIAS_SCALE + umap_theme +
   labs(title = "Alpha vs beta bias of the D15 progenitors (CellRank, pseudotime kernel, all cells)",
-       subtitle = sprintf("%s; x = EC-committed (P(alpha) + P(beta) < 0.05)", paste(levels(ab$lab), collapse = ", ")))
+       subtitle = sprintf("all D15 cells (%s); x = EC-committed (P(alpha) + P(beta) < 0.05)", n_fmt(nrow(ab))))
 save_fixed(p, file.path(PLOT, "alpha_bias_umap.pdf"))
 for (gt in names(GENO)) core_png(list(
   geom_point(data = x[genotype == gt], aes(UMAP1, UMAP2), colour = GREY, size = POINT_SIZE, stroke = 0),
