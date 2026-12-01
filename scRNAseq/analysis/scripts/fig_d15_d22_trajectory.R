@@ -28,6 +28,11 @@
 #   progenitor_groups_bars_pseudotime.pdf  the same per pseudotime bin (user, 2026-12-01): the weight-averaged Slingshot
 #                            pseudotime (0-1, as the CellRank kernel and 7.3i), bins 0-0.4, 0.4-0.5, 0.5-0.6, 0.6-0.7,
 #                            0.7-1 (0.1 wide, sparse ends merged); progenitor_groups_bars_pseudotime.tsv
+#   progenitor_groups_trunk.pdf  % alpha-leaning / beta-leaning / EC-committed along the shared trunk ENP1 -> ENP2 ->
+#                            ENP_FEV_high -> pre_EC (facets), control vs KO: replicate values as points, lines through
+#                            the genotype means; control trend (7.4j logistic regression, OR per step and p) in each
+#                            facet; * KO vs control FDR (7.4j replicate-level quasi-binomial): * < 0.05, ** < 0.01,
+#                            . < 0.1 (user, 2026-12-01: "build panel D")
 #   png/ UMAP cores (plotting square only, curves / arrows kept, PANEL_CM at PNG_DPI): slingshot_umap_{ctr,KO,all},
 #     lineage_tree, cellrank_fate_{beta,alpha,EC2,EC1}_{ctr,KO}, alpha_bias_umap_{ctr,KO}, progenitor_groups_umap_{ctr,KO}
 # Usage (from scRNAseq/ or the fig_regen folder): Rscript analysis/scripts/fig_d15_d22_trajectory.R
@@ -284,6 +289,41 @@ p <- ggplot(bc, aes(bar, pct, fill = grp)) + geom_col(width = 0.8, colour = "whi
         strip.text = element_text(face = "bold", size = 6.5), panel.spacing = unit(0.15, "cm"),
         plot.title = element_text(face = "bold"), legend.position = "top", legend.key.size = unit(0.3, "cm"))
 ggsave(file.path(PLOT, "progenitor_groups_bars.pdf"), p, width = 7.2, height = 3, useDingbats = FALSE)
+
+# 4e. panel D: groups along the shared trunk, control vs KO, with the 7.4j statistics
+TRUNK <- c("ENP1", "ENP2", "ENP_FEV_high", "pre_EC")
+tt <- abs_[lab %in% TRUNK, .N, by = .(lab, genotype, rep, grp)]
+tt <- CJ(lab = TRUNK, genotype = c("ctr", "KO"), rep = c("rep1", "rep2"), grp = GRP)[tt, N := i.N, on = .(lab, genotype, rep, grp)]
+tt[is.na(N), N := 0L][, pct := 100 * N / sum(N), by = .(lab, genotype, rep)]
+tt[, `:=`(lab = factor(lab, levels = TRUNK), grp = factor(grp, levels = GRP), gl = factor(GENO[genotype], levels = GENO))]
+tm <- tt[, .(pct = mean(pct)), by = .(lab, genotype, grp, gl)]
+ABDIR <- dirname(AB)
+trd <- fread(file.path(ABDIR, "group_tests_trend.tsv"))[axis == "trunk clusters" & genotype == "ctr" & grepl("^both", sample)]
+gen <- fread(file.path(ABDIR, "group_tests_genotype.tsv"))[unit_type == "cluster" & unit %in% TRUNK & outcome %in% GRP]
+pfmt <- function(p) if (p < 1e-6) "p < 1e-6" else sprintf("p %.1g", p)
+ann <- trd[, .(grp = factor(group, levels = GRP), txt = sprintf("control: OR %.2f per step, %s", OR_per_step, sapply(p, pfmt)))]
+gen[, star := fifelse(padj < 0.01, "**", fifelse(padj < 0.05, "*", fifelse(padj < 0.1, ".", "")))]
+ymax <- tt[, .(y = max(pct)), by = .(lab, grp)]
+st <- merge(gen[, .(lab = unit, grp = outcome, star)], ymax, by = c("lab", "grp"))[star != ""]
+st[, `:=`(lab = factor(lab, levels = TRUNK), grp = factor(grp, levels = GRP), y = pmin(y + 7, 104))]
+print(st)
+set.seed(SEED)
+p <- ggplot(tt, aes(lab, pct, colour = gl)) +
+  geom_line(data = tm, aes(group = gl, linetype = gl), linewidth = 0.5) +
+  geom_point(position = position_dodge(width = 0.25), size = 1.1, alpha = 0.9) +
+  geom_text(data = st, aes(lab, y, label = star), inherit.aes = FALSE, size = 7 / .pt) +
+  geom_text(data = ann, aes(x = 0.6, y = 112, label = txt), inherit.aes = FALSE, hjust = 0, size = 5 / .pt, colour = "grey25") +
+  facet_wrap(~grp, nrow = 1) +
+  scale_colour_manual(values = setNames(GCOL, GENO[names(GCOL)]), name = NULL) +
+  scale_linetype_manual(values = setNames(c("solid", "22"), GENO), name = NULL) +
+  scale_y_continuous(limits = c(0, 115), breaks = seq(0, 100, 25), expand = c(0, 0)) +
+  labs(x = NULL, y = "% of cells", title = "D15 progenitor groups along the shared trunk",
+       subtitle = "points = replicates, lines = genotype means; KO vs control (replicate-level): ** FDR < 0.01, * < 0.05, . < 0.1") +
+  theme_classic(base_size = 7) +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1, colour = "black"), strip.background = element_blank(),
+        strip.text = element_text(face = "bold", size = 7), plot.title = element_text(face = "bold"),
+        legend.position = "top", legend.key.width = unit(0.6, "cm"))
+ggsave(file.path(PLOT, "progenitor_groups_trunk.pdf"), p, width = 6.2, height = 2.7, useDingbats = FALSE)
 
 # 4d. the same per pseudotime bin
 BR <- c(0, 0.4, 0.5, 0.6, 0.7, 1)
