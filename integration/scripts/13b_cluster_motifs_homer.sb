@@ -1,0 +1,30 @@
+#!/bin/bash
+#SBATCH --job-name=int13b_homer
+#SBATCH --account=amc-general
+#SBATCH --partition=acpu
+#SBATCH --qos=cpu-normal
+#SBATCH --time=04:00:00
+#SBATCH --cpus-per-task=12
+#SBATCH --mem=45G
+#SBATCH --output=/pl/active/ZhuLab_BDC/GitHub/ISL1_project/integration/logs/%x.%A_%a.out
+# Step 13b: HOMER findMotifsGenome.pl per peak set and background, settings as CUT&RUN step 11b (-size given, -mask,
+# known + de novo 8/10/12 bp, custom -bg; HOMER still normalizes GC). Array index: set = index / 2 (C1_promoter,
+# C1_enhancer, C2_promoter, ..., C10_enhancer), background = index % 2 (matched, other).
+# Output: results/13_cluster_motifs/homer/<set>_<background>/
+#   sbatch --array=0-39 --dependency=afterok:<13a job> scripts/13b_cluster_motifs_homer.sb
+set -euo pipefail
+source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/integration/config.sh
+: "${SLURM_ARRAY_TASK_ID:?ERROR: submit as an array}"
+SETS=(); for k in $(seq 1 10); do SETS+=("C${k}_promoter" "C${k}_enhancer"); done
+BGS=(matched other)
+set_=${SETS[$((SLURM_ARRAY_TASK_ID / 2))]}; bg=${BGS[$((SLURM_ARRAY_TASK_ID % 2))]}
+O=${RESULTS}/13_cluster_motifs; IN=${O}/inputs; R=${O}/homer/${set_}_${bg}
+P=/scratch/alpine/hzhu10@xsede.org/homer_preparsed/int13_${set_}_${bg}
+export PATH=${HOMER_BIN}:${PATH}
+rm -rf "${R}" "${P}"; mkdir -p "${P}" "${O}/homer"
+echo "${set_} ${bg}: $(wc -l < "${IN}/${set_}.target.bed") targets, $(wc -l < "${IN}/${set_}.bg_${bg}.bed") background"
+findMotifsGenome.pl "${IN}/${set_}.target.bed" "${HOMER_FA}" "${R}" -size given -mask -len 8,10,12 \
+  -p "${SLURM_CPUS_PER_TASK}" -preparsedDir "${P}" -bg "${IN}/${set_}.bg_${bg}.bed"
+rm -rf "${P}"
+[[ -s "${R}/knownResults.txt" ]] || { echo "ERROR: no knownResults.txt in ${R}" >&2; exit 1; }
+head -6 "${R}/knownResults.txt" | cut -f1,3,5,7,9

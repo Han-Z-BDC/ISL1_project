@@ -69,6 +69,7 @@ Run on Alpine from this folder with `sbatch`; outputs in `results/` (not in git)
 | 11 Direct-activated and direct-repressed genes with a stage-specific KO effect | `scripts/11_direct_stage.sb` (acpu, 2 CPUs, 7 GB; needs step 02; runs `11_direct_stage.R` for each label) | `results/11_activated_stage/`, `results/11_repressed_stage/`: `genes.tsv` (per gene of the label: pattern, LRT_interaction padj, scaled profile, clusters k2-k8, group: the k = 4 cluster or constant), `elbow.tsv`, `centers.tsv`, `patterns.tsv`, `groups.tsv` (per group: genes, median log2FC, significant on all days) |
 | 12 ISL1 binding of the D15 scRNA-seq trajectory gene clusters | `scripts/12_trajectory_binding.sb` (acpu, 4 CPUs, 15 GB; needs CUT&RUN steps 08 and 13, scRNAseq 7.3h / 7.3l) | `results/12_trajectory_binding/`: `genes.tsv` (per gene: cluster or background, bound per stage, TSS-bound), `binding_by_cluster.tsv` (fraction bound, odds ratio, BH FDR vs background), `tss.bed`, `tss_matrix.gz` (deepTools), `tss_signal.tsv` (per gene and day, ±500 bp), `target_sites.bed`, `target_sites_matrix.gz` (heatmap sites), `target_signal.tsv` (heatmap rows: gene, TSS or enhancer, site, signal per day over ±500 bp), `genes_mode.tsv` and `binding_mode.tsv` (binding mode per stage: fraction, Fisher and adjusted odds ratios), `genes_timing.tsv`, `timing_tests.tsv`, `timing_classes.tsv`, `timing_overall.tsv` (first-bound stage, cluster x stage), `within_clusters.tsv`, `within_chisq.tsv` (each cluster vs the other clusters), `isl1_binding_by_cluster.pdf`, `isl1_binding_mode.pdf`, `isl1_target_timing.pdf`, `isl1_target_within_clusters.pdf`, `isl1_tss_heatmap.pdf`, `isl1_tss_profile.pdf` |
 | 12 ISL1 signal at enhancer vs TSS sites of the cluster targets | `scripts/12_element_signal.sb` (acpu, 2 CPUs, 7 GB; after `12_trajectory_binding.sb`) | `results/12_trajectory_binding/`: `target_all_sites.tsv`, `target_all_sites.bed`, `target_all_sites_matrix.gz` (every candidate site), `element_tests.tsv` (enhancer vs TSS per cluster, with sensitivity; BH FDR), `element_vs_rest.tsv` (each cluster vs the other nine, global F test), `isl1_element_signal.pdf` |
+| 13 HOMER motifs of the promoter and enhancer peaks of each trajectory cluster | `scripts/13a_cluster_motifs_inputs.sb` (acpu, 4 CPUs, 15 GB), `13b_cluster_motifs_homer.sb` (array 0-39; acpu, 12 CPUs, 45 GB), `13c_cluster_motifs_summary.sb`; `13_cluster_motifs.R`; needs step 12 and CUT&RUN steps 04 / 11a / 13 | `results/13_cluster_motifs/`: `sets.tsv` (cluster, promoter / enhancer, site, summit window), `windows.bed`, `windows.annotatePeaks.txt`, `inputs/` (target and background BEDs), `qc.tsv`, `homer/<set>_<background>/`, `known_motifs.tsv` (all known motifs x 40 runs), `cluster_motifs_heatmap_matched.pdf`, `cluster_motifs_heatmap_other.pdf` |
 
 Step 02 reads `timecourse_clusters_LRT_interaction.tsv`, which the bulk report builder writes on the Mac; it is
 copied to `bulkRNAseq_ISL1_KO_timecourse/results/DE_DESeq2/` on Alpine.
@@ -635,3 +636,36 @@ Groups ENP2, ENP3, early_SC_alpha (user; the ABC groups of CUT&RUN step 13); the
 promoter element (containing its TSS) dropped. Every TF has 1-10 enhancer links per group (CREB3L2 and FOXO1 the
 fewest; LMX1A, MNX1, FEV, ARX, SIM1 the most).
 
+### 13 HOMER motifs of the promoter and enhancer peaks of each trajectory cluster
+
+User, 2026-12-01: "for each gene cluster direct target, separate promoter and enhancer peaks ... for each cluster do
+motif analysis separately for promoter peak and enhancer peaks ... with genomic region matched background".
+
+- Peaks: every CUT&RUN step 13 site (pooled D15 / D18 / D22) linked to the direct targets of C1-C10 (step 12, site at
+  any stage). Promoter = within ±1 kb of a TSS of the target; enhancer = linked only through an ABC element. Genes with
+  both: promoter peaks to the promoter set, enhancer peaks to the enhancer set; a site that is a promoter peak of one
+  target and an enhancer peak of another target of the same cluster counts as promoter. Windows: 200 bp centred on the
+  site's strongest MACS3 summit (`isl1_summits.R`).
+- Backgrounds (CUT&RUN step 11a pools, off all ISL1 peaks, the blacklist and > 20 N): **matched** = 10 x the targets,
+  promoter sets from windows within 1 kb of random TSSs, enhancer sets by genomic class (annotatePeaks.pl, 10x GTF:
+  within 1 kb of a TSS, intron, intergenic, exon incl. UTR / non-coding, TTS); **other** = the same kind of peaks of the
+  other nine clusters, minus this cluster's sites.
+- HOMER as CUT&RUN step 11b: `findMotifsGenome.pl -size given -mask -len 8,10,12 -bg <background>`. Heatmaps: union of
+  each set's top 10 known motifs at q < 0.05; plant (Arabidopsis DAP-seq / ChIP-seq) and yeast motifs left out (496 of
+  1,047; kept in `known_motifs.tsv`).
+
+| | C1 | C2 | C3 | C4 | C5 | C6 | C7 | C8 | C9 | C10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| promoter peaks | 196 | 81 | 185 | 178 | 131 | 171 | 112 | 203 | 162 | 67 |
+| enhancer peaks | 349 | 153 | 284 | 339 | 211 | 367 | 187 | 384 | 273 | 144 |
+
+About 30% of the enhancer windows lie within 1 kb of another gene's TSS (ABC-linked sites at a neighbouring promoter);
+the matched background has the same share.
+
+- Matched background (19 of 20 sets with a motif at q < 0.05): promoter peaks are dominated by general promoter motifs
+  (NFY, SP / KLF) in nearly every cluster. Enhancer peaks carry the homeobox / ISL1-like (Isl1, Nkx6.1, LHX, En1, Gsx2,
+  Bapx1; strongest in C1, C5, C8), Forkhead / FOXA (strongest in C3, C5, C6) and RFX (strongest in C10, C6) motifs;
+  ISL1 / LHX motifs are weak at the promoter peaks.
+- Other-cluster background: one set with a motif at q < 0.05, LEF1 (TCF / LEF) at the C9 enhancer peaks (10% of
+  targets vs 4%, q 0.014). The clusters' ISL1 peaks of the same kind have nearly the same motif content; the cluster
+  differences under the matched background are differences in degree.

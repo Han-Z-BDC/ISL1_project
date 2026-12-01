@@ -35,3 +35,8 @@ MARKERS=${INT_DIR}/markers.tsv
 PY=/projects/hzhu10@xsede.org/software/anaconda/envs/bulkRNAseq/bin/python
 R_ENV=/projects/hzhu10@xsede.org/software/anaconda/envs/r_env
 CNR_TOOLS=/projects/hzhu10@xsede.org/software/anaconda/envs/cutnrun/bin   # deepTools (step 12)
+
+# ---- HOMER (step 13; as CUT&RUN steps 10 / 11) ------------------------------------------------------
+HOMER_BIN=/projects/hzhu10@xsede.org/software/anaconda/envs/isl1_downstream/bin   # HOMER v5.1
+HOMER_FA=/scratch/alpine/hzhu10@xsede.org/ISL1_cutnrun_timecourse/genome/hg38.canonical.softmasked.fa
+CNR_POOLS=${CNR_RESULTS}/homer/matched/inputs   # CUT&RUN step 11a background pools (promoter, genome + annotation)
