@@ -10,8 +10,12 @@
 #   slingshot_umap.pdf       lineage curves (arrows) on the scVI UMAP, cells by label, control | KO
 #   slingshot_umap_all.pdf   the same, all cells on one panel
 #   lineage_tree.pdf         labels at their UMAP medians (size = cells), edges along the Slingshot paths, arrows
+#   cellrank_fates_umap.pdf  CellRank fate probability per end state (rows) on the scVI UMAP, control | KO (user,
+#                            2026-12-01: "make the cellrank fate UMAP plots like D15"): pseudotime kernel, run on all
+#                            cells (7.4d, the one fate set used); nodes + arrows = the Slingshot path to that end state per
+#                            genotype (median position, area = that genotype's cells; dashed circle = < 20 cells), as D15
 #   png/ UMAP cores (plotting square only, curves / arrows kept, PANEL_CM at PNG_DPI): slingshot_umap_{ctr,KO,all},
-#     lineage_tree
+#     lineage_tree, cellrank_fate_{beta,alpha,EC2,EC1}_{ctr,KO}
 # Usage (from scRNAseq/ or the fig_regen folder): Rscript analysis/scripts/fig_d15_d22_trajectory.R
 suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(grid) })
 INT <- Sys.getenv("INT_DIR", "/scratch/alpine/hzhu10@xsede.org/ISL1_scRNAseq/out_all/day_analysis/integration_D15_D22_endocrine_alpha_beta_EC")
@@ -123,4 +127,67 @@ p <- ggplot() + geom_point(data = x, aes(UMAP1, UMAP2), colour = TREE_BG, size =
 save_fixed(p, file.path(PLOT, "lineage_tree.pdf"))
 core_png(list(geom_point(data = x, aes(UMAP1, UMAP2), colour = TREE_BG, size = POINT_SIZE, stroke = 0), edges(), node(),
               scale_size_area(max_size = 7), scale_fill_manual(values = pal)), file.path(PNG, "lineage_tree.png"))
+# 3. CellRank fate probabilities on the UMAP (pseudotime kernel, all cells), as fig_d15_trajectory.R figure 4
+FATE_SCALE <- scale_colour_gradientn(colours = c("#d9d9d9", "#fdbb84", "#e34a33", "#7f0000"), limits = c(0, 1),
+                                     name = "fate\nprobability")
+fa <- fread(file.path(INT, "trajectory", "cellrank_pseudotime_fates.csv")); setnames(fa, 1, "barcode")
+ENDS <- c("SC_beta", "SC_alpha", "SC_EC2", "SC_EC1"); stopifnot(all(ENDS %in% names(fa)))
+fl <- melt(merge(x[, .(barcode, UMAP1, UMAP2, genotype)], fa[, c("barcode", ENDS), with = FALSE], by = "barcode"),
+           measure.vars = ENDS, variable.name = "fate", value.name = "p")
+stopifnot(fl[, uniqueN(barcode)] == nrow(x))
+FLAB <- setNames(sprintf("%s (%s)", END_NAME[ENDS], ENDS), ENDS)
+fl[, `:=`(fate = factor(FLAB[as.character(fate)], levels = FLAB), gpanel = factor(GENO[genotype], levels = GENO))]
+fbg <- fl[, .(UMAP1, UMAP2, gpanel = factor(GENO[setdiff(names(GENO), genotype)], levels = GENO)), by = .(genotype, fate)]
+setorder(fl, p)
+MIN_NODE <- 20
+gc <- x[, .(UMAP1 = median(UMAP1), UMAP2 = median(UMAP2), n = .N), by = .(label, genotype)]
+NODE_MAX <- gc[, max(n)]
+lin_of <- setNames(names(lend), lend)
+nodes <- rbindlist(lapply(ENDS, function(e) rbindlist(lapply(names(GENO), function(gt) {
+  pth <- paths[[lin_of[[e]]]]
+  rbindlist(lapply(seq_along(pth), function(i) {
+    own <- gc[label == pth[i] & genotype == gt]; oth <- gc[label == pth[i] & genotype != gt]
+    ok <- nrow(own) == 1 && own$n >= MIN_NODE
+    src <- if (ok) own else oth
+    data.table(fate = FLAB[[e]], genotype = gt, step = i, label = pth[i], UMAP1 = src$UMAP1, UMAP2 = src$UMAP2,
+               n = if (ok) own$n else 0L, present = ok)
+  }))
+}))))
+nodes[, `:=`(fate = factor(fate, levels = FLAB), gpanel = factor(GENO[genotype], levels = GENO))]
+print(nodes[present == FALSE, .(fate, genotype, label)])
+R_MISS <- 2.4 / 60 * 2 * half; NODE_SIZE_MAX <- 10; MM <- 2 * half / (PANEL_CM * 10)
+nodes[, r := fifelse(present, (0.41 * NODE_SIZE_MAX * sqrt(n / NODE_MAX) + 0.4) * MM, R_MISS)]
+fedges <- nodes[, {
+  i <- seq_len(.N - 1)
+  dx <- UMAP1[i + 1] - UMAP1[i]; dy <- UMAP2[i + 1] - UMAP2[i]; d <- sqrt(dx^2 + dy^2)
+  s0 <- (r[i] + 0.3 * MM) / d; s1 <- 1 - (r[i + 1] + 0.5 * MM) / d
+  .(x0 = UMAP1[i] + s0 * dx, y0 = UMAP2[i] + s0 * dy, x1 = UMAP1[i] + s1 * dx, y1 = UMAP2[i] + s1 * dy,
+    dashed = !present[i + 1], keep = s1 > s0)
+}, by = .(fate, genotype, gpanel)][keep == TRUE]
+node_layers <- function(nd, ed) list(
+  geom_segment(data = ed, aes(x0, y0, xend = x1, yend = y1), linewidth = 2.1, colour = "white", lineend = "round",
+               arrow = arrow(length = unit(0.26, "cm"), type = "closed")),
+  geom_segment(data = ed[dashed == FALSE], aes(x0, y0, xend = x1, yend = y1), linewidth = 0.9, colour = "grey15",
+               arrow = arrow(length = unit(0.2, "cm"), type = "closed")),
+  geom_segment(data = ed[dashed == TRUE], aes(x0, y0, xend = x1, yend = y1), linewidth = 0.8, colour = "grey15",
+               linetype = "22", arrow = arrow(length = unit(0.2, "cm"), type = "open")),
+  ggforce::geom_circle(data = nd[present == FALSE], aes(x0 = UMAP1, y0 = UMAP2, r = R_MISS), inherit.aes = FALSE,
+                       colour = "grey10", linetype = "22", linewidth = 1, fill = NA),
+  geom_point(data = nd[present == TRUE], aes(UMAP1, UMAP2, fill = label, size = n), shape = 21, colour = "white", stroke = 1.1),
+  scale_fill_manual(values = pal, guide = "none"),
+  scale_size_area(max_size = NODE_SIZE_MAX, limits = c(0, NODE_MAX), guide = "none"))
+p <- ggplot(fl, aes(UMAP1, UMAP2)) +
+  geom_point(data = fbg, colour = GREY, size = POINT_SIZE, stroke = 0) +
+  geom_point(aes(colour = p), size = POINT_SIZE, stroke = 0) + node_layers(nodes, fedges) +
+  facet_grid(fate ~ gpanel, switch = "y") + FATE_SCALE + umap_theme +
+  theme(strip.text.y.left = element_text(angle = 0, hjust = 1)) +
+  labs(title = "CellRank fate probabilities (pseudotime kernel, run on all cells)",
+       subtitle = sprintf(paste0("nodes: the Slingshot path to that end state, per genotype (median position, area = cells)\n",
+                                 "dashed circle = < %d cells of that genotype"), MIN_NODE))
+save_fixed(p, file.path(PLOT, "cellrank_fates_umap.pdf"))
+for (e in ENDS) for (gt in names(GENO)) core_png(list(
+  geom_point(data = fl[fate == FLAB[[e]] & genotype != gt], aes(UMAP1, UMAP2), colour = GREY, size = POINT_SIZE, stroke = 0),
+  geom_point(data = fl[fate == FLAB[[e]] & genotype == gt], aes(UMAP1, UMAP2, colour = p), size = POINT_SIZE, stroke = 0),
+  node_layers(nodes[fate == FLAB[[e]] & genotype == gt], fedges[fate == FLAB[[e]] & genotype == gt]),
+  FATE_SCALE), file.path(PNG, sprintf("cellrank_fate_%s_%s.png", END_NAME[[e]], gt)))
 cat("wrote", PLOT, "\n")
