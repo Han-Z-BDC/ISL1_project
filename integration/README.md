@@ -433,8 +433,8 @@ k = 10) have an ISL1 site, per CUT&RUN stage and at any stage, and the ISL1 sign
   tall, cluster heights in proportion to their targets, each day as wide as one beta / alpha curve there, 0.41 in). The mean profiles keep the background (dashed). The bigWigs are copied to node-local disk first (read from
   /scratch, the parallel workers stalled on I/O).
 
-Enhancer vs TSS signal (user, 2026-12-01: "test the enhancer signal vs TSS signal across gene clusters", stages not
-separated; `12_element_signal.R`): one site per target gene as the heatmap (1,349 TSS-bound, 1,008 enhancer-only),
+Enhancer vs TSS signal (record only, not for the paper; user, 2026-12-01: "test the enhancer signal vs TSS signal
+across gene clusters", stages not separated; `12_element_signal.R`): one site per target gene as the heatmap (1,349 TSS-bound, 1,008 enhancer-only),
 centred on its strongest summit; signal = mean of D15 / D18 / D22 over ±500 bp, y = log2(signal + 0.05). Per cluster:
 Wilcoxon enhancer vs TSS, BH over 10 clusters. Among clusters: lm(y ~ element x cluster), F test of the interaction,
 and each cluster vs the other nine. Sensitivity (enhancer-only genes pick their strongest site from more candidates,
