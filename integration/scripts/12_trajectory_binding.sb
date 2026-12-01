@@ -25,10 +25,10 @@ for d in D15 D18 D22; do cp "${CNR_TRACKS}/${d}_Ctr_ISL1.mean.bw" "${L}/"; done
 "${CNR_TOOLS}/computeMatrix" reference-point --referencePoint TSS -b 3000 -a 3000 --binSize 50 \
   -R "${O}/tss.bed" -S "${L}"/D15_Ctr_ISL1.mean.bw "${L}"/D18_Ctr_ISL1.mean.bw "${L}"/D22_Ctr_ISL1.mean.bw \
   --samplesLabel D15 D18 D22 --missingDataAsZero --sortRegions keep -p 1 -o "${O}/tss_matrix.gz"
-# enhancer-only targets of C1-C10: their strongest ISL1 site in a linked ABC element, centred (heatmap, 2026-12-01)
+# heatmap: the C1-C10 targets centred on their strongest ISL1 site (TSS site or ABC-element site; 2026-12-01)
 "${CNR_TOOLS}/computeMatrix" reference-point --referencePoint center -b 3000 -a 3000 --binSize 50 \
-  -R "${O}/enh.bed" -S "${L}"/D15_Ctr_ISL1.mean.bw "${L}"/D18_Ctr_ISL1.mean.bw "${L}"/D22_Ctr_ISL1.mean.bw \
-  --samplesLabel D15 D18 D22 --missingDataAsZero --sortRegions keep -p 1 -o "${O}/enh_matrix.gz"
+  -R "${O}/target_sites.bed" -S "${L}"/D15_Ctr_ISL1.mean.bw "${L}"/D18_Ctr_ISL1.mean.bw "${L}"/D22_Ctr_ISL1.mean.bw \
+  --samplesLabel D15 D18 D22 --missingDataAsZero --sortRegions keep -p 1 -o "${O}/target_sites_matrix.gz"
 rm -r "${L}"
 "${R_ENV}/bin/Rscript" "${INT_DIR}/scripts/12_trajectory_binding.R" plot "${O}"
 # binding mode per stage (TSS only / TSS + enhancer / enhancer only / all), Fisher and adjusted logistic regression

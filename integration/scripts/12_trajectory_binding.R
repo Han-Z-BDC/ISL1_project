@@ -15,10 +15,11 @@
 #   scRNAseq gene-pattern heatmap (3.5 in tall, each day as wide as one beta / alpha curve). Profiles: clusters and
 #   background.
 #   Heatmap rows (user, 2026-12-01: "only plot the heatmap on direct target genes ... include those enhancers too"):
-#   the C1-C10 genes with an ISL1 site at any stage; TSS-bound genes (site within +/- 1 kb of a TSS) centred on the
-#   gene TSS, enhancer-only genes centred on their strongest ISL1 site (peak score; ties by site name) in a linked ABC
-#   element (enh.bed, computeMatrix reference-point center -> enh_matrix.gz); TSS-bound rows first in each cluster,
-#   marked by a bar on the left (dark = TSS, light = enhancer only).
+#   the C1-C10 genes with an ISL1 site at any stage, each centred on its strongest ISL1 site (peak score; ties by site
+#   name; user, 2026-12-01: "centre the TSS rows on their strongest site") of the kind that makes it a target: a site
+#   within +/- 1 kb of a TSS for TSS-bound genes, else a site in a linked ABC element (target_sites.bed, computeMatrix
+#   reference-point center -> target_sites_matrix.gz); TSS-bound rows first in each cluster, marked by a bar on the
+#   left (dark = TSS, light = enhancer only).
 # usage: Rscript 12_trajectory_binding.R prep <gene_patterns_k10.csv> <pb_curve.csv> <links.tsv> <genes.gtf> <out dir>
 #        Rscript 12_trajectory_binding.R plot <out dir>
 #        Rscript 12_trajectory_binding.R mode <out dir> <links.tsv> <pb_curve.csv> <ABC results dir> <groups, comma-separated>
@@ -46,8 +47,8 @@
 #   10 clusters x 3 stages. Per stage also a 10 x 2 chi-square (does the target fraction differ among the clusters).
 # Output in <out dir>: genes.tsv (gene, cluster, bound per stage, TSS / enhancer only), binding_by_cluster.tsv,
 #   tss.bed (computeMatrix regions), tss_matrix.gz (computeMatrix), tss_signal.tsv (per gene and day, +/- 500 bp),
-#   enh.bed / enh_matrix.gz (enhancer-only targets), target_signal.tsv (heatmap rows: gene, element, region, signal
-#   per day over +/- 500 bp),
+#   target_sites.bed / target_sites_matrix.gz (heatmap sites), target_signal.tsv (heatmap rows: gene, element, site,
+#   signal per day over +/- 500 bp),
 #   isl1_binding_by_cluster.pdf, isl1_tss_heatmap.pdf, isl1_tss_profile.pdf
 suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(patchwork) })
 a <- commandArgs(TRUE); mode <- a[1]
@@ -83,16 +84,18 @@ if (mode == "prep") {
   }
   g[, n_sites := ln[, uniqueN(site), by = gene_id][match(g$gene_id, gene_id), V1]][is.na(n_sites), n_sites := 0L]
   fwrite(g, file.path(od, "genes.tsv"), sep = "\t")
-  # enhancer-only targets among C1-C10 (heatmap, user 2026-12-01): per gene the strongest ISL1 site (peak score; ties
-  # by site name) in a linked ABC element
-  eo <- g[group != "background" & bound_any & !tss_any, gene_id]
-  es <- ln[gene_id %in% eo & source == "ABC"]
+  # heatmap sites (user, 2026-12-01): per C1-C10 target the strongest ISL1 site (peak score; ties by site name) of the
+  # kind that makes it a target: a TSS site (within +/- 1 kb of a TSS) for TSS-bound genes, else an ABC-element site
+  tg <- g[group != "background" & bound_any == TRUE]
+  es <- ln[gene_id %in% tg$gene_id]
+  es[tg, tss_any := i.tss_any, on = "gene_id"]
+  es <- es[fifelse(tss_any, grepl("TSS", source), source == "ABC")]
   setorderv(es, c("gene_id", "score", "site"), c(1, -1, 1)); es <- es[!duplicated(gene_id)]
-  stopifnot(nrow(es) == length(eo))
+  stopifnot(nrow(es) == nrow(tg))
   es[g, gene := i.gene, on = "gene_id"]
-  fwrite(es[, .(chr, start, end, name = gene, score, strand = ".")], file.path(od, "enh.bed"), sep = "\t",
+  fwrite(es[, .(chr, start, end, name = gene, score, strand = ".")], file.path(od, "target_sites.bed"), sep = "\t",
          col.names = FALSE)
-  cat("enh.bed:", nrow(es), "enhancer-only targets among C1-C10\n")
+  cat("target_sites.bed:", nrow(es), "targets among C1-C10 (TSS-bound", sum(es$tss_any), ")\n")
 
   # cluster vs background, per stage
   st <- rbindlist(lapply(c("any", DAYS), function(d) rbindlist(lapply(setdiff(sort(unique(g$group)), "background"),
@@ -180,16 +183,15 @@ if (mode == "plot") {
       "| min signal:", min(hm$signal), "\n")
   hm[s, group := factor(i.group, levels = GROUPS), on = "gene"]   # profile: legend C1-C10, background
 
-  # heatmap rows: the direct targets of C1-C10 (any stage); TSS-bound at the TSS, enhancer-only at their strongest
-  # ISL1 site in a linked ABC element (enh_matrix.gz); no background (user, 2026-11-24)
+  # heatmap rows: the direct targets of C1-C10 (any stage), each centred on its strongest TSS site (TSS-bound) or
+  # ABC-element site (enhancer only; target_sites_matrix.gz); no background (user, 2026-11-24)
   CL <- setdiff(GROUPS, "background")
   tg <- g[group %in% CL & bound_any == TRUE]
-  em <- fread(cmd = sprintf("zcat %s | tail -n +2", file.path(od, "enh_matrix.gz")), header = FALSE)
-  stopifnot(ncol(em) == 6 + 3 * nb, !anyDuplicated(em$V4), setequal(em$V4, tg[tss_any == FALSE, gene]))
+  em <- fread(cmd = sprintf("zcat %s | tail -n +2", file.path(od, "target_sites_matrix.gz")), header = FALSE)
+  stopifnot(ncol(em) == 6 + 3 * nb, !anyDuplicated(em$V4), setequal(em$V4, tg$gene))
   ev <- as.matrix(em[, 7:ncol(em)]); ev[is.na(ev)] <- 0
-  ht <- rbind(hm[gene %in% tg[tss_any == TRUE, gene], .(gene, day, pos, signal, element = "TSS")],
-              to_long(em$V4, ev)[, element := "enhancer"])
-  ht[tg, group := i.group, on = "gene"]
+  ht <- to_long(em$V4, ev)
+  ht[tg, `:=`(group = i.group, element = fifelse(i.tss_any, "TSS", "enhancer")), on = "gene"]
   rs <- ht[abs(pos) <= CORE, .(mean = mean(signal)), by = .(gene, element, group)]
   stopifnot(nrow(rs) == nrow(tg), !anyDuplicated(rs$gene))
   rs[, `:=`(group = factor(group, levels = CL), element = factor(element, levels = c("TSS", "enhancer")))]
@@ -199,9 +201,8 @@ if (mode == "plot") {
   # per-target signal table (+/- CORE bp, per day)
   ts <- dcast(ht[abs(pos) <= CORE, .(signal = mean(signal)), by = .(gene, day)], gene ~ day, value.var = "signal")
   ts <- merge(rs[, .(gene, group, element, mean, row)], ts, by = "gene")
-  ts[g, region := sprintf("%s:%d", i.chr, i.tss), on = "gene"]
-  ts[em, region := sprintf("%s:%d-%d", i.V1, i.V2, i.V3), on = c(gene = "V4")]
-  fwrite(ts[order(-row), .(gene, group, element, region, D15, D18, D22, mean)], file.path(od, "target_signal.tsv"),
+  ts[em, site := sprintf("%s:%d-%d", i.V1, i.V2, i.V3), on = c(gene = "V4")]
+  fwrite(ts[order(-row), .(gene, group, element, site, D15, D18, D22, mean)], file.path(od, "target_signal.tsv"),
          sep = "\t")
   ht[rs, row := i.row, on = "gene"]
   CAP <- quantile(ht$signal, 0.99); cat("colour cap (99th percentile):", signif(CAP, 3), "\n")
@@ -230,11 +231,11 @@ if (mode == "plot") {
                          name = "ISL1\nsignal") +
     scale_x_continuous(breaks = c(-2000, 0, 2000), labels = c("-2", "0", "+2"), expand = c(0, 0)) +
     scale_y_continuous(expand = c(0, 0), breaks = NULL) +
-    labs(x = "kb from TSS / site", y = NULL, title = "ISL1 CUT&RUN at the direct targets",
-         subtitle = sprintf(paste0("ISL1 targets (%s genes); bar: TSS-bound\n(dark, centred on the TSS) or ",
-                                   "enhancer only\n(light, centred on the strongest ISL1 site\nin a linked ABC ",
-                                   "element); mean of 3\nlibraries per day, background-normalised\nCPM; sorted by ",
-                                   "mean signal +/- %d bp;\ncapped at the 99th percentile"),
+    labs(x = "kb from ISL1 site", y = NULL, title = "ISL1 CUT&RUN at the direct targets",
+         subtitle = sprintf(paste0("ISL1 targets (%s genes), centred on the\nstrongest ISL1 site; bar: TSS-bound ",
+                                   "(dark,\nsite within +/- 1 kb of the TSS) or enhancer\nonly (light, site in a ",
+                                   "linked ABC element);\nmean of 3 libraries per day, background-\nnormalised CPM; ",
+                                   "sorted by mean signal\n+/- %d bp; capped at the 99th percentile"),
                             format(nrow(rs), big.mark = ","), CORE)) +
     theme_minimal(base_size = 7) +
     theme(panel.grid = element_blank(), panel.spacing.x = unit(GAP_X, "cm"), panel.spacing.y = unit(GAP_Y, "cm"),
