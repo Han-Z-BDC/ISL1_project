@@ -5,6 +5,7 @@
 #   ec_beta_quadrant.pdf     per EC type, every gene on the beta axis, selected identity genes (MARK) large and labelled (control beta vs control EC, FDR < 0.05, |log2FC| >= 1,
 #                            INS left out): x = log2FC control beta vs control EC, y = log2FC KO EC vs control EC;
 #                            coloured by quadrant of the KO call; slope (shift toward beta) and Spearman r; markers labelled
+#   ec_beta_quadrant_counts.pdf  beta-axis genes per quadrant of the KO call (bars), per EC type
 #   ec_beta_scores.pdf       per-cell beta score, EC score and beta index (beta - EC) for the 5 groups; dashed line =
 #                            99th percentile of the control cells of the EC type (beyond = beta-leaning)
 #   ec_beta_vs_INS.pdf       KO EC beta score by INS quintile (INS per 10,000 SoupX counts), control EC / beta medians
@@ -90,6 +91,26 @@ for (i in unique(pp$t)) g$heights[i] <- unit(PANEL_PT, "pt")
 w <- convertWidth(sum(g$widths), "in", valueOnly = TRUE); h <- convertHeight(sum(g$heights), "in", valueOnly = TRUE)
 pdf(file.path(PLOT, "ec_beta_quadrant.pdf"), width = w, height = h, useDingbats = FALSE, bg = "white"); grid.draw(g)
 invisible(dev.off()); cat(sprintf("ec_beta_quadrant.pdf: %.2f x %.2f in, panels %d x %d pt\n", w, h, PANEL_PT, PANEL_PT))
+
+# 1b. quadrant counts (user, 2026-11-30: bar plot of the 7.1o DE "similar to ec_de_counts.pdf", option A): number of
+#   beta-axis genes per quadrant of the KO call, per EC type; genes not changed in KO left out (counts in the caption)
+qc <- q[quadrant != "not changed in KO", .N, by = .(ec, quadrant)][CJ(ec = c("EC1", "EC2"), quadrant = levels(q$quadrant)[1:4]),
+                                                                   on = .(ec, quadrant)]
+qc[is.na(N), N := 0L]
+qc[, quadrant := factor(quadrant, levels = rev(levels(q$quadrant)[1:4]))]
+nc <- q[quadrant == "not changed in KO", .N, by = ec]
+p <- ggplot(qc, aes(N, quadrant, fill = quadrant)) + geom_col(width = 0.7) +
+  geom_text(aes(label = format(N, big.mark = ",")), hjust = -0.2, size = 7 / .pt) +
+  scale_fill_manual(values = QCOL, guide = "none") +
+  scale_x_continuous(breaks = c(0, 100, 200), expand = expansion(c(0, 0.2))) + facet_wrap(~ec, nrow = 1) +
+  labs(x = "Beta-axis genes changed in KO EC\n(FDR < 0.05, |log2FC| >= 0.5)", y = NULL,
+       caption = sprintf("Not changed in KO: EC1 %s, EC2 %s beta-axis genes.", format(nc$N[nc$ec == "EC1"], big.mark = ","),
+                         format(nc$N[nc$ec == "EC2"], big.mark = ","))) +
+  base + theme(axis.title = element_text(size = 8), axis.text = element_text(size = 7, colour = "black"),
+               strip.text = element_text(size = 8), plot.caption = element_text(size = 6, hjust = 0),
+               plot.caption.position = "plot", panel.spacing = unit(10, "pt"))
+ggsave(file.path(PLOT, "ec_beta_quadrant_counts.pdf"), p, width = 4.6, height = 1.7, useDingbats = FALSE)
+print(dcast(qc, quadrant ~ ec, value.var = "N"))
 
 # 2. scores
 x <- fread(cmd = "gzcat reports/ec_beta_D22/cells.csv.gz")
