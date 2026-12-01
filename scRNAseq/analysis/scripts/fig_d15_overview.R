@@ -8,12 +8,15 @@
 # Outputs in plot/D15/ (git-ignored):
 #   umap_D15_r{res}.pdf           all cells by Leiden cluster (res = 0.2, 0.4)
 #   umap_D15_r0.2_genotype.pdf    control | KO
-#   umap_D15_endocrine_names.pdf  the 11 named endocrine subclusters on the whole-day UMAP, other cells grey
+#   umap_D15_endocrine_names.pdf  the 11 named endocrine subclusters on the whole-day UMAP, other cells grey; colours
+#                                 from study_config/annotation/label_colours.tsv (the endocrine compartment scheme,
+#                                 as fig_umap_labels.R), legend in lineage order, no title (user, 2026-12-01)
+#   umap_core/umap_D15_endocrine_names.png  its plotting square only (no axes, legend), PANEL_CM at PNG_DPI
 #   dotplot_D15_r{res}.pdf        marker genes by cluster, control and KO side by side
 # Usage (from scRNAseq/): Rscript analysis/scripts/fig_d15_overview.R
 suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(grid) })
 PLOT <- Sys.getenv("PLOT_DIR", "plot/D15"); dir.create(PLOT, showWarnings = FALSE, recursive = TRUE)
-PANEL_CM <- 6; POINT_SIZE <- 0.6; SEED <- 1234; GREY <- "#e3e3e3"; MIN_CELLS <- 20
+PANEL_CM <- 6; POINT_SIZE <- 0.6; SEED <- 1234; GREY <- "#e3e3e3"; MIN_CELLS <- 20; PNG_DPI <- 600
 GENO <- c(ctr = "Control", KO = "ISL1 KO")
 SCALE <- c("#bdbdbd", "#fcbba1", "#ef3b2c", "#99000d")
 CL <- c("#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd", "#8c564b", "#e377c2", "#7f7f7f", "#bcbd22", "#17becf",
@@ -110,17 +113,23 @@ p <- ggplot(x, aes(UMAP1, UMAP2)) + geom_point(data = bg, colour = GREY, size = 
 save_fixed(p, file.path(PLOT, "umap_D15_r0.2_genotype.pdf"))
 
 # endocrine subcluster names on the whole-day UMAP
-lvn <- nm$label
+# lineage order and colours as the D15 endocrine UMAP (fig_umap_labels.R ENDO_ORDER, label_colours.tsv)
+lvn <- c("ENP1", "ENP2", "ENP_FEV_high", "ENP_PHOX2A+", "pre_EC", "pre_beta1", "pre_beta2", "pre_alpha",
+         "pre_alpha_KO", "pre_delta", "KO_only")
+stopifnot(setequal(lvn, nm$label))
+lc <- fread("study_config/annotation/label_colours.tsv")
+np <- setNames(lc$colour[match(lvn, lc$label)], lvn); stopifnot(!anyNA(np))
 x[, en := factor(endo, lvn)]
-np <- setNames(c("#ff7f0e", "#bcbd22", "#8c6d31", "#17becf", "#d62728", "#1f77b4", "#8c564b", "#9467bd", "#fdae6b",
-                 "#6baed6", "#000000"), lvn)
 n <- x[!is.na(en), .N, by = en]
 p <- ggplot(x, aes(UMAP1, UMAP2)) + geom_point(data = x[is.na(en)], colour = GREY, size = POINT_SIZE, stroke = 0) +
   geom_point(data = x[!is.na(en)], aes(colour = en), size = POINT_SIZE, stroke = 0) +
   scale_colour_manual(values = np, name = "endocrine subcluster (7.1d)",
                       labels = function(b) sprintf("%s (%s)", b, n_fmt(n$N[match(b, n$en)]))) +
-  guides(colour = guide_legend(override.aes = list(size = 2.5))) + lims +
-  labs(title = sprintf("D15: named endocrine subclusters (%s cells); other cells grey", n_fmt(x[!is.na(en), .N]))) +
-  base_th
+  guides(colour = guide_legend(override.aes = list(size = 2.5))) + lims + base_th
 save_fixed(p, file.path(PLOT, "umap_D15_endocrine_names.pdf"))
+# UMAP core: the panel only (same limits, point size and physical size as the PDF panel), as fig_umap_labels.R
+dir.create(file.path(PLOT, "umap_core"), showWarnings = FALSE)
+ggsave(file.path(PLOT, "umap_core", "umap_D15_endocrine_names.png"),
+       p + theme_void() + theme(legend.position = "none", plot.margin = margin(0, 0, 0, 0)),
+       width = PANEL_CM, height = PANEL_CM, units = "cm", dpi = PNG_DPI, bg = "white")
 cat("wrote", PLOT, "\n")
