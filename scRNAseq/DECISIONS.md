@@ -316,6 +316,8 @@ Cells kept after 1.3: 46,477 (per-sample table from `analysis/scripts/1.4_qc_cel
       - Labels: D15 ENP1, ENP2, ENP_FEV_high, pre_EC and pre_alpha_KO, both pre_EC and pre_alpha_KO kept (user,
         2026-12-01). Control 444 alpha-leaning / 730 beta-leaning / 180
         EC-committed; KO 924 / 445 / 1,008. Bias within 0.45-0.55 (assigned by a small difference): control 127, KO 196.
+      - KO cells are grouped by the same rule (bias 0.5, P(alpha) + P(beta) >= 0.05) from the same all-cells fates; no
+        expression classifier (user, 2026-12-01).
       - Caveat: the fates come from the pseudotime kernel, so the bias is not fully independent of pseudotime.
     - Outputs `day_analysis/D15/trajectory/alpha_bias/{D15,D15_D22}/`; report `results/trajectory/alpha_bias/index.html`
       (`analysis/scripts/build_alpha_bias_report.py`, Mac).
