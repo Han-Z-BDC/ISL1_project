@@ -14,8 +14,11 @@
 #                            2026-12-01: "make the cellrank fate UMAP plots like D15"): pseudotime kernel, run on all
 #                            cells (7.4d, the one fate set used); nodes + arrows = the Slingshot path to that end state per
 #                            genotype (median position, area = that genotype's cells; dashed circle = < 20 cells), as D15
+#   alpha_bias_umap.pdf, alpha_bias_hist.pdf   P(alpha) / (P(alpha) + P(beta)) of D15 ENP1, ENP2, ENP_FEV_high, pre_EC,
+#                            pre_alpha_KO (7.3i D15_D22, the same all-cells pseudotime-kernel fates), as the D15 figure 7
+#                            (user, 2026-12-01); x = P(alpha) + P(beta) < 0.05
 #   png/ UMAP cores (plotting square only, curves / arrows kept, PANEL_CM at PNG_DPI): slingshot_umap_{ctr,KO,all},
-#     lineage_tree, cellrank_fate_{beta,alpha,EC2,EC1}_{ctr,KO}
+#     lineage_tree, cellrank_fate_{beta,alpha,EC2,EC1}_{ctr,KO}, alpha_bias_umap_{ctr,KO}
 # Usage (from scRNAseq/ or the fig_regen folder): Rscript analysis/scripts/fig_d15_d22_trajectory.R
 suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(grid) })
 INT <- Sys.getenv("INT_DIR", "/scratch/alpine/hzhu10@xsede.org/ISL1_scRNAseq/out_all/day_analysis/integration_D15_D22_endocrine_alpha_beta_EC")
@@ -190,4 +193,44 @@ for (e in ENDS) for (gt in names(GENO)) core_png(list(
   geom_point(data = fl[fate == FLAB[[e]] & genotype == gt], aes(UMAP1, UMAP2, colour = p), size = POINT_SIZE, stroke = 0),
   node_layers(nodes[fate == FLAB[[e]] & genotype == gt], fedges[fate == FLAB[[e]] & genotype == gt]),
   FATE_SCALE), file.path(PNG, sprintf("cellrank_fate_%s_%s.png", END_NAME[[e]], gt)))
+# 4. alpha vs beta bias of the D15 progenitors (7.3i, D15_D22), as fig_d15_trajectory.R figure 7
+AB <- Sys.getenv("AB_FILE", file.path(dirname(INT), "D15", "trajectory", "alpha_bias", "D15_D22", "alpha_bias_cells_pseudotime.csv"))
+BIAS_SCALE <- scale_colour_gradientn(colours = c("#08519c", "#7b3fa0", "#cb181d"), limits = c(0, 1),
+                                     name = "alpha bias\n0 = beta\n1 = alpha")
+GCOL <- c(ctr = "#2166ac", KO = "#d6604d")
+ab <- fread(AB); setnames(ab, 1, "barcode")
+ab <- merge(x[, .(barcode, panel, UMAP1, UMAP2)], ab[, .(barcode, lab, genotype, bias, S)], by = "barcode")
+stopifnot(nrow(ab) == nrow(fread(AB)))
+ab[, lab := factor(lab, levels = intersect(ORDER, unique(lab)))]
+setorder(ab, -S)
+p <- ggplot(x, aes(UMAP1, UMAP2)) + geom_point(colour = GREY, size = POINT_SIZE, stroke = 0) +
+  geom_point(data = ab[S >= 0.05], aes(colour = bias), size = POINT_SIZE, stroke = 0) +
+  geom_point(data = ab[S < 0.05], colour = "black", shape = 4, size = 0.6, stroke = 0.3) +
+  facet_wrap(~panel, nrow = 1) + BIAS_SCALE + umap_theme +
+  labs(title = "Alpha vs beta bias of the D15 progenitors (CellRank, pseudotime kernel, all cells)",
+       subtitle = sprintf("%s; x = P(alpha) + P(beta) < 0.05", paste(levels(ab$lab), collapse = ", ")))
+save_fixed(p, file.path(PLOT, "alpha_bias_umap.pdf"))
+for (gt in names(GENO)) core_png(list(
+  geom_point(data = x[genotype == gt], aes(UMAP1, UMAP2), colour = GREY, size = POINT_SIZE, stroke = 0),
+  geom_point(data = ab[genotype == gt & S >= 0.05], aes(UMAP1, UMAP2, colour = bias), size = POINT_SIZE, stroke = 0),
+  geom_point(data = ab[genotype == gt & S < 0.05], aes(UMAP1, UMAP2), colour = "black", shape = 4, size = 0.6, stroke = 0.3),
+  BIAS_SCALE), file.path(PNG, sprintf("alpha_bias_umap_%s.png", gt)))
+md <- ab[, .(m = median(bias, na.rm = TRUE), n = .N), by = .(lab, genotype)]
+md[, txt := sprintf("%s median %.2f (n %s)", GENO[genotype], m, n_fmt(n))]
+md[, genotype := factor(genotype, levels = names(GENO))]
+md <- md[order(lab, genotype), .(txt = paste(txt, collapse = "\n")), by = lab]
+strip <- setNames(sprintf("%s\n%s", md$lab, md$txt), md$lab)
+ab[, labf := factor(strip[as.character(lab)], levels = strip[levels(lab)])]
+print(md)
+p <- ggplot(ab, aes(bias, fill = genotype, colour = genotype)) +
+  geom_histogram(aes(y = after_stat(density)), binwidth = 0.025, boundary = 0, alpha = 0.35, position = "identity",
+                 linewidth = 0.25) +
+  facet_wrap(~labf, nrow = 1, scales = "free_y") +
+  scale_fill_manual(values = GCOL, labels = GENO, name = NULL) + scale_colour_manual(values = GCOL, labels = GENO, name = NULL) +
+  scale_x_continuous(limits = c(0, 1)) +
+  labs(x = "alpha bias = P(alpha) / (P(alpha) + P(beta))   (0 = beta, 1 = alpha)", y = "density",
+       title = "Distribution of the alpha vs beta bias (D15 + D22)") +
+  theme_classic(base_size = 8) + theme(strip.background = element_blank(), strip.text = element_text(size = 6.5),
+                                       plot.title = element_text(face = "bold"), legend.position = "top")
+ggsave(file.path(PLOT, "alpha_bias_hist.pdf"), p, width = 11.5, height = 2.9, useDingbats = FALSE)
 cat("wrote", PLOT, "\n")
