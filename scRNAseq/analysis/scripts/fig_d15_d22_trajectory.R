@@ -22,6 +22,9 @@
 #   progenitor_groups_umap.pdf  the grouping of the D15 cells on the UMAP, control | KO (user, 2026-12-01: "also plot the
 #                            grouping"): alpha-leaning (bias > 0.5), beta-leaning (bias < 0.5), EC-committed (P(alpha) +
 #                            P(beta) < 0.05); colours SC_alpha / SC_beta label colours, EC-committed dark grey
+#   progenitor_groups_bars.pdf  % alpha-leaning / beta-leaning / EC-committed per D15 cluster, one stacked bar per
+#                            replicate (control rep1, rep2 | KO rep1, rep2), cells per bar on top (user, 2026-12-01:
+#                            "stacked bar plots per cluster with replicate values"); progenitor_groups_bars.tsv
 #   png/ UMAP cores (plotting square only, curves / arrows kept, PANEL_CM at PNG_DPI): slingshot_umap_{ctr,KO,all},
 #     lineage_tree, cellrank_fate_{beta,alpha,EC2,EC1}_{ctr,KO}, alpha_bias_umap_{ctr,KO}, progenitor_groups_umap_{ctr,KO}
 # Usage (from scRNAseq/ or the fig_regen folder): Rscript analysis/scripts/fig_d15_d22_trajectory.R
@@ -252,6 +255,32 @@ for (gt in names(GENO)) core_png(list(
   geom_point(data = x[genotype == gt], aes(UMAP1, UMAP2), colour = GREY, size = POINT_SIZE, stroke = 0),
   geom_point(data = abg[genotype == gt], aes(UMAP1, UMAP2, colour = grp), size = POINT_SIZE, stroke = 0),
   scale_colour_manual(values = GCOL3)), file.path(PNG, sprintf("progenitor_groups_umap_%s.png", gt)))
+
+# 4c. stacked bars per cluster, one bar per replicate
+smp <- ce[, .(barcode, sample)]
+abs_ <- merge(ab[, .(barcode, lab, genotype, grp)], smp, by = "barcode"); stopifnot(nrow(abs_) == nrow(ab))
+abs_[, rep := sub(".*_(rep[0-9]+)$", "\\1", sample)]
+bc <- abs_[, .N, by = .(lab, genotype, rep, grp)][, pct := 100 * N / sum(N), by = .(lab, genotype, rep)]
+bn <- abs_[, .(n = .N), by = .(lab, genotype, rep)]
+fwrite(dcast(bc, lab + genotype + rep ~ grp, value.var = "pct", fill = 0)[bn, on = .(lab, genotype, rep)][
+  order(match(lab, ORDER), -genotype, rep)], file.path(PLOT, "progenitor_groups_bars.tsv"), sep = "\t")
+bc[, `:=`(bar = factor(sprintf("%s %s", fifelse(genotype == "ctr", "Ctr", "KO"), rep),
+                       levels = c("Ctr rep1", "Ctr rep2", "KO rep1", "KO rep2")),
+          lab = factor(lab, levels = intersect(ORDER, unique(lab))), grp = factor(grp, levels = rev(GRP)))]
+bn[, `:=`(bar = factor(sprintf("%s %s", fifelse(genotype == "ctr", "Ctr", "KO"), rep), levels = levels(bc$bar)),
+          lab = factor(lab, levels = levels(bc$lab)))]
+p <- ggplot(bc, aes(bar, pct, fill = grp)) + geom_col(width = 0.8, colour = "white", linewidth = 0.15) +
+  geom_text(data = bn, aes(bar, 103, label = n_fmt(n)), inherit.aes = FALSE, size = 5 / .pt, vjust = 0) +
+  facet_grid(. ~ lab, scales = "free_x", space = "free_x") +
+  scale_fill_manual(values = GCOL3, breaks = GRP, name = NULL) +
+  scale_y_continuous(limits = c(0, 108), breaks = seq(0, 100, 25), expand = c(0, 0)) +
+  labs(x = NULL, y = "% of cells", title = "D15 progenitor groups per cluster and replicate",
+       subtitle = "CellRank fates (pseudotime kernel, all cells); numbers = cells per replicate") +
+  theme_classic(base_size = 7) +
+  theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5, size = 6), strip.background = element_blank(),
+        strip.text = element_text(face = "bold", size = 6.5), panel.spacing = unit(0.15, "cm"),
+        plot.title = element_text(face = "bold"), legend.position = "top", legend.key.size = unit(0.3, "cm"))
+ggsave(file.path(PLOT, "progenitor_groups_bars.pdf"), p, width = 7.2, height = 3, useDingbats = FALSE)
 
 md <- ab[, .(m = median(bias[S >= 0.05], na.rm = TRUE), n = sum(S >= 0.05), n_ec = sum(S < 0.05)), by = .(lab, genotype)]
 md[, txt := sprintf("%s median %.2f (n %s; EC-committed %s)", GENO[genotype], m, n_fmt(n), n_fmt(n_ec))]
