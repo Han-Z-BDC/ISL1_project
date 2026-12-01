@@ -208,17 +208,20 @@ ab <- merge(x[, .(barcode, panel, UMAP1, UMAP2)], ab[, .(barcode, lab, genotype,
 stopifnot(nrow(ab) == nrow(fread(AB)))
 ab[, lab := factor(lab, levels = intersect(ORDER, unique(lab)))]
 setorder(ab, -S)
+# x (EC-committed) drawn under the coloured D15 cells, above the grey background (user, 2026-12-01: "x too dark",
+# chose "Option 2, under" over a lighter x on top)
+bias_layers <- function(d) list(
+  geom_point(data = d[S < 0.05], aes(UMAP1, UMAP2), colour = "black", shape = 4, size = 0.6, stroke = 0.3),
+  geom_point(data = d[S >= 0.05], aes(UMAP1, UMAP2, colour = bias), size = POINT_SIZE, stroke = 0))
 p <- ggplot(x, aes(UMAP1, UMAP2)) + geom_point(colour = GREY, size = POINT_SIZE, stroke = 0) +
-  geom_point(data = ab[S >= 0.05], aes(colour = bias), size = POINT_SIZE, stroke = 0) +
-  geom_point(data = ab[S < 0.05], colour = "black", shape = 4, size = 0.6, stroke = 0.3) +
+  bias_layers(ab) +
   facet_wrap(~panel, nrow = 1) + BIAS_SCALE + umap_theme +
   labs(title = "Alpha vs beta bias of the D15 progenitors (CellRank, pseudotime kernel, all cells)",
        subtitle = sprintf("%s; x = EC-committed (P(alpha) + P(beta) < 0.05)", paste(levels(ab$lab), collapse = ", ")))
 save_fixed(p, file.path(PLOT, "alpha_bias_umap.pdf"))
 for (gt in names(GENO)) core_png(list(
   geom_point(data = x[genotype == gt], aes(UMAP1, UMAP2), colour = GREY, size = POINT_SIZE, stroke = 0),
-  geom_point(data = ab[genotype == gt & S >= 0.05], aes(UMAP1, UMAP2, colour = bias), size = POINT_SIZE, stroke = 0),
-  geom_point(data = ab[genotype == gt & S < 0.05], aes(UMAP1, UMAP2), colour = "black", shape = 4, size = 0.6, stroke = 0.3),
+  bias_layers(ab[genotype == gt]),
   BIAS_SCALE), file.path(PNG, sprintf("alpha_bias_umap_%s.png", gt)))
 # histogram: only the cells grouped as alpha- / beta-leaning (P(alpha) + P(beta) >= 0.05); EC-committed cells (< 0.05)
 # counted in the strip (user, 2026-12-01: "drop EC-leaning"; group named EC-committed by the user)
