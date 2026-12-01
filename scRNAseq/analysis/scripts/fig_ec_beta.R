@@ -96,21 +96,22 @@ invisible(dev.off()); cat(sprintf("ec_beta_quadrant.pdf: %.2f x %.2f in, panels 
 #   then ctr EC1 vs beta and ctr EC2 vs beta"): the 7.1o model (summary.csv; FDR < 0.05, |log2FC| >= 0.5), total
 #   DE genes per contrast, KO contrasts red, reference contrasts grey, as ec_de_counts.pdf (7.1m)
 dc <- fread(file.path(D, "summary.csv"))
-CON <- c(KO_EC1_vs_ctr_EC1 = "KO vs ctr, EC1", KO_EC2_vs_ctr_EC2 = "KO vs ctr, EC2",
-         ctr_beta_vs_ctr_EC1 = "EC1 vs beta (ctr)", ctr_beta_vs_ctr_EC2 = "EC2 vs beta (ctr)")
+CON <- c(KO_EC1_vs_ctr_EC1 = "KO vs ctr\nEC1", KO_EC2_vs_ctr_EC2 = "KO vs ctr\nEC2",
+         ctr_beta_vs_ctr_EC1 = "EC1 vs\nbeta (ctr)", ctr_beta_vs_ctr_EC2 = "EC2 vs\nbeta (ctr)")
 dc <- dc[match(names(CON), contrast)]; stopifnot(!anyNA(dc$contrast))
-dc[, `:=`(n = up + down, what = factor(CON[contrast], levels = rev(CON)),
+dc[, `:=`(n = up + down, what = factor(CON[contrast], levels = CON),
           kind = fifelse(grepl("^KO", contrast), "KO vs control", "reference"))]
-p <- ggplot(dc, aes(n, what, fill = kind)) + geom_col(width = 0.7) +
-  geom_text(aes(label = format(n, big.mark = ",")), hjust = -0.15, size = 7 / .pt) +
+# vertical bars (user, 2026-11-30: "plot it perpendicular")
+p <- ggplot(dc, aes(what, n, fill = kind)) + geom_col(width = 0.7) +
+  geom_text(aes(label = format(n, big.mark = ",")), vjust = -0.4, size = 7 / .pt) +
   scale_fill_manual(values = c(`KO vs control` = "#b2182b", reference = "grey65"), name = NULL) +
-  scale_x_continuous(breaks = seq(0, 6000, 2000), expand = expansion(c(0, 0.18)),
+  scale_y_continuous(breaks = seq(0, 6000, 2000), expand = expansion(c(0, 0.1)),
                      labels = function(x) format(x, big.mark = ",", trim = TRUE)) +
-  labs(x = "DE genes (FDR < 0.05, |log2FC| >= 0.5)", y = NULL) +
+  labs(y = "DE genes\n(FDR < 0.05, |log2FC| >= 0.5)", x = NULL) +
   base + theme(axis.title = element_text(size = 8), axis.text = element_text(size = 7, colour = "black"),
                legend.position = "bottom", legend.text = element_text(size = 7), legend.key.size = unit(0.25, "cm"),
                legend.margin = margin(0, 0, 0, 0))
-ggsave(file.path(PLOT, "ec_beta_de_counts.pdf"), p, width = 3.2, height = 1.7, useDingbats = FALSE)
+ggsave(file.path(PLOT, "ec_beta_de_counts.pdf"), p, width = 2.8, height = 2.4, useDingbats = FALSE)
 print(dc[, .(contrast, up, down, n)])
 
 # 2. scores
