@@ -1,0 +1,26 @@
+#!/bin/bash
+#SBATCH --job-name=int15b_homer
+#SBATCH --account=amc-general
+#SBATCH --partition=acpu
+#SBATCH --qos=cpu-normal
+#SBATCH --time=04:00:00
+#SBATCH --cpus-per-task=12
+#SBATCH --mem=45G
+#SBATCH --output=/pl/active/ZhuLab_BDC/GitHub/ISL1_project/integration/logs/%x.%A_%a.out
+# Step 15b: HOMER C1 vs C4 (settings as steps 13b / CUT&RUN 11b: -size given, -mask, known + de novo 8/10/12 bp,
+# -bg = the other cluster's peaks of the same type). Array index: 0 C1_vs_C4_promoter, 1 C4_vs_C1_promoter,
+# 2 C1_vs_C4_enhancer, 3 C4_vs_C1_enhancer.  sbatch --array=0-3 --dependency=afterok:<15a> scripts/15b_c1_c4_homer.sb
+set -euo pipefail
+source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/integration/config.sh
+: "${SLURM_ARRAY_TASK_ID:?ERROR: submit as an array}"
+RUNS=(C1_vs_C4_promoter C4_vs_C1_promoter C1_vs_C4_enhancer C4_vs_C1_enhancer)
+r=${RUNS[${SLURM_ARRAY_TASK_ID}]}; tg=${r%%_vs_*}; rest=${r#*_vs_}; bgc=${rest%%_*}; ty=${r##*_}
+O=${RESULTS}/15_c1_c4_motifs; IN=${O}/inputs; R=${O}/homer/${r}
+P=/scratch/alpine/hzhu10@xsede.org/homer_preparsed/int15_${r}
+export PATH=${HOMER_BIN}:${PATH}
+rm -rf "${R}" "${P}"; mkdir -p "${P}" "${O}/homer"
+echo "${r}: $(wc -l < "${IN}/${tg}_${ty}.bed") targets (${tg}), $(wc -l < "${IN}/${bgc}_${ty}.bed") background (${bgc})"
+findMotifsGenome.pl "${IN}/${tg}_${ty}.bed" "${HOMER_FA}" "${R}" -size given -mask -len 8,10,12 \
+  -p "${SLURM_CPUS_PER_TASK}" -preparsedDir "${P}" -bg "${IN}/${bgc}_${ty}.bed"
+rm -rf "${P}"
+[[ -s "${R}/knownResults.txt" ]] || { echo "ERROR: no knownResults.txt in ${R}" >&2; exit 1; }

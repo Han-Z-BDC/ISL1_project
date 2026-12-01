@@ -71,6 +71,7 @@ Run on Alpine from this folder with `sbatch`; outputs in `results/` (not in git)
 | 12 ISL1 signal at enhancer vs TSS sites of the cluster targets | `scripts/12_element_signal.sb` (acpu, 2 CPUs, 7 GB; after `12_trajectory_binding.sb`) | `results/12_trajectory_binding/`: `target_all_sites.tsv`, `target_all_sites.bed`, `target_all_sites_matrix.gz` (every candidate site), `element_tests.tsv` (enhancer vs TSS per cluster, with sensitivity; BH FDR), `element_vs_rest.tsv` (each cluster vs the other nine, global F test), `isl1_element_signal.pdf` |
 | 13 HOMER motifs of the promoter and enhancer peaks of each trajectory cluster | `scripts/13a_cluster_motifs_inputs.sb` (acpu, 4 CPUs, 15 GB), `13b_cluster_motifs_homer.sb` (array 0-39; acpu, 12 CPUs, 45 GB), `13c_cluster_motifs_summary.sb`; `13_cluster_motifs.R`; needs step 12 and CUT&RUN steps 04 / 11a / 13 | `results/13_cluster_motifs/`: `sets.tsv` (cluster, promoter / enhancer, site, summit window), `windows.bed`, `windows.annotatePeaks.txt`, `inputs/` (target and background BEDs), `qc.tsv`, `homer/<set>_<background>/`, `known_motifs.tsv` (all known motifs x 40 runs), `cluster_motifs_heatmap_matched.pdf`, `cluster_motifs_heatmap_other.pdf` |
 | 14 Cluster-specific motif enrichment, promoter and enhancer effects | `scripts/14a_cluster_motif_scan.sb` (acpu, 8 CPUs, 30 GB), `14b_cluster_motif_model.sb` (acpu, 4 CPUs, 15 GB); `14_cluster_motif_model.R`; needs step 13a | `results/14_cluster_motif_model/`: `motif_counts.annotatePeaks.txt`, `signal.tab`, `windows.tsv` (per window: type, class, GC, CpG, ISL1 signal, motif presence), `motif_effects.tsv` (motif x cluster x type: OR, CI, p, FDR, count-model p, interaction), `motif_type_effect.tsv` (enhancer vs promoter per motif), `cluster_motif_effects.pdf` |
+| 15 Motifs of C1 (beta-leaning) vs C4 (alpha-leaning) ISL1 peaks | `scripts/15a_c1_c4_model.sb` (acpu, 2 CPUs, 7 GB), `15b_c1_c4_homer.sb` (array 0-3; acpu, 12 CPUs, 45 GB), `15c_c1_c4_homer_summary.sb`; `15_c1_c4_motifs.R`; needs steps 13a and 14 | `results/15_c1_c4_motifs/`: `inputs/` (C1 / C4 promoter / enhancer BEDs), `model_effects.tsv`, `c1_c4_motif_model.pdf` (volcanoes), `homer/<run>/`, `homer_known.tsv` |
 
 Step 02 reads `timecourse_clusters_LRT_interaction.tsv`, which the bulk report builder writes on the Mac; it is
 copied to `bulkRNAseq_ISL1_KO_timecourse/results/DE_DESeq2/` on Alpine.
@@ -693,3 +694,25 @@ Results:
   (unadjusted, FOXA1 20% vs 7%, Nkx6.1 37% vs 18% at enhancer vs promoter peaks; E2F3 and NFY more common at promoters).
 - Conclusion: the ISL1 peaks of the ten trajectory clusters, promoter or enhancer, have the same motif content; the
   cluster differences in step 13 reflect GC / genomic context and peak strength, not cluster-specific cofactor motifs.
+
+### 15 Motifs of C1 (beta-leaning) vs C4 (alpha-leaning) ISL1 peaks
+
+User, 2026-12-01: "I only want to compare those two because C1 is more beta cell and C4 is more alpha cell"; both the
+model and direct HOMER.
+
+- Peaks: the step 13 windows of C1 and C4; the 34 sites shared by C1 and C4 left out. Promoter: C1 193, C4 176;
+  enhancer: C1 318, C4 307.
+- Model: per motif (the 312 of step 14), `glm(present ~ type + type:C1 + GC + CpG + class + ISL1 signal, binomial)` on
+  the C1 and C4 windows; C1 vs C4 odds ratio within promoter and enhancer peaks; BH over motifs per type.
+- HOMER: C1 vs C4 and C4 vs C1 per type, the other cluster's peaks of the same type as background (as step 13).
+
+Results:
+- Model: no motif at FDR < 0.1 in promoter or enhancer peaks (624 tests; p < 0.01: 2 vs 6 expected); no interaction.
+  Nominal leads: C1 promoters Otx2-like homeobox (10.4% vs 3.4%, p 0.006) and MafB (10 vs 1 peaks, 5.2% vs 0.6%, too
+  sparse to test); C4 promoters FOXA1 (10.8% vs 4.7%, p 0.05); C1 enhancers Rfx2 (4.7% vs 1.6%, p 0.04).
+- HOMER (q < 0.05, vertebrate motifs): C1 promoters MafB (q 1e-4), USF, Otx2 / GSC homeobox; C4 promoters Oct (POU)
+  and FOXA1 / FOXK2; C1 enhancers RFX (Rfx2 q 4e-5) and nuclear receptors (THRb, ESRR, PPAR / RXR DR1); C4 enhancers
+  only weak hits. De novo motifs: no convincing vertebrate match (11-15% of targets, mostly plant / yeast / fly best
+  guesses).
+- The HOMER hits rest on few peaks (3-12% of about 180-320 sequences) against a background of similar size, and do not
+  survive covariate adjustment and BH in the model; treat MafB / RFX (C1) and FOXA (C4) as candidates, not results.
