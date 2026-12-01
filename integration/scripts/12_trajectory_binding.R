@@ -215,20 +215,27 @@ if (mode == "plot") {
   # sized to sit next to the scRNAseq gene-pattern heatmap (fig_d15_gene_patterns.R: heatmap area 2.5 x 3.5 in, 52
   # bins over 6 curves with 0.06 cm gaps, 0.04 cm gaps between clusters): each day as wide as one beta / alpha curve
   # there (9 bins), panel area 3.5 in tall, cluster heights in proportion to their genes, same gaps; plus a narrow
-  # element bar on the left
+  # element bar on the left, with the number of TSS-bound and enhancer-only targets of each cluster next to its two
+  # segments (user, 2026-12-01: "label separately for the number of targets that has a TSS ISL1 binding and enhancer
+  # only ISL1 binding"); strips = cluster names only
   GAP_X <- 0.06; GAP_Y <- 0.04                                   # cm
-  DAY_W <- (2.5 - 5 * GAP_X / 2.54) / 52 * 9; HM_H <- 3.5; BAR_W <- 0.07   # inches
+  DAY_W <- (2.5 - 5 * GAP_X / 2.54) / 52 * 9; HM_H <- 3.5; BAR_W <- 0.2   # inches
   ECOL <- c(TSS = "#08306b", enhancer = "#9ecae1")
   ns <- rs[, .N, by = group]
-  BL <- setNames(sprintf("%s\n%s", ns$group, format(ns$N, big.mark = ",")), as.character(ns$group))
+  BL <- setNames(as.character(ns$group), as.character(ns$group))
   COLS <- c("bar", DAYS)
   ht[, `:=`(glab = factor(BL[as.character(group)], levels = BL[CL]), col = factor(day, levels = COLS))]
   bar <- rs[, .(row, element, glab = factor(BL[as.character(group)], levels = BL[CL]),
                 col = factor("bar", levels = COLS))]
+  # bar column x range 100-110 (outside the -2 / 0 / +2 kb breaks): counts right-aligned at 106.3, bar 107-110
+  nl <- rs[, .(N = .N, y = (min(row) + max(row)) / 2), by = .(group, element)]
+  nl[, `:=`(glab = factor(BL[as.character(group)], levels = BL[CL]), col = factor("bar", levels = COLS))]
   p3 <- ggplot(ht, aes(pos, row)) + geom_raster(aes(fill = sc)) +
-    geom_rect(data = bar[element == "TSS"], aes(xmin = 10, xmax = 11, ymin = row - 0.5, ymax = row + 0.5),
+    geom_blank(data = nl, aes(x = 100, y = y), inherit.aes = FALSE) +
+    geom_text(data = nl, aes(x = 106.3, y = y, label = N), hjust = 1, size = 5 / .pt, inherit.aes = FALSE) +
+    geom_rect(data = bar[element == "TSS"], aes(xmin = 107, xmax = 110, ymin = row - 0.5, ymax = row + 0.5),
               fill = ECOL[["TSS"]], inherit.aes = FALSE) +
-    geom_rect(data = bar[element == "enhancer"], aes(xmin = 10, xmax = 11, ymin = row - 0.5, ymax = row + 0.5),
+    geom_rect(data = bar[element == "enhancer"], aes(xmin = 107, xmax = 110, ymin = row - 0.5, ymax = row + 0.5),
               fill = ECOL[["enhancer"]], inherit.aes = FALSE) +
     facet_grid(glab ~ col, scales = "free", space = "free_y", switch = "y",
                labeller = labeller(col = function(x) ifelse(x == "bar", "", x))) +
@@ -239,8 +246,9 @@ if (mode == "plot") {
     labs(x = "kb from ISL1 summit", y = NULL, title = "ISL1 CUT&RUN at the direct targets",
          subtitle = sprintf(paste0("ISL1 targets (%s genes), strongest ISL1\nsite centred on its summit; bar: ",
                                    "TSS-bound\n(dark, site within +/- 1 kb of the TSS) or\nenhancer only (light, site ",
-                                   "in a linked ABC\nelement); mean of 3 libraries per day,\nbackground-normalised CPM; ",
-                                   "sorted by mean\nsignal +/- %d bp; capped at the 99th\npercentile"),
+                                   "in a linked ABC\nelement), with the number of targets;\nmean of 3 libraries per ",
+                                   "day, background-\nnormalised CPM; sorted by mean signal\n+/- %d bp; capped at the ",
+                                   "99th percentile"),
                             format(nrow(rs), big.mark = ","), CORE)) +
     theme_minimal(base_size = 7) +
     theme(panel.grid = element_blank(), panel.spacing.x = unit(GAP_X, "cm"), panel.spacing.y = unit(GAP_Y, "cm"),

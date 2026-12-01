@@ -428,7 +428,7 @@ k = 10) have an ISL1 site, per CUT&RUN stage and at any stage, and the ISL1 sign
   a site within ±1 kb of a TSS for the 1,349 TSS-bound genes, a site in a linked ABC element for the 1,008
   enhancer-only genes; each row centred on that site's strongest MACS3 summit (max -log10 p among the libraries of
   the days the site was called on, the CUT&RUN step 06 rule; `scripts/isl1_summits.R`; summit found for all sites); TSS-bound rows first in each cluster, marked by a bar on the left (dark =
-  TSS, light = enhancer only), genes sorted within each part by mean signal over ±500 bp and the three days; colour
+  TSS, light = enhancer only) with the number of TSS-bound and enhancer-only targets of each cluster next to it, genes sorted within each part by mean signal over ±500 bp and the three days; colour
   cap = 99th percentile of these rows. Sized to sit next to the scRNAseq gene-pattern heatmap (panel area 3.5 in
   tall, cluster heights in proportion to their targets, each day as wide as one beta / alpha curve there, 0.41 in). The mean profiles keep the background (dashed). The bigWigs are copied to node-local disk first (read from
   /scratch, the parallel workers stalled on I/O).
