@@ -313,9 +313,11 @@ Cells kept after 1.3: 46,477 (per-sample table from `analysis/scripts/1.4_qc_cel
         Three groups, no mixed group: **alpha-leaning** = P(alpha) + P(beta) >= 0.05 and bias > 0.5; **beta-leaning** =
         P(alpha) + P(beta) >= 0.05 and bias < 0.5; **EC-committed** = P(alpha) + P(beta) < 0.05 (P(EC) > 0.95; user:
         "those cells are already not competent for canonical islet endocrine cells").
-      - Labels: D15 ENP1, ENP2, ENP_FEV_high, pre_EC and pre_alpha_KO, both pre_EC and pre_alpha_KO kept (user,
-        2026-12-01). Control 444 alpha-leaning / 730 beta-leaning / 180
-        EC-committed; KO 924 / 445 / 1,008. Bias within 0.45-0.55 (assigned by a small difference): control 127, KO 196.
+      - Labels: every D15 label: ENP1, ENP2, ENP_FEV_high, pre_EC, pre_alpha_KO (pre_EC and pre_alpha_KO kept, user,
+        2026-12-01), and pre_beta1, pre_beta2, pre_alpha added to the grouping and plots (user, 2026-12-01; not end states
+        in D15 + D22, whose ends are the D22 cells). 7.3i D15_D22 rerun with these labels. Control 1,075 alpha-leaning /
+        1,377 beta-leaning / 219 EC-committed; KO 954 / 469 / 1,054 (5,148 D15 cells). pre_beta2 control 13 / 353 / 1,
+        pre_alpha control 544 / 11 / 0, pre_beta1 control 74 / 283 / 38 vs KO 30 / 24 / 46.
       - KO cells are grouped by the same rule (bias 0.5, P(alpha) + P(beta) >= 0.05) from the same all-cells fates; no
         expression classifier (user, 2026-12-01).
       - Caveat: the fates come from the pseudotime kernel, so the bias is not fully independent of pseudotime.

@@ -9,7 +9,8 @@ Nothing is rerun: the 7.3d / 7.4d fate probabilities (runs on all cells) are rea
              bias and are left out); cells ENP1, ENP2, ENP_FEV_high, pre_alpha_KO (user: include pre_alpha_KO);
              2D UMAP of the D15 endocrine subset (7.1d); Slingshot PCs 1-30 (7.3a)
   D15_D22    7.4d fates (alpha_beta_EC subset); alpha = SC_alpha, beta = SC_beta, EC = SC_EC1 + SC_EC2 (D22 ends, so the
-             D15 pre_EC cells get a bias); cells D15 ENP1, ENP2, ENP_FEV_high, pre_alpha_KO, pre_EC (user); scVI 2D UMAP
+             D15 pre_EC cells get a bias); cells every D15 label: ENP1, ENP2, ENP_FEV_high, pre_alpha_KO, pre_EC (user, 2026-11-21) plus
+             pre_beta1, pre_beta2, pre_alpha (user, 2026-12-01); scVI 2D UMAP
              of the subset (7.2); Slingshot on the scVI latent (7.4a)
   pseudotime single value = Slingshot pseudotimes averaged with the curve weights, scaled 0-1 (as the CellRank
              pseudotime kernel used)
@@ -36,7 +37,8 @@ OUT = DA / "D15" / "trajectory" / "alpha_bias"
 GT = [("ctr", "control"), ("KO", "ISL1 KO")]
 S_MIN = 0.05
 BIAS_CMAP = matplotlib.colors.LinearSegmentedColormap.from_list("bias", ["#08519c", "#7b3fa0", "#cb181d"])
-LCOL = {"ENP1": "#6a3d9a", "ENP2": "#1f78b4", "ENP_FEV_high": "#e6550d", "pre_alpha_KO": "#c51b7d", "pre_EC": "#1b7837"}
+LCOL = {"ENP1": "#6a3d9a", "ENP2": "#1f78b4", "ENP_FEV_high": "#e6550d", "pre_alpha_KO": "#c51b7d", "pre_EC": "#1b7837",
+        "pre_beta1": "#e0b000", "pre_beta2": "#965a00", "pre_alpha": "#00b3c4"}
 INT = DA / "integration_D15_D22_endocrine_alpha_beta_EC"
 SETS = {
     "D15": dict(tr=DA / "D15" / "trajectory", alpha="pre_alpha", beta="pre_beta2", ec=["pre_EC"],
@@ -44,7 +46,9 @@ SETS = {
                 umap=(DA / "D15" / "subcluster_endocrine" / "subclusters.csv", ["UMAP1", "UMAP2"]),
                 sling="slingshot_pc30_cells.csv", title="D15 only"),
     "D15_D22": dict(tr=INT / "trajectory", alpha="SC_alpha", beta="SC_beta", ec=["SC_EC1", "SC_EC2"],
-                    labels=["ENP1", "ENP2", "ENP_FEV_high", "pre_alpha_KO", "pre_EC"], prefix="D15 ",
+                    # every D15 label (user, 2026-12-01: pre_beta1, pre_beta2, pre_alpha added to the grouping and plots)
+                    labels=["ENP1", "ENP2", "ENP_FEV_high", "pre_EC", "pre_beta1", "pre_beta2", "pre_alpha_KO", "pre_alpha"],
+                    prefix="D15 ",
                     umap=(INT / "umap_scvi.csv", ["UMAP1", "UMAP2"]),
                     sling="slingshot_scvi_cells.csv", title="D15 + D22 (alpha_beta_EC subset)"),
 }

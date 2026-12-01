@@ -14,8 +14,8 @@
 #                            2026-12-01: "make the cellrank fate UMAP plots like D15"): pseudotime kernel, run on all
 #                            cells (7.4d, the one fate set used); nodes + arrows = the Slingshot path to that end state per
 #                            genotype (median position, area = that genotype's cells; dashed circle = < 20 cells), as D15
-#   alpha_bias_umap.pdf, alpha_bias_hist.pdf   P(alpha) / (P(alpha) + P(beta)) of D15 ENP1, ENP2, ENP_FEV_high, pre_EC,
-#                            pre_alpha_KO (7.3i D15_D22, the same all-cells pseudotime-kernel fates), as the D15 figure 7
+#   alpha_bias_umap.pdf, alpha_bias_hist.pdf   P(alpha) / (P(alpha) + P(beta)) of every D15 label (7.3i D15_D22, the
+#                            same all-cells pseudotime-kernel fates), as the D15 figure 7
 #                            (user, 2026-12-01); x = P(alpha) + P(beta) < 0.05; histogram: dashed line at the 0.5
 #                            alpha / beta-leaning cut-off; only cells with P(alpha) + P(beta) >= 0.05, EC-committed
 #                            cells counted in the strips
@@ -241,7 +241,7 @@ p <- ggplot(ab[S >= 0.05], aes(bias, fill = genotype, colour = genotype)) +
               , `:=`(x = c(0.48, 0.52)[side], txt = c("beta-leaning", "alpha-leaning")[side], hj = c(1, 0)[side])],
             aes(x = x, y = Inf, label = txt, hjust = hj), vjust = 1.3, size = 5.5 / .pt, colour = "grey20",
             inherit.aes = FALSE) +
-  facet_wrap(~labf, nrow = 1, scales = "free_y") +
+  facet_wrap(~labf, nrow = 2, scales = "free_y") +
   scale_fill_manual(values = GCOL, labels = GENO, name = NULL) + scale_colour_manual(values = GCOL, labels = GENO, name = NULL) +
   scale_x_continuous(limits = c(0, 1)) +
   labs(x = "alpha bias = P(alpha) / (P(alpha) + P(beta))   (0 = beta, 1 = alpha)", y = "density",
@@ -249,5 +249,5 @@ p <- ggplot(ab[S >= 0.05], aes(bias, fill = genotype, colour = genotype)) +
        subtitle = "cells with P(alpha) + P(beta) >= 0.05; EC-committed cells (< 0.05) left out and counted per panel") +
   theme_classic(base_size = 8) + theme(strip.background = element_blank(), strip.text = element_text(size = 6.5),
                                        plot.title = element_text(face = "bold"), legend.position = "top")
-ggsave(file.path(PLOT, "alpha_bias_hist.pdf"), p, width = 12.5, height = 3.1, useDingbats = FALSE)
+ggsave(file.path(PLOT, "alpha_bias_hist.pdf"), p, width = 11, height = 5.4, useDingbats = FALSE)
 cat("wrote", PLOT, "\n")
