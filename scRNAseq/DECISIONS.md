@@ -333,6 +333,10 @@ Cells kept after 1.3: 46,477 (per-sample table from `analysis/scripts/1.4_qc_cel
           alpha-leaning higher in ENP2 / ENP_FEV_high / pre_EC (p 0.07-0.09, FDR 0.18) and pseudotime 0.5-0.6 (p 0.024,
           FDR 0.12); cells with P(alpha) >= 0.1 in ENP2 29 / 25% vs 16 / 15% (p 0.059, FDR 0.35), no difference in later
           clusters. With 2 replicates per genotype only the large EC / beta shifts reach FDR < 0.05.
+      - Gene level (planned, 2026-12-01): pseudobulk edgeR QL (the project standard, as 7.1o) per sample x cluster x
+        group; design ~ 0 + cell + ctr_rep2 + KO_rep2 (cell = genotype_cluster_group). **Replicates are not paired
+        across genotypes** (user, 2026-12-01: "rep1 and rep2 are not paired"), so the replicate terms stay separate per
+        genotype and KO vs control contrasts are unpaired.
     - Outputs `day_analysis/D15/trajectory/alpha_bias/{D15,D15_D22}/`; report `results/trajectory/alpha_bias/index.html`
       (`analysis/scripts/build_alpha_bias_report.py`, Mac).
   - Next: cross the 7.3f lists with ISL1 CUT&RUN and bulk KO; comparison report (Slingshot, velocity, CellRank,
