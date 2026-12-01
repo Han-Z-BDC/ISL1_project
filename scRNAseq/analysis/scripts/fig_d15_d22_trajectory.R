@@ -198,8 +198,9 @@ for (e in ENDS) for (gt in names(GENO)) core_png(list(
 # 4. alpha vs beta bias of the D15 progenitors (7.3i, D15_D22), as fig_d15_trajectory.R figure 7
 AB <- Sys.getenv("AB_FILE", file.path(dirname(INT), "D15", "trajectory", "alpha_bias", "D15_D22", "alpha_bias_cells_pseudotime.csv"))
 # bias colours = the SC_beta (0) and SC_alpha (1) label colours (user, 2026-12-01: "ratio = 0 with the SC_beta colour
-# and ratio = 1 with the SC_alpha colour"); ggplot interpolates between them
-BIAS_SCALE <- scale_colour_gradientn(colours = unname(pal[c("SC_beta", "SC_alpha")]), limits = c(0, 1),
+# and ratio = 1 with the SC_alpha colour"), 0.5 = a grey a bit darker than the background cells (user, 2026-12-01)
+BIAS_MID <- "#a0a0a0"
+BIAS_SCALE <- scale_colour_gradientn(colours = c(pal[["SC_beta"]], BIAS_MID, pal[["SC_alpha"]]), values = c(0, 0.5, 1), limits = c(0, 1),
                                      name = "alpha bias\n0 = beta\n1 = alpha")
 GCOL <- c(ctr = "#2166ac", KO = "#d6604d")
 ab <- fread(AB); setnames(ab, 1, "barcode")
