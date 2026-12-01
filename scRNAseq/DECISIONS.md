@@ -313,7 +313,8 @@ Cells kept after 1.3: 46,477 (per-sample table from `analysis/scripts/1.4_qc_cel
         Three groups, no mixed group: **alpha-leaning** = P(alpha) + P(beta) >= 0.05 and bias > 0.5; **beta-leaning** =
         P(alpha) + P(beta) >= 0.05 and bias < 0.5; **EC-committed** = P(alpha) + P(beta) < 0.05 (P(EC) > 0.95; user:
         "those cells are already not competent for canonical islet endocrine cells").
-      - D15 ENP1, ENP2, ENP_FEV_high, pre_EC, pre_alpha_KO: control 444 alpha-leaning / 730 beta-leaning / 180
+      - Labels: D15 ENP1, ENP2, ENP_FEV_high, pre_EC and pre_alpha_KO, both pre_EC and pre_alpha_KO kept (user,
+        2026-12-01). Control 444 alpha-leaning / 730 beta-leaning / 180
         EC-committed; KO 924 / 445 / 1,008. Bias within 0.45-0.55 (assigned by a small difference): control 127, KO 196.
       - Caveat: the fates come from the pseudotime kernel, so the bias is not fully independent of pseudotime.
     - Outputs `day_analysis/D15/trajectory/alpha_bias/{D15,D15_D22}/`; report `results/trajectory/alpha_bias/index.html`
