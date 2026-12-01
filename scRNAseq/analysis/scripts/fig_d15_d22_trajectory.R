@@ -197,7 +197,9 @@ for (e in ENDS) for (gt in names(GENO)) core_png(list(
   FATE_SCALE), file.path(PNG, sprintf("cellrank_fate_%s_%s.png", END_NAME[[e]], gt)))
 # 4. alpha vs beta bias of the D15 progenitors (7.3i, D15_D22), as fig_d15_trajectory.R figure 7
 AB <- Sys.getenv("AB_FILE", file.path(dirname(INT), "D15", "trajectory", "alpha_bias", "D15_D22", "alpha_bias_cells_pseudotime.csv"))
-BIAS_SCALE <- scale_colour_gradientn(colours = c("#08519c", "#7b3fa0", "#cb181d"), limits = c(0, 1),
+# bias colours = the SC_beta (0) and SC_alpha (1) label colours (user, 2026-12-01: "ratio = 0 with the SC_beta colour
+# and ratio = 1 with the SC_alpha colour"); ggplot interpolates between them
+BIAS_SCALE <- scale_colour_gradientn(colours = unname(pal[c("SC_beta", "SC_alpha")]), limits = c(0, 1),
                                      name = "alpha bias\n0 = beta\n1 = alpha")
 GCOL <- c(ctr = "#2166ac", KO = "#d6604d")
 ab <- fread(AB); setnames(ab, 1, "barcode")
@@ -210,7 +212,7 @@ p <- ggplot(x, aes(UMAP1, UMAP2)) + geom_point(colour = GREY, size = POINT_SIZE,
   geom_point(data = ab[S < 0.05], colour = "black", shape = 4, size = 0.6, stroke = 0.3) +
   facet_wrap(~panel, nrow = 1) + BIAS_SCALE + umap_theme +
   labs(title = "Alpha vs beta bias of the D15 progenitors (CellRank, pseudotime kernel, all cells)",
-       subtitle = sprintf("%s; x = P(alpha) + P(beta) < 0.05", paste(levels(ab$lab), collapse = ", ")))
+       subtitle = sprintf("%s; x = EC-committed (P(alpha) + P(beta) < 0.05)", paste(levels(ab$lab), collapse = ", ")))
 save_fixed(p, file.path(PLOT, "alpha_bias_umap.pdf"))
 for (gt in names(GENO)) core_png(list(
   geom_point(data = x[genotype == gt], aes(UMAP1, UMAP2), colour = GREY, size = POINT_SIZE, stroke = 0),
