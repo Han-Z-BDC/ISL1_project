@@ -25,6 +25,9 @@
 #   progenitor_groups_bars.pdf  % alpha-leaning / beta-leaning / EC-committed per D15 cluster, one stacked bar per
 #                            replicate (control rep1, rep2 | KO rep1, rep2), cells per bar on top (user, 2026-12-01:
 #                            "stacked bar plots per cluster with replicate values"); progenitor_groups_bars.tsv
+#   progenitor_groups_bars_pseudotime.pdf  the same per pseudotime bin (user, 2026-12-01): the weight-averaged Slingshot
+#                            pseudotime (0-1, as the CellRank kernel and 7.3i), bins 0-0.4, 0.4-0.5, 0.5-0.6, 0.6-0.7,
+#                            0.7-1 (0.1 wide, sparse ends merged); progenitor_groups_bars_pseudotime.tsv
 #   png/ UMAP cores (plotting square only, curves / arrows kept, PANEL_CM at PNG_DPI): slingshot_umap_{ctr,KO,all},
 #     lineage_tree, cellrank_fate_{beta,alpha,EC2,EC1}_{ctr,KO}, alpha_bias_umap_{ctr,KO}, progenitor_groups_umap_{ctr,KO}
 # Usage (from scRNAseq/ or the fig_regen folder): Rscript analysis/scripts/fig_d15_d22_trajectory.R
@@ -210,7 +213,7 @@ BIAS_SCALE <- scale_colour_gradientn(colours = c(pal[["SC_beta"]], BIAS_MID, pal
                                      name = "alpha bias\n0 = beta\n1 = alpha")
 GCOL <- c(ctr = "#2166ac", KO = "#d6604d")
 ab <- fread(AB); setnames(ab, 1, "barcode")
-ab <- merge(x[, .(barcode, panel, UMAP1, UMAP2)], ab[, .(barcode, lab, genotype, bias, S)], by = "barcode")
+ab <- merge(x[, .(barcode, panel, UMAP1, UMAP2)], ab[, .(barcode, lab, genotype, bias, S, pseudotime)], by = "barcode")
 stopifnot(nrow(ab) == nrow(fread(AB)))
 ab[, lab := factor(lab, levels = intersect(ORDER, unique(lab)))]
 setorder(ab, -S)
@@ -281,6 +284,33 @@ p <- ggplot(bc, aes(bar, pct, fill = grp)) + geom_col(width = 0.8, colour = "whi
         strip.text = element_text(face = "bold", size = 6.5), panel.spacing = unit(0.15, "cm"),
         plot.title = element_text(face = "bold"), legend.position = "top", legend.key.size = unit(0.3, "cm"))
 ggsave(file.path(PLOT, "progenitor_groups_bars.pdf"), p, width = 7.2, height = 3, useDingbats = FALSE)
+
+# 4d. the same per pseudotime bin
+BR <- c(0, 0.4, 0.5, 0.6, 0.7, 1)
+BL2 <- c("0-0.4", "0.4-0.5", "0.5-0.6", "0.6-0.7", "0.7-1")
+abt <- merge(ab[, .(barcode, genotype, grp, pseudotime)], smp, by = "barcode")
+stopifnot(!anyNA(abt$pseudotime))
+abt[, `:=`(rep = sub(".*_(rep[0-9]+)$", "\\1", sample), tbin = cut(pseudotime, BR, labels = BL2, include.lowest = TRUE))]
+tc <- abt[, .N, by = .(tbin, genotype, rep, grp)][, pct := 100 * N / sum(N), by = .(tbin, genotype, rep)]
+tn <- abt[, .(n = .N), by = .(tbin, genotype, rep)]
+fwrite(dcast(tc, tbin + genotype + rep ~ grp, value.var = "pct", fill = 0)[tn, on = .(tbin, genotype, rep)][
+  order(tbin, -genotype, rep)], file.path(PLOT, "progenitor_groups_bars_pseudotime.tsv"), sep = "\t")
+BARS <- c("Ctr rep1", "Ctr rep2", "KO rep1", "KO rep2")
+tc[, `:=`(bar = factor(sprintf("%s %s", fifelse(genotype == "ctr", "Ctr", "KO"), rep), levels = BARS),
+          tbin = factor(tbin, levels = BL2), grp = factor(grp, levels = rev(GRP)))]
+tn[, `:=`(bar = factor(sprintf("%s %s", fifelse(genotype == "ctr", "Ctr", "KO"), rep), levels = BARS), tbin = factor(tbin, levels = BL2))]
+p <- ggplot(tc, aes(bar, pct, fill = grp)) + geom_col(width = 0.8, colour = "white", linewidth = 0.15) +
+  geom_text(data = tn, aes(bar, 103, label = n_fmt(n)), inherit.aes = FALSE, size = 5 / .pt, vjust = 0) +
+  facet_grid(. ~ tbin) +
+  scale_fill_manual(values = GCOL3, breaks = GRP, name = NULL) +
+  scale_y_continuous(limits = c(0, 108), breaks = seq(0, 100, 25), expand = c(0, 0)) +
+  labs(x = NULL, y = "% of cells", title = "D15 progenitor groups per pseudotime bin and replicate",
+       subtitle = "Slingshot pseudotime (weight-averaged, 0-1); all D15 cells; numbers = cells per replicate") +
+  theme_classic(base_size = 7) +
+  theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5, size = 6), strip.background = element_blank(),
+        strip.text = element_text(face = "bold", size = 6.5), panel.spacing = unit(0.15, "cm"),
+        plot.title = element_text(face = "bold"), legend.position = "top", legend.key.size = unit(0.3, "cm"))
+ggsave(file.path(PLOT, "progenitor_groups_bars_pseudotime.pdf"), p, width = 5.2, height = 3, useDingbats = FALSE)
 
 md <- ab[, .(m = median(bias[S >= 0.05], na.rm = TRUE), n = sum(S >= 0.05), n_ec = sum(S < 0.05)), by = .(lab, genotype)]
 md[, txt := sprintf("%s median %.2f (n %s; EC-committed %s)", GENO[genotype], m, n_fmt(n), n_fmt(n_ec))]
