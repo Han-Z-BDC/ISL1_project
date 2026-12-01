@@ -17,7 +17,7 @@
 #   alpha_bias_umap.pdf, alpha_bias_hist.pdf   P(alpha) / (P(alpha) + P(beta)) of D15 ENP1, ENP2, ENP_FEV_high, pre_EC,
 #                            pre_alpha_KO (7.3i D15_D22, the same all-cells pseudotime-kernel fates), as the D15 figure 7
 #                            (user, 2026-12-01); x = P(alpha) + P(beta) < 0.05; histogram: dashed line at the 0.5
-#                            alpha / beta-leaning cut-off; only cells with P(alpha) + P(beta) >= 0.05, EC-leaning
+#                            alpha / beta-leaning cut-off; only cells with P(alpha) + P(beta) >= 0.05, EC-committed
 #                            cells counted in the strips
 #   png/ UMAP cores (plotting square only, curves / arrows kept, PANEL_CM at PNG_DPI): slingshot_umap_{ctr,KO,all},
 #     lineage_tree, cellrank_fate_{beta,alpha,EC2,EC1}_{ctr,KO}, alpha_bias_umap_{ctr,KO}
@@ -217,10 +217,10 @@ for (gt in names(GENO)) core_png(list(
   geom_point(data = ab[genotype == gt & S >= 0.05], aes(UMAP1, UMAP2, colour = bias), size = POINT_SIZE, stroke = 0),
   geom_point(data = ab[genotype == gt & S < 0.05], aes(UMAP1, UMAP2), colour = "black", shape = 4, size = 0.6, stroke = 0.3),
   BIAS_SCALE), file.path(PNG, sprintf("alpha_bias_umap_%s.png", gt)))
-# histogram: only the cells grouped as alpha- / beta-leaning (P(alpha) + P(beta) >= 0.05); EC-leaning cells (< 0.05)
-# counted in the strip (user, 2026-12-01: "drop EC-leaning")
+# histogram: only the cells grouped as alpha- / beta-leaning (P(alpha) + P(beta) >= 0.05); EC-committed cells (< 0.05)
+# counted in the strip (user, 2026-12-01: "drop EC-leaning"; group named EC-committed by the user)
 md <- ab[, .(m = median(bias[S >= 0.05], na.rm = TRUE), n = sum(S >= 0.05), n_ec = sum(S < 0.05)), by = .(lab, genotype)]
-md[, txt := sprintf("%s median %.2f (n %s; EC-leaning %s)", GENO[genotype], m, n_fmt(n), n_fmt(n_ec))]
+md[, txt := sprintf("%s median %.2f (n %s; EC-committed %s)", GENO[genotype], m, n_fmt(n), n_fmt(n_ec))]
 md[, genotype := factor(genotype, levels = names(GENO))]
 md <- md[order(lab, genotype), .(txt = paste(txt, collapse = "\n")), by = lab]
 strip <- setNames(sprintf("%s\n%s", md$lab, md$txt), md$lab)
@@ -229,7 +229,7 @@ print(md)
 p <- ggplot(ab[S >= 0.05], aes(bias, fill = genotype, colour = genotype)) +
   geom_histogram(aes(y = after_stat(density)), binwidth = 0.025, boundary = 0, alpha = 0.35, position = "identity",
                  linewidth = 0.25) +
-  # grouping cut-off (user, 2026-12-01: alpha-leaning bias > 0.5, beta-leaning < 0.5, EC-leaning P(alpha) + P(beta) < 0.05)
+  # grouping cut-off (user, 2026-12-01: alpha-leaning bias > 0.5, beta-leaning < 0.5, EC-committed P(alpha) + P(beta) < 0.05)
   geom_vline(xintercept = 0.5, linetype = "22", linewidth = 0.35, colour = "grey20") +
   geom_text(data = CJ(labf = factor(levels(ab$labf), levels(ab$labf)), side = 1:2)[
               , `:=`(x = c(0.48, 0.52)[side], txt = c("beta-leaning", "alpha-leaning")[side], hj = c(1, 0)[side])],
@@ -240,7 +240,7 @@ p <- ggplot(ab[S >= 0.05], aes(bias, fill = genotype, colour = genotype)) +
   scale_x_continuous(limits = c(0, 1)) +
   labs(x = "alpha bias = P(alpha) / (P(alpha) + P(beta))   (0 = beta, 1 = alpha)", y = "density",
        title = "Distribution of the alpha vs beta bias (D15 + D22)",
-       subtitle = "cells with P(alpha) + P(beta) >= 0.05; EC-leaning cells (< 0.05) left out and counted per panel") +
+       subtitle = "cells with P(alpha) + P(beta) >= 0.05; EC-committed cells (< 0.05) left out and counted per panel") +
   theme_classic(base_size = 8) + theme(strip.background = element_blank(), strip.text = element_text(size = 6.5),
                                        plot.title = element_text(face = "bold"), legend.position = "top")
 ggsave(file.path(PLOT, "alpha_bias_hist.pdf"), p, width = 12.5, height = 3.1, useDingbats = FALSE)

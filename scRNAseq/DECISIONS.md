@@ -306,8 +306,16 @@ Cells kept after 1.3: 46,477 (per-sample table from `analysis/scripts/1.4_qc_cel
       halved, P(alpha) unchanged, so the KO shift toward alpha is lost beta potential. A small alpha-leaning group sits at
       the earliest ENP1 tip in both genotypes. Velocity-kernel bias follows pseudotime almost entirely (velocity runs
       backwards).
-    - Not decided: how to group the progenitors (proposed: rank the bias within pseudotime bins in control, check the
-      split in expression, place KO cells with an expression classifier).
+    - **Progenitor grouping (user, 2026-12-01)**, for the third figure (alpha / beta potential, D15 + D22):
+      - Fates: the **all-cells** CellRank run, pseudotime kernel (7.4d), one fate set for control and KO (option 1;
+        the control-only run is not used: no driver-gene analysis).
+      - Fixed cut-offs, then the groups are compared along pseudotime (user: grouping on pseudotime would be circular).
+        Three groups, no mixed group: **alpha-leaning** = P(alpha) + P(beta) >= 0.05 and bias > 0.5; **beta-leaning** =
+        P(alpha) + P(beta) >= 0.05 and bias < 0.5; **EC-committed** = P(alpha) + P(beta) < 0.05 (P(EC) > 0.95; user:
+        "those cells are already not competent for canonical islet endocrine cells").
+      - D15 ENP1, ENP2, ENP_FEV_high, pre_EC, pre_alpha_KO: control 444 alpha-leaning / 730 beta-leaning / 180
+        EC-committed; KO 924 / 445 / 1,008. Bias within 0.45-0.55 (assigned by a small difference): control 127, KO 196.
+      - Caveat: the fates come from the pseudotime kernel, so the bias is not fully independent of pseudotime.
     - Outputs `day_analysis/D15/trajectory/alpha_bias/{D15,D15_D22}/`; report `results/trajectory/alpha_bias/index.html`
       (`analysis/scripts/build_alpha_bias_report.py`, Mac).
   - Next: cross the 7.3f lists with ISL1 CUT&RUN and bulk KO; comparison report (Slingshot, velocity, CellRank,
