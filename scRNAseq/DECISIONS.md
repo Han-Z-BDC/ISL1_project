@@ -321,6 +321,18 @@ Cells kept after 1.3: 46,477 (per-sample table from `analysis/scripts/1.4_qc_cel
       - KO cells are grouped by the same rule (bias 0.5, P(alpha) + P(beta) >= 0.05) from the same all-cells fates; no
         expression classifier (user, 2026-12-01).
       - Caveat: the fates come from the pseudotime kernel, so the bias is not fully independent of pseudotime.
+      - Statistics (7.4j, user, 2026-12-01: "run all three tests"; group_tests_{trend,genotype}.tsv in
+        alpha_bias/D15_D22/):
+        - Trend along the trunk ENP1 -> ENP2 -> ENP_FEV_high -> pre_EC (logistic regression within each sample): in
+          control alpha-leaning falls (OR 0.11 per step), beta-leaning rises (2.2) and EC-committed rises (6.4), p < 1e-6
+          in each control sample; the same over the pseudotime bins 0-0.7. In KO alpha falls and EC rises, beta does not
+          rise (OR 0.77).
+        - KO vs control on the replicate counts (quasi-binomial, 2 vs 2, dispersion >= 1, BH per outcome): EC-committed
+          higher in ENP_FEV_high (FDR 0.046), pre_EC (0.061), pre_beta1 (0.061) and pseudotime 0.5-0.6 / 0.6-0.7 (0.026);
+          beta-leaning lower in ENP_FEV_high, pre_EC, pre_beta1 (FDR 0.033) and pseudotime 0.5-0.7 (0.009);
+          alpha-leaning higher in ENP2 / ENP_FEV_high / pre_EC (p 0.07-0.09, FDR 0.18) and pseudotime 0.5-0.6 (p 0.024,
+          FDR 0.12); cells with P(alpha) >= 0.1 in ENP2 29 / 25% vs 16 / 15% (p 0.059, FDR 0.35), no difference in later
+          clusters. With 2 replicates per genotype only the large EC / beta shifts reach FDR < 0.05.
     - Outputs `day_analysis/D15/trajectory/alpha_bias/{D15,D15_D22}/`; report `results/trajectory/alpha_bias/index.html`
       (`analysis/scripts/build_alpha_bias_report.py`, Mac).
   - Next: cross the 7.3f lists with ISL1 CUT&RUN and bulk KO; comparison report (Slingshot, velocity, CellRank,

@@ -1,0 +1,16 @@
+#!/bin/bash
+#SBATCH --job-name=isl1_int_group_tests
+#SBATCH --account=amc-general
+#SBATCH --partition=acpu
+#SBATCH --qos=cpu-normal
+#SBATCH --time=00:30:00
+#SBATCH --cpus-per-task=2
+#SBATCH --mem=7G
+#SBATCH --output=/scratch/alpine/hzhu10@xsede.org/ISL1_scRNAseq/logs/isl1_int_group_tests.%j.out
+# Step 7.4j: statistics for the D15 progenitor groups (trend along the trunk / pseudotime, KO vs control on replicate
+# counts, alpha-potential share) -- see the .py docstring. Needs 7.3i.
+# Run from the repo root: sbatch analysis/scripts/7.4j_progenitor_group_tests.sb
+set -euo pipefail
+source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/scRNAseq/study_config/config.sh
+export OUT_DIR REPO_DIR
+"${CELLRANK_ENV}/bin/python" "${REPO_DIR}/analysis/scripts/7.4j_progenitor_group_tests.py"
