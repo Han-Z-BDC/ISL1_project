@@ -1,0 +1,14 @@
+#!/bin/bash
+#SBATCH --job-name=int14b_motif_model
+#SBATCH --account=amc-general
+#SBATCH --partition=acpu
+#SBATCH --qos=cpu-normal
+#SBATCH --time=01:00:00
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=15G
+#SBATCH --output=/pl/active/ZhuLab_BDC/GitHub/ISL1_project/integration/logs/%x.%j.out
+# Step 14b: cluster-specific motif model (promoter / enhancer effects, interaction, type effect) and figure -- see
+# 14_cluster_motif_model.R.  sbatch --dependency=afterok:<14a job> scripts/14b_cluster_motif_model.sb
+set -euo pipefail
+source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/integration/config.sh
+"${R_ENV}/bin/Rscript" "${INT_DIR}/scripts/14_cluster_motif_model.R" "${RESULTS}/13_cluster_motifs" "${RESULTS}/14_cluster_motif_model"

@@ -70,6 +70,7 @@ Run on Alpine from this folder with `sbatch`; outputs in `results/` (not in git)
 | 12 ISL1 binding of the D15 scRNA-seq trajectory gene clusters | `scripts/12_trajectory_binding.sb` (acpu, 4 CPUs, 15 GB; needs CUT&RUN steps 08 and 13, scRNAseq 7.3h / 7.3l) | `results/12_trajectory_binding/`: `genes.tsv` (per gene: cluster or background, bound per stage, TSS-bound), `binding_by_cluster.tsv` (fraction bound, odds ratio, BH FDR vs background), `tss.bed`, `tss_matrix.gz` (deepTools), `tss_signal.tsv` (per gene and day, ±500 bp), `target_sites.bed`, `target_sites_matrix.gz` (heatmap sites), `target_signal.tsv` (heatmap rows: gene, TSS or enhancer, site, signal per day over ±500 bp), `genes_mode.tsv` and `binding_mode.tsv` (binding mode per stage: fraction, Fisher and adjusted odds ratios), `genes_timing.tsv`, `timing_tests.tsv`, `timing_classes.tsv`, `timing_overall.tsv` (first-bound stage, cluster x stage), `within_clusters.tsv`, `within_chisq.tsv` (each cluster vs the other clusters), `isl1_binding_by_cluster.pdf`, `isl1_binding_mode.pdf`, `isl1_target_timing.pdf`, `isl1_target_within_clusters.pdf`, `isl1_tss_heatmap.pdf`, `isl1_tss_profile.pdf` |
 | 12 ISL1 signal at enhancer vs TSS sites of the cluster targets | `scripts/12_element_signal.sb` (acpu, 2 CPUs, 7 GB; after `12_trajectory_binding.sb`) | `results/12_trajectory_binding/`: `target_all_sites.tsv`, `target_all_sites.bed`, `target_all_sites_matrix.gz` (every candidate site), `element_tests.tsv` (enhancer vs TSS per cluster, with sensitivity; BH FDR), `element_vs_rest.tsv` (each cluster vs the other nine, global F test), `isl1_element_signal.pdf` |
 | 13 HOMER motifs of the promoter and enhancer peaks of each trajectory cluster | `scripts/13a_cluster_motifs_inputs.sb` (acpu, 4 CPUs, 15 GB), `13b_cluster_motifs_homer.sb` (array 0-39; acpu, 12 CPUs, 45 GB), `13c_cluster_motifs_summary.sb`; `13_cluster_motifs.R`; needs step 12 and CUT&RUN steps 04 / 11a / 13 | `results/13_cluster_motifs/`: `sets.tsv` (cluster, promoter / enhancer, site, summit window), `windows.bed`, `windows.annotatePeaks.txt`, `inputs/` (target and background BEDs), `qc.tsv`, `homer/<set>_<background>/`, `known_motifs.tsv` (all known motifs x 40 runs), `cluster_motifs_heatmap_matched.pdf`, `cluster_motifs_heatmap_other.pdf` |
+| 14 Cluster-specific motif enrichment, promoter and enhancer effects | `scripts/14a_cluster_motif_scan.sb` (acpu, 8 CPUs, 30 GB), `14b_cluster_motif_model.sb` (acpu, 4 CPUs, 15 GB); `14_cluster_motif_model.R`; needs step 13a | `results/14_cluster_motif_model/`: `motif_counts.annotatePeaks.txt`, `signal.tab`, `windows.tsv` (per window: type, class, GC, CpG, ISL1 signal, motif presence), `motif_effects.tsv` (motif x cluster x type: OR, CI, p, FDR, count-model p, interaction), `motif_type_effect.tsv` (enhancer vs promoter per motif), `cluster_motif_effects.pdf` |
 
 Step 02 reads `timecourse_clusters_LRT_interaction.tsv`, which the bulk report builder writes on the Mac; it is
 copied to `bulkRNAseq_ISL1_KO_timecourse/results/DE_DESeq2/` on Alpine.
@@ -669,3 +670,26 @@ the matched background has the same share.
 - Other-cluster background: one set with a motif at q < 0.05, LEF1 (TCF / LEF) at the C9 enhancer peaks (10% of
   targets vs 4%, q 0.014). The clusters' ISL1 peaks of the same kind have nearly the same motif content; the cluster
   differences under the matched background are differences in degree.
+
+### 14 Cluster-specific motif enrichment, promoter and enhancer effects
+
+User, 2026-12-01: "I also want to see gene cluster specific motif enrichment"; "can we see enhancer and TSS specific
+effect?".
+
+- Windows: the 3,420 step 13 windows (200 bp, strongest summit) with their cluster memberships and per-cluster type.
+  Motifs: HOMER vertebrate known motifs (471 scanned) counted per window with HOMER's thresholds (`annotatePeaks.pl -m
+  -nmotifs`); 312 present in >= 3% of the windows kept.
+- Per motif and cluster k: `glm(present ~ type + type:in_k + GC + CpG + class + ISL1 signal, binomial)`, cluster k's
+  windows vs the other clusters' windows not in k; promoter and enhancer effects (odds ratios), likelihood-ratio test
+  of the cluster x type interaction; Poisson model of the motif count as sensitivity. Per motif: enhancer vs promoter
+  peaks overall (`present ~ type + GC + CpG + signal`). BH per family.
+
+Results:
+- No motif x cluster effect at FDR < 0.05 at promoter or enhancer peaks (6,240 tests), and no interaction at FDR < 0.05.
+  The p-values follow the null (p < 0.01: 62 vs 62 expected; p < 0.001: 4 vs 6). The strongest single effect is LEF1
+  (TCF / LEF) at the C9 enhancer peaks (10.3% vs 5.4%, log2 OR 1.39, FDR 0.13), the motif the step 13 other-cluster
+  HOMER run found.
+- No motif differs between enhancer and promoter peaks at FDR < 0.05 once GC, CpG and ISL1 signal are accounted for
+  (unadjusted, FOXA1 20% vs 7%, Nkx6.1 37% vs 18% at enhancer vs promoter peaks; E2F3 and NFY more common at promoters).
+- Conclusion: the ISL1 peaks of the ten trajectory clusters, promoter or enhancer, have the same motif content; the
+  cluster differences in step 13 reflect GC / genomic context and peak strength, not cluster-specific cofactor motifs.
