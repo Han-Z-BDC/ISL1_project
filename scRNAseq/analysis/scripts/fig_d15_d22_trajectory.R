@@ -16,7 +16,8 @@
 #                            genotype (median position, area = that genotype's cells; dashed circle = < 20 cells), as D15
 #   alpha_bias_umap.pdf, alpha_bias_hist.pdf   P(alpha) / (P(alpha) + P(beta)) of D15 ENP1, ENP2, ENP_FEV_high, pre_EC,
 #                            pre_alpha_KO (7.3i D15_D22, the same all-cells pseudotime-kernel fates), as the D15 figure 7
-#                            (user, 2026-12-01); x = P(alpha) + P(beta) < 0.05
+#                            (user, 2026-12-01); x = P(alpha) + P(beta) < 0.05; histogram: dashed line at the 0.5
+#                            alpha / beta-leaning cut-off
 #   png/ UMAP cores (plotting square only, curves / arrows kept, PANEL_CM at PNG_DPI): slingshot_umap_{ctr,KO,all},
 #     lineage_tree, cellrank_fate_{beta,alpha,EC2,EC1}_{ctr,KO}, alpha_bias_umap_{ctr,KO}
 # Usage (from scRNAseq/ or the fig_regen folder): Rscript analysis/scripts/fig_d15_d22_trajectory.R
@@ -225,6 +226,12 @@ print(md)
 p <- ggplot(ab, aes(bias, fill = genotype, colour = genotype)) +
   geom_histogram(aes(y = after_stat(density)), binwidth = 0.025, boundary = 0, alpha = 0.35, position = "identity",
                  linewidth = 0.25) +
+  # grouping cut-off (user, 2026-12-01: alpha-leaning bias > 0.5, beta-leaning < 0.5, EC-leaning P(alpha) + P(beta) < 0.05)
+  geom_vline(xintercept = 0.5, linetype = "22", linewidth = 0.35, colour = "grey20") +
+  geom_text(data = CJ(labf = factor(levels(ab$labf), levels(ab$labf)), side = 1:2)[
+              , `:=`(x = c(0.48, 0.52)[side], txt = c("beta-leaning", "alpha-leaning")[side], hj = c(1, 0)[side])],
+            aes(x = x, y = Inf, label = txt, hjust = hj), vjust = 1.3, size = 5.5 / .pt, colour = "grey20",
+            inherit.aes = FALSE) +
   facet_wrap(~labf, nrow = 1, scales = "free_y") +
   scale_fill_manual(values = GCOL, labels = GENO, name = NULL) + scale_colour_manual(values = GCOL, labels = GENO, name = NULL) +
   scale_x_continuous(limits = c(0, 1)) +
