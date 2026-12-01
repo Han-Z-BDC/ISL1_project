@@ -14,6 +14,11 @@
 #   within a cluster by the mean signal over +/- 500 bp and the three days (highest at the top); sized to match the
 #   scRNAseq gene-pattern heatmap (3.5 in tall, each day as wide as one beta / alpha curve). Profiles: clusters and
 #   background.
+#   Heatmap rows (user, 2026-12-01: "only plot the heatmap on direct target genes ... include those enhancers too"):
+#   the C1-C10 genes with an ISL1 site at any stage; TSS-bound genes (site within +/- 1 kb of a TSS) centred on the
+#   gene TSS, enhancer-only genes centred on their strongest ISL1 site (peak score; ties by site name) in a linked ABC
+#   element (enh.bed, computeMatrix reference-point center -> enh_matrix.gz); TSS-bound rows first in each cluster,
+#   marked by a bar on the left (dark = TSS, light = enhancer only).
 # usage: Rscript 12_trajectory_binding.R prep <gene_patterns_k10.csv> <pb_curve.csv> <links.tsv> <genes.gtf> <out dir>
 #        Rscript 12_trajectory_binding.R plot <out dir>
 #        Rscript 12_trajectory_binding.R mode <out dir> <links.tsv> <pb_curve.csv> <ABC results dir> <groups, comma-separated>
@@ -41,6 +46,8 @@
 #   10 clusters x 3 stages. Per stage also a 10 x 2 chi-square (does the target fraction differ among the clusters).
 # Output in <out dir>: genes.tsv (gene, cluster, bound per stage, TSS / enhancer only), binding_by_cluster.tsv,
 #   tss.bed (computeMatrix regions), tss_matrix.gz (computeMatrix), tss_signal.tsv (per gene and day, +/- 500 bp),
+#   enh.bed / enh_matrix.gz (enhancer-only targets), target_signal.tsv (heatmap rows: gene, element, region, signal
+#   per day over +/- 500 bp),
 #   isl1_binding_by_cluster.pdf, isl1_tss_heatmap.pdf, isl1_tss_profile.pdf
 suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(patchwork) })
 a <- commandArgs(TRUE); mode <- a[1]
@@ -66,7 +73,7 @@ if (mode == "prep") {
   g <- g[!is.na(tss)]
 
   # binding from the step 13 links
-  ln <- fread(a[4], select = c("site", "days", "gene_name", "gene_id", "source"))
+  ln <- fread(a[4], select = c("site", "chr", "start", "end", "days", "score", "gene_name", "gene_id", "source"))
   ln <- ln[gene_id %in% g$gene_id]
   for (d in c("any", DAYS)) {
     s <- if (d == "any") ln else ln[grepl(d, days)]
@@ -76,6 +83,16 @@ if (mode == "prep") {
   }
   g[, n_sites := ln[, uniqueN(site), by = gene_id][match(g$gene_id, gene_id), V1]][is.na(n_sites), n_sites := 0L]
   fwrite(g, file.path(od, "genes.tsv"), sep = "\t")
+  # enhancer-only targets among C1-C10 (heatmap, user 2026-12-01): per gene the strongest ISL1 site (peak score; ties
+  # by site name) in a linked ABC element
+  eo <- g[group != "background" & bound_any & !tss_any, gene_id]
+  es <- ln[gene_id %in% eo & source == "ABC"]
+  setorderv(es, c("gene_id", "score", "site"), c(1, -1, 1)); es <- es[!duplicated(gene_id)]
+  stopifnot(nrow(es) == length(eo))
+  es[g, gene := i.gene, on = "gene_id"]
+  fwrite(es[, .(chr, start, end, name = gene, score, strand = ".")], file.path(od, "enh.bed"), sep = "\t",
+         col.names = FALSE)
+  cat("enh.bed:", nrow(es), "enhancer-only targets among C1-C10\n")
 
   # cluster vs background, per stage
   st <- rbindlist(lapply(c("any", DAYS), function(d) rbindlist(lapply(setdiff(sort(unique(g$group)), "background"),
@@ -151,41 +168,74 @@ if (mode == "plot") {
   fwrite(s, file.path(od, "tss_signal.tsv"), sep = "\t")
   print(s[, .(n = .N, D15 = round(median(D15), 2), D18 = round(median(D18), 2), D22 = round(median(D22), 2),
               mean = round(mean(mean), 2)), by = group][order(match(group, GROUPS))])
-  setorderv(s, c("mean", "gene"), c(-1, 1))
-  s[, group := factor(group, levels = GROUPS)]
-  s <- s[order(group)][, row := rev(seq_len(.N))]   # C1 at the top, highest signal first within a block
   pos <- seq(-FLANK + BIN / 2, FLANK - BIN / 2, by = BIN)
-  hm <- rbindlist(lapply(seq_along(DAYS), function(i) {
+  to_long <- function(genes, v) rbindlist(lapply(seq_along(DAYS), function(i) {
     x <- v[, (i - 1) * nb + seq_len(nb), drop = FALSE]; colnames(x) <- seq_len(nb)
-    melt(data.table(gene = genes, day = DAYS[i], x), id.vars = c("gene", "day"), variable.name = "bin",
-         value.name = "signal")
+    y <- melt(data.table(gene = genes, day = DAYS[i], x), id.vars = c("gene", "day"), variable.name = "bin",
+              value.name = "signal")
+    y[, pos := pos[as.integer(as.character(bin))]][, bin := NULL][]
   }))
-  hm[, pos := pos[as.integer(as.character(bin))]][, bin := NULL]
+  hm <- to_long(genes, v)
   cat("heatmap cells:", nrow(hm), "| NA position:", sum(is.na(hm$pos)), "| NA signal:", sum(is.na(hm$signal)),
       "| min signal:", min(hm$signal), "\n")
-  hm[s, `:=`(row = i.row, group = i.group), on = "gene"]
-  CAP <- quantile(hm$signal, 0.99); cat("colour cap (99th percentile):", signif(CAP, 3), "\n")
-  hm[, sc := pmin(pmax(signal, 0), CAP)]
-  # heatmap: clusters only (user, 2026-11-24: no background), sized to sit next to the scRNAseq gene-pattern heatmap
-  # (fig_d15_gene_patterns.R: heatmap area 2.5 x 3.5 in, 52 bins over 6 curves with 0.06 cm gaps, 0.04 cm gaps between
-  # clusters): each day as wide as one beta / alpha curve there (9 bins), panel area 3.5 in tall, cluster heights in
-  # proportion to their genes, same gaps
+  hm[s, group := factor(i.group, levels = GROUPS), on = "gene"]   # profile: legend C1-C10, background
+
+  # heatmap rows: the direct targets of C1-C10 (any stage); TSS-bound at the TSS, enhancer-only at their strongest
+  # ISL1 site in a linked ABC element (enh_matrix.gz); no background (user, 2026-11-24)
   CL <- setdiff(GROUPS, "background")
-  hmc <- hm[group %in% CL]; hmc[, group := factor(as.character(group), levels = CL)]
+  tg <- g[group %in% CL & bound_any == TRUE]
+  em <- fread(cmd = sprintf("zcat %s | tail -n +2", file.path(od, "enh_matrix.gz")), header = FALSE)
+  stopifnot(ncol(em) == 6 + 3 * nb, !anyDuplicated(em$V4), setequal(em$V4, tg[tss_any == FALSE, gene]))
+  ev <- as.matrix(em[, 7:ncol(em)]); ev[is.na(ev)] <- 0
+  ht <- rbind(hm[gene %in% tg[tss_any == TRUE, gene], .(gene, day, pos, signal, element = "TSS")],
+              to_long(em$V4, ev)[, element := "enhancer"])
+  ht[tg, group := i.group, on = "gene"]
+  rs <- ht[abs(pos) <= CORE, .(mean = mean(signal)), by = .(gene, element, group)]
+  stopifnot(nrow(rs) == nrow(tg), !anyDuplicated(rs$gene))
+  rs[, `:=`(group = factor(group, levels = CL), element = factor(element, levels = c("TSS", "enhancer")))]
+  setorderv(rs, c("group", "element", "mean", "gene"), c(1, 1, -1, 1))
+  rs[, row := rev(seq_len(.N))]   # C1 at the top; in each cluster TSS-bound first, highest signal first
+  print(dcast(rs[, .N, by = .(group, element)], group ~ element, value.var = "N"))
+  # per-target signal table (+/- CORE bp, per day)
+  ts <- dcast(ht[abs(pos) <= CORE, .(signal = mean(signal)), by = .(gene, day)], gene ~ day, value.var = "signal")
+  ts <- merge(rs[, .(gene, group, element, mean, row)], ts, by = "gene")
+  ts[g, region := sprintf("%s:%d", i.chr, i.tss), on = "gene"]
+  ts[em, region := sprintf("%s:%d-%d", i.V1, i.V2, i.V3), on = c(gene = "V4")]
+  fwrite(ts[order(-row), .(gene, group, element, region, D15, D18, D22, mean)], file.path(od, "target_signal.tsv"),
+         sep = "\t")
+  ht[rs, row := i.row, on = "gene"]
+  CAP <- quantile(ht$signal, 0.99); cat("colour cap (99th percentile):", signif(CAP, 3), "\n")
+  ht[, sc := pmin(pmax(signal, 0), CAP)]
+  # sized to sit next to the scRNAseq gene-pattern heatmap (fig_d15_gene_patterns.R: heatmap area 2.5 x 3.5 in, 52
+  # bins over 6 curves with 0.06 cm gaps, 0.04 cm gaps between clusters): each day as wide as one beta / alpha curve
+  # there (9 bins), panel area 3.5 in tall, cluster heights in proportion to their genes, same gaps; plus a narrow
+  # element bar on the left
   GAP_X <- 0.06; GAP_Y <- 0.04                                   # cm
-  DAY_W <- (2.5 - 5 * GAP_X / 2.54) / 52 * 9; HM_H <- 3.5        # inches
-  ns <- s[group %in% CL, .N, by = group]
+  DAY_W <- (2.5 - 5 * GAP_X / 2.54) / 52 * 9; HM_H <- 3.5; BAR_W <- 0.07   # inches
+  ECOL <- c(TSS = "#08306b", enhancer = "#9ecae1")
+  ns <- rs[, .N, by = group]
   BL <- setNames(sprintf("%s\n%s", ns$group, format(ns$N, big.mark = ",")), as.character(ns$group))
-  hmc[, glab := factor(BL[as.character(group)], levels = BL[CL])]
-  p3 <- ggplot(hmc, aes(pos, row, fill = sc)) + geom_raster() +
-    facet_grid(glab ~ day, scales = "free_y", space = "free_y", switch = "y") +
+  COLS <- c("bar", DAYS)
+  ht[, `:=`(glab = factor(BL[as.character(group)], levels = BL[CL]), col = factor(day, levels = COLS))]
+  bar <- rs[, .(row, element, glab = factor(BL[as.character(group)], levels = BL[CL]),
+                col = factor("bar", levels = COLS))]
+  p3 <- ggplot(ht, aes(pos, row)) + geom_raster(aes(fill = sc)) +
+    geom_rect(data = bar[element == "TSS"], aes(xmin = 10, xmax = 11, ymin = row - 0.5, ymax = row + 0.5),
+              fill = ECOL[["TSS"]], inherit.aes = FALSE) +
+    geom_rect(data = bar[element == "enhancer"], aes(xmin = 10, xmax = 11, ymin = row - 0.5, ymax = row + 0.5),
+              fill = ECOL[["enhancer"]], inherit.aes = FALSE) +
+    facet_grid(glab ~ col, scales = "free", space = "free_y", switch = "y",
+               labeller = labeller(col = function(x) ifelse(x == "bar", "", x))) +
     scale_fill_gradientn(colours = c("white", "#fee391", "#fe9929", "#cc4c02", "#662506"), limits = c(0, CAP),
                          name = "ISL1\nsignal") +
     scale_x_continuous(breaks = c(-2000, 0, 2000), labels = c("-2", "0", "+2"), expand = c(0, 0)) +
     scale_y_continuous(expand = c(0, 0), breaks = NULL) +
-    labs(x = "kb from TSS", y = NULL, title = "ISL1 CUT&RUN at the TSS",
-         subtitle = sprintf(paste0("mean of 3 libraries per day,\nbackground-normalised CPM;\nsorted by mean signal ",
-                                   "+/- %d bp;\ncapped at the 99th percentile"), CORE)) +
+    labs(x = "kb from TSS / site", y = NULL, title = "ISL1 CUT&RUN at the direct targets",
+         subtitle = sprintf(paste0("ISL1 targets (%s genes); bar: TSS-bound\n(dark, centred on the TSS) or ",
+                                   "enhancer only\n(light, centred on the strongest ISL1 site\nin a linked ABC ",
+                                   "element); mean of 3\nlibraries per day, background-normalised\nCPM; sorted by ",
+                                   "mean signal +/- %d bp;\ncapped at the 99th percentile"),
+                            format(nrow(rs), big.mark = ","), CORE)) +
     theme_minimal(base_size = 7) +
     theme(panel.grid = element_blank(), panel.spacing.x = unit(GAP_X, "cm"), panel.spacing.y = unit(GAP_Y, "cm"),
           strip.text.y.left = element_text(angle = 0, hjust = 1, size = 5.5, lineheight = 0.9),
@@ -195,7 +245,7 @@ if (mode == "plot") {
   g3 <- ggplotGrob(p3); pp <- g3$layout[grepl("^panel", g3$layout$name), ]
   hts <- ns[match(CL, as.character(group)), N]; PH <- HM_H - (length(CL) - 1) * GAP_Y / 2.54
   for (j in seq_along(unique(pp$t))) g3$heights[sort(unique(pp$t))[j]] <- unit(PH * hts[j] / sum(hts), "in")
-  for (i in unique(pp$l)) g3$widths[i] <- unit(DAY_W, "in")
+  lc <- sort(unique(pp$l)); g3$widths[lc[1]] <- unit(BAR_W, "in"); for (i in lc[-1]) g3$widths[i] <- unit(DAY_W, "in")
   cat(sprintf("TSS heatmap: day width %.3f in, panel area %.2f in tall\n", DAY_W, HM_H))
   w <- grid::convertWidth(sum(g3$widths), "in", valueOnly = TRUE); h <- grid::convertHeight(sum(g3$heights), "in", valueOnly = TRUE)
   pdf(file.path(od, "isl1_tss_heatmap.pdf"), width = w, height = h, useDingbats = FALSE, bg = "white"); grid::grid.draw(g3); invisible(dev.off())
