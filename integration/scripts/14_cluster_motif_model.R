@@ -150,7 +150,7 @@ p <- (p0 + p1 + plot_layout(widths = c(1, 20), guides = "collect")) +
                       "** < 0.01, *** < 0.001; ring = promoter vs enhancer\neffect differs (interaction FDR < 0.05); grey = ",
                       "sparse. Left: enhancer vs promoter peaks overall (log2 OR). Rows: ",
                       if (length(sig)) "motifs with an\nFDR < 0.05 cluster effect plus reference motifs." else
-                        "reference motifs\n(no motif x cluster effect at FDR < 0.05).")),
+                        "reference motifs\n(no motif x cluster effect at FDR < 0.05)."),
     theme = theme(plot.title = element_text(face = "bold", size = 7), plot.subtitle = element_text(size = 5.5)))
 ggsave(file.path(od, "cluster_motif_effects.pdf"), p, width = 2.6 + 20 * 0.17, height = 1.4 + 0.09 * length(mo),
        useDingbats = FALSE, limitsize = FALSE, bg = "white")
