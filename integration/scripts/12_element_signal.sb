@@ -13,7 +13,7 @@
 set -euo pipefail
 source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/integration/config.sh
 O=${RESULTS}/12_trajectory_binding
-"${R_ENV}/bin/Rscript" "${INT_DIR}/scripts/12_element_signal.R" prep "${O}" "${CNR_ABC}/links.tsv"
+"${R_ENV}/bin/Rscript" "${INT_DIR}/scripts/12_element_signal.R" prep "${O}" "${CNR_ABC}/links.tsv" "${CNR_RESULTS}/macs3"
 # every candidate site (sensitivity); bigWigs on node-local disk, one process (as 12_trajectory_binding.sb)
 L=${SLURM_SCRATCH:-${TMPDIR:-/tmp}}/int12e_bw; mkdir -p "${L}"
 for d in D15 D18 D22; do cp "${CNR_TRACKS}/${d}_Ctr_ISL1.mean.bw" "${L}/"; done

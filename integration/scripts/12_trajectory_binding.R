@@ -17,10 +17,13 @@
 #   Heatmap rows (user, 2026-12-01: "only plot the heatmap on direct target genes ... include those enhancers too"):
 #   the C1-C10 genes with an ISL1 site at any stage, each centred on its strongest ISL1 site (peak score; ties by site
 #   name; user, 2026-12-01: "centre the TSS rows on their strongest site") of the kind that makes it a target: a site
-#   within +/- 1 kb of a TSS for TSS-bound genes, else a site in a linked ABC element (target_sites.bed, computeMatrix
-#   reference-point center -> target_sites_matrix.gz); TSS-bound rows first in each cluster, marked by a bar on the
+#   within +/- 1 kb of a TSS for TSS-bound genes, else a site in a linked ABC element; the row is centred on that site's
+#   strongest MACS3 summit (isl1_summits.R, the CUT&RUN step 06 rule; user, 2026-12-01: "centre on the strongest
+#   summit") (target_sites.bed = 1 bp summits, computeMatrix reference-point center -> target_sites_matrix.gz);
+#   TSS-bound rows first in each cluster, marked by a bar on the
 #   left (dark = TSS, light = enhancer only).
 # usage: Rscript 12_trajectory_binding.R prep <gene_patterns_k10.csv> <pb_curve.csv> <links.tsv> <genes.gtf> <out dir>
+#          <CUT&RUN macs3 dir>
 #        Rscript 12_trajectory_binding.R plot <out dir>
 #        Rscript 12_trajectory_binding.R mode <out dir> <links.tsv> <pb_curve.csv> <ABC results dir> <groups, comma-separated>
 # mode (user, 2026-11-24: which clusters are bound at the TSS or through enhancers; per stage only): per gene and
@@ -47,16 +50,17 @@
 #   10 clusters x 3 stages. Per stage also a 10 x 2 chi-square (does the target fraction differ among the clusters).
 # Output in <out dir>: genes.tsv (gene, cluster, bound per stage, TSS / enhancer only), binding_by_cluster.tsv,
 #   tss.bed (computeMatrix regions), tss_matrix.gz (computeMatrix), tss_signal.tsv (per gene and day, +/- 500 bp),
-#   target_sites.bed / target_sites_matrix.gz (heatmap sites), target_signal.tsv (heatmap rows: gene, element, site,
+#   target_sites.bed / target_sites_matrix.gz (heatmap sites), target_signal.tsv (heatmap rows: gene, element, summit,
 #   signal per day over +/- 500 bp),
 #   isl1_binding_by_cluster.pdf, isl1_tss_heatmap.pdf, isl1_tss_profile.pdf
 suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(patchwork) })
+source(file.path(dirname(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE))), "isl1_summits.R"))
 a <- commandArgs(TRUE); mode <- a[1]
 DAYS <- c("D15", "D18", "D22"); SEED <- 1234; N_BG <- 1000
 FLANK <- 3000; BIN <- 50; CORE <- 500
 
 if (mode == "prep") {
-  stopifnot(length(a) == 6); od <- a[6]; dir.create(od, showWarnings = FALSE, recursive = TRUE)
+  stopifnot(length(a) == 7); od <- a[6]; dir.create(od, showWarnings = FALSE, recursive = TRUE)
   cl <- fread(a[2], select = c("gene", "cluster"))
   uni <- union(unique(fread(a[3], select = "gene")$gene), cl$gene)
   g <- data.table(gene = uni, cluster = cl$cluster[match(uni, cl$gene)])
@@ -93,8 +97,9 @@ if (mode == "prep") {
   setorderv(es, c("gene_id", "score", "site"), c(1, -1, 1)); es <- es[!duplicated(gene_id)]
   stopifnot(nrow(es) == nrow(tg))
   es[g, gene := i.gene, on = "gene_id"]
-  fwrite(es[, .(chr, start, end, name = gene, score, strand = ".")], file.path(od, "target_sites.bed"), sep = "\t",
-         col.names = FALSE)
+  es <- strongest_summit(es, a[7])   # centre on the site's strongest summit
+  fwrite(es[, .(chr, start = summit, end = summit + 1L, name = gene, score, strand = ".")], file.path(od, "target_sites.bed"),
+         sep = "\t", col.names = FALSE)
   cat("target_sites.bed:", nrow(es), "targets among C1-C10 (TSS-bound", sum(es$tss_any), ")\n")
 
   # cluster vs background, per stage
@@ -201,8 +206,8 @@ if (mode == "plot") {
   # per-target signal table (+/- CORE bp, per day)
   ts <- dcast(ht[abs(pos) <= CORE, .(signal = mean(signal)), by = .(gene, day)], gene ~ day, value.var = "signal")
   ts <- merge(rs[, .(gene, group, element, mean, row)], ts, by = "gene")
-  ts[em, site := sprintf("%s:%d-%d", i.V1, i.V2, i.V3), on = c(gene = "V4")]
-  fwrite(ts[order(-row), .(gene, group, element, site, D15, D18, D22, mean)], file.path(od, "target_signal.tsv"),
+  ts[em, summit := sprintf("%s:%d", i.V1, i.V2), on = c(gene = "V4")]
+  fwrite(ts[order(-row), .(gene, group, element, summit, D15, D18, D22, mean)], file.path(od, "target_signal.tsv"),
          sep = "\t")
   ht[rs, row := i.row, on = "gene"]
   CAP <- quantile(ht$signal, 0.99); cat("colour cap (99th percentile):", signif(CAP, 3), "\n")
@@ -231,11 +236,11 @@ if (mode == "plot") {
                          name = "ISL1\nsignal") +
     scale_x_continuous(breaks = c(-2000, 0, 2000), labels = c("-2", "0", "+2"), expand = c(0, 0)) +
     scale_y_continuous(expand = c(0, 0), breaks = NULL) +
-    labs(x = "kb from ISL1 site", y = NULL, title = "ISL1 CUT&RUN at the direct targets",
-         subtitle = sprintf(paste0("ISL1 targets (%s genes), centred on the\nstrongest ISL1 site; bar: TSS-bound ",
-                                   "(dark,\nsite within +/- 1 kb of the TSS) or enhancer\nonly (light, site in a ",
-                                   "linked ABC element);\nmean of 3 libraries per day, background-\nnormalised CPM; ",
-                                   "sorted by mean signal\n+/- %d bp; capped at the 99th percentile"),
+    labs(x = "kb from ISL1 summit", y = NULL, title = "ISL1 CUT&RUN at the direct targets",
+         subtitle = sprintf(paste0("ISL1 targets (%s genes), strongest ISL1\nsite centred on its summit; bar: ",
+                                   "TSS-bound\n(dark, site within +/- 1 kb of the TSS) or\nenhancer only (light, site ",
+                                   "in a linked ABC\nelement); mean of 3 libraries per day,\nbackground-normalised CPM; ",
+                                   "sorted by mean\nsignal +/- %d bp; capped at the 99th\npercentile"),
                             format(nrow(rs), big.mark = ","), CORE)) +
     theme_minimal(base_size = 7) +
     theme(panel.grid = element_blank(), panel.spacing.x = unit(GAP_X, "cm"), panel.spacing.y = unit(GAP_Y, "cm"),

@@ -424,9 +424,10 @@ k = 10) have an ISL1 site, per CUT&RUN stage and at any stage, and the ISL1 sign
   20 genes without a GTF gene TSS (mitochondrial, renamed duplicates) dropped.
 - TSS signal: one TSS per gene (GTF gene start), ±3 kb in 50 bp bins, deepTools computeMatrix on the per-day mean ISL1
   bigWigs (CUT&RUN step 08); the clusters plus 1,000 random background genes (seed 1234). Heatmap (user, 2026-11-24,
-  2026-12-01): the 2,357 direct targets of C1-C10 (site at any stage), each centred on its strongest ISL1 site (peak
-  score; computeMatrix reference-point center): a site within ±1 kb of a TSS for the 1,349 TSS-bound genes, a site in
-  a linked ABC element for the 1,008 enhancer-only genes; TSS-bound rows first in each cluster, marked by a bar on the left (dark =
+  2026-12-01): the 2,357 direct targets of C1-C10 (site at any stage), each at its strongest ISL1 site (peak score):
+  a site within ±1 kb of a TSS for the 1,349 TSS-bound genes, a site in a linked ABC element for the 1,008
+  enhancer-only genes; each row centred on that site's strongest MACS3 summit (max -log10 p among the libraries of
+  the days the site was called on, the CUT&RUN step 06 rule; `scripts/isl1_summits.R`; summit found for all sites); TSS-bound rows first in each cluster, marked by a bar on the left (dark =
   TSS, light = enhancer only), genes sorted within each part by mean signal over ±500 bp and the three days; colour
   cap = 99th percentile of these rows. Sized to sit next to the scRNAseq gene-pattern heatmap (panel area 3.5 in
   tall, cluster heights in proportion to their targets, each day as wide as one beta / alpha curve there, 0.41 in). The mean profiles keep the background (dashed). The bigWigs are copied to node-local disk first (read from
@@ -434,27 +435,28 @@ k = 10) have an ISL1 site, per CUT&RUN stage and at any stage, and the ISL1 sign
 
 Enhancer vs TSS signal (user, 2026-12-01: "test the enhancer signal vs TSS signal across gene clusters", stages not
 separated; `12_element_signal.R`): one site per target gene as the heatmap (1,349 TSS-bound, 1,008 enhancer-only),
-signal = mean of D15 / D18 / D22 over ±500 bp, y = log2(signal + 0.05). Per cluster: Wilcoxon enhancer vs TSS, BH over
-10 clusters. Among clusters: lm(y ~ element x cluster), F test of the interaction, and each cluster vs the other nine.
-Sensitivity (enhancer-only genes pick their strongest site from more candidates, 1.72 vs 1.12 per gene): number of
-candidate sites as a covariate; every candidate site with a gene random effect (nlme).
+centred on its strongest summit; signal = mean of D15 / D18 / D22 over ±500 bp, y = log2(signal + 0.05). Per cluster:
+Wilcoxon enhancer vs TSS, BH over 10 clusters. Among clusters: lm(y ~ element x cluster), F test of the interaction,
+and each cluster vs the other nine. Sensitivity (enhancer-only genes pick their strongest site from more candidates,
+1.72 vs 1.12 per gene): number of candidate sites as a covariate; every candidate site (each at its strongest summit)
+with a gene random effect (nlme).
 
 | Cluster | median TSS / enhancer (CPM) | log2 ratio | FDR | FDR, sites covariate | FDR, all sites | vs other nine (interaction, p / FDR) |
 |---|---|---|---|---|---|---|
-| C4 | 0.27 / 0.37 | +0.41 | **1e-6** | **0.001** | **0.004** | +0.19, 0.008 / 0.08 |
-| C9 | 0.27 / 0.35 | +0.31 | **6e-4** | 0.08 | **0.04** | +0.13, 0.08 / 0.26 |
-| C6 | 0.26 / 0.32 | +0.22 | **0.004** | 0.56 | 0.50 | |
-| C8 | 0.26 / 0.31 | +0.20 | **0.004** | 0.68 | 0.14 | |
-| C1 | 0.30 / 0.35 | +0.18 | **0.01** | 0.56 | 0.98 | |
-| C3, C7, C10 | | +0.14-0.20 | 0.07-0.12 | | | |
-| C5 | 0.27 / 0.29 | +0.12 | 0.33 | | | |
-| C2 | 0.29 / 0.27 | -0.11 | 0.49 | | | -0.23, 0.02 / 0.10 |
-| all targets | 0.28 / 0.32 | +0.19 | p 8e-16 | | | F test p = 0.043 |
+| C4 | 0.26 / 0.37 | +0.42 | **2e-6** | **0.003** | **0.006** | +0.18, 0.010 / 0.10 |
+| C9 | 0.26 / 0.35 | +0.35 | **4e-4** | 0.05 | **0.02** | +0.14, 0.07 / 0.20 |
+| C6 | 0.25 / 0.32 | +0.29 | **4e-4** | 0.27 | 0.22 | |
+| C8 | 0.26 / 0.31 | +0.21 | **0.003** | 0.59 | 0.08 | |
+| C1 | 0.29 / 0.34 | +0.19 | **0.01** | 0.55 | 0.97 | |
+| C3, C7, C10 | | +0.13 to +0.21 | 0.06-0.09 | | | |
+| C5 | 0.27 / 0.30 | +0.09 | 0.50 | | | |
+| C2 | 0.29 / 0.27 | -0.09 | 0.70 | | | -0.21, 0.035 / 0.18 |
+| all targets | 0.27 / 0.32 | +0.21 | p 1e-16 | | | F test p = 0.041 |
 
 - Enhancer-only targets have somewhat stronger ISL1 signal than TSS-bound targets in most clusters; only C4 (and C9
   with every candidate site) keeps the difference after accounting for the larger number of candidate sites.
-- The difference varies among the clusters (F test p = 0.043): largest in C4, absent in C2; no single cluster differs
-  from the other nine at FDR < 0.05 (C4 nominal p = 0.008).
+- The difference varies among the clusters (F test p = 0.041): largest in C4, absent in C2; no single cluster differs
+  from the other nine at FDR < 0.05 (C4 nominal p = 0.010).
 
 | Bound (TSS or enhancer) | any stage | D15 | D18 | D22 |
 |---|---|---|---|---|

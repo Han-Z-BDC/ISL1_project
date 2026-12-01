@@ -3,7 +3,8 @@
 # can we just test the enhancer signal vs TSS signal across gene clusters").
 # Unit = target gene (C1-C10, ISL1 site at any stage); its site = the strongest ISL1 site (peak score) of the kind
 #   that makes it a target (TSS site within +/- 1 kb for TSS-bound genes, ABC-element site for enhancer-only genes),
-#   as the heatmap. Signal = mean over D15 / D18 / D22 of the per-day mean ISL1 signal (background-normalised CPM)
+#   as the heatmap, centred on the site's strongest MACS3 summit (isl1_summits.R; user, 2026-12-01). Signal = mean over
+#   D15 / D18 / D22 of the per-day mean ISL1 signal (background-normalised CPM)
 #   over +/- 500 bp (target_signal.tsv "mean"); y = log2(signal + 0.05).
 # Tests:
 #   1 per cluster: Wilcoxon rank-sum, enhancer vs TSS; effect = log2 ratio of the medians (+ 0.05); BH over the 10
@@ -12,26 +13,29 @@
 #     - TSS difference differ among the clusters) and, per cluster, lm(y ~ element * this cluster vs the other nine):
 #     interaction = this cluster's enhancer - TSS difference minus the others'; BH over the 10 clusters
 #   sensitivity (enhancer-only genes pick their strongest site from more candidate sites): (a) log2 number of candidate
-#     sites as a covariate in the lm; (b) every candidate site of the gene's kind (target_all_sites_matrix.gz), nlme
+#     sites as a covariate in the lm; (b) every candidate site of the gene's kind, each at its strongest summit
+#     (target_all_sites_matrix.gz), nlme
 #     lme(y ~ element, random = ~ 1 | gene) per cluster (lme4 not installed)
-# usage: Rscript 12_element_signal.R prep <out dir> <links.tsv>    -> target_all_sites.bed, target_all_sites.tsv
+# usage: Rscript 12_element_signal.R prep <out dir> <links.tsv> <CUT&RUN macs3 dir> -> target_all_sites.bed, target_all_sites.tsv
 #        Rscript 12_element_signal.R test <out dir>                 -> element_tests.tsv (test 1), element_vs_rest.tsv
 #                                                                       (test 2), isl1_element_signal.pdf
 suppressPackageStartupMessages({ library(data.table); library(ggplot2) })
+source(file.path(dirname(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE))), "isl1_summits.R"))
 a <- commandArgs(TRUE); mode <- a[1]; od <- a[2]
 DAYS <- c("D15", "D18", "D22"); CL <- sprintf("C%d", 1:10); PC <- 0.05
 FLANK <- 3000; BIN <- 50; CORE <- 500
 
 if (mode == "prep") {
   g <- fread(file.path(od, "genes.tsv"))[group %in% CL & bound_any == TRUE]
-  ln <- fread(a[3], select = c("site", "chr", "start", "end", "score", "gene_id", "source"))[gene_id %in% g$gene_id]
+  ln <- fread(a[3], select = c("site", "chr", "start", "end", "days", "score", "gene_id", "source"))[gene_id %in% g$gene_id]
   ln[g, `:=`(gene = i.gene, group = i.group, tss_any = i.tss_any), on = "gene_id"]
   ln <- ln[fifelse(tss_any, grepl("TSS", source), source == "ABC")]
   stopifnot(uniqueN(ln$gene_id) == nrow(g))
   ln[, element := fifelse(tss_any, "TSS", "enhancer")]
   fwrite(ln[, .(gene, group, element, site, chr, start, end, score)], file.path(od, "target_all_sites.tsv"), sep = "\t")
-  u <- unique(ln[, .(chr, start, end, site)])[order(chr, start)]
-  fwrite(u[, .(chr, start, end, name = site, score = 0, strand = ".")], file.path(od, "target_all_sites.bed"),
+  u <- strongest_summit(unique(ln[, .(chr, start, end, site, days)])[order(chr, start)], a[4])
+  fwrite(u[, .(chr, start = summit, end = summit + 1L, name = site, score = 0, strand = ".")],
+         file.path(od, "target_all_sites.bed"),
          sep = "\t", col.names = FALSE)
   cat("target_all_sites:", nrow(ln), "gene-site pairs,", nrow(u), "sites; sites per gene by element:\n")
   print(ln[, .N, by = .(gene, element)][, .(genes = .N, median = as.numeric(median(N)), mean = round(mean(N), 2), max = max(N)),
@@ -112,7 +116,7 @@ if (mode == "test") {
     scale_fill_manual(values = ECOL, labels = c(TSS = "TSS-bound", enhancer = "enhancer only"), name = NULL) +
     labs(x = NULL, y = "ISL1 signal +/- 500 bp\n(log2, CPM + 0.05)",
          title = "ISL1 signal at TSS vs enhancer sites of the cluster targets",
-         subtitle = sprintf(paste0("strongest ISL1 site per target gene, mean of D15 / D18 / D22.\n* BH FDR < 0.05, ",
+         subtitle = sprintf(paste0("strongest ISL1 site per target gene, centred on its strongest summit; mean of D15 / D18 / D22.\n* BH FDR < 0.05, ",
                                    "** < 0.01, *** < 0.001 (Wilcoxon, enhancer vs TSS). Enhancer - TSS difference among ",
                                    "clusters:\nF test p = %s; %s"), signif(g0[["p"]], 2),
                             if (nrow(s2) == 0) "no single cluster differs from the other nine at FDR < 0.05 (lm interaction)" else
