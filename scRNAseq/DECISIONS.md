@@ -374,6 +374,11 @@ Cells kept after 1.3: 46,477 (per-sample table from `analysis/scripts/1.4_qc_cel
         TFs + EpiFactors v2.0 + AnimalTFDB 4 cofactors (downloaded by the user) + LMO3 / LMO4 added by hand (user: "Add
         LMO3 and LMO4"; missing from AnimalTFDB 4); one class per gene, TF > epigenetic > cofactor; the 72 EpiFactors
         RNA-modification-only genes are kept (user, 2026-12-02: "Keep them").
+      - Regulator table / heatmap "called in" (alpha / beta programs): both = a program gene in both genotypes (FDR <
+        0.05, |log2FC| >= 0.5, expression rule in each); kept as is (user, 2026-12-02: "I think we can keep the
+        original"; a softer test in the second genotype, same sign at FDR < 0.05, was considered: it would make NKX6-1
+        and MNX1 "both"). The per-genotype log2FC / FDR columns of the table show how a "control" or "KO" gene behaves
+        in the other genotype.
     - Outputs `day_analysis/D15/trajectory/alpha_bias/{D15,D15_D22}/`; report `results/trajectory/alpha_bias/index.html`
       (`analysis/scripts/build_alpha_bias_report.py`, Mac).
   - Next: cross the 7.3f lists with ISL1 CUT&RUN and bulk KO; comparison report (Slingshot, velocity, CellRank,
