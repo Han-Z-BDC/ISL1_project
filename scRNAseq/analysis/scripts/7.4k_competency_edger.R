@@ -10,7 +10,8 @@
 #   group (expression rule, user, 2026-12-02: option A, then "go for logCPM>3.5 and 10% detected" so that on / off genes
 #   such as ARX pass): mean logCPM >= 3.5 over the higher side's pseudobulks and detected
 #   (>= 1 count) in >= 10% of that side's cells (7.4k part 1 pb_detected.csv.gz); higher side = the groups with positive
-#   contrast weights for up calls, negative for down; for EC_KO_specific the gene must pass in any of its four groups.
+#   contrast weights for up calls, negative for down; for the *_KO_specific interactions the gene must pass in any of
+#   its four groups.
 #   Columns logCPM_up_side / pct_up_side / logCPM_down_side / pct_down_side / expressed give the numbers.
 #   alpha_vs_beta_ctr, alpha_vs_beta_KO      alpha-leaning - beta-leaning within genotype
 #   EC_vs_beta_ctr, EC_vs_beta_KO            EC-committed - beta-leaning within genotype
@@ -18,6 +19,9 @@
 #                                            the control and KO EC_vs_beta contrasts (each the mean over its clusters);
 #                                            program = same sign in every genotype x cluster term
 #   EC_KO_specific                           (KO EC - KO beta) - (ctr EC - ctr beta), clusters in both
+#   alpha_beta_KO_specific                   (KO alpha - KO beta) - (ctr alpha - ctr beta), clusters in both (user,
+#                                            2026-12-02: "add the interaction contrast"; is the alpha / beta bias lost
+#                                            or changed in the KO)
 #   KO_vs_ctr_{alpha,beta,EC}                KO - control within the group (unpaired), clusters with both genotypes
 # Writes ${OUT_DIR}/day_analysis/integration_D15_D22_endocrine_alpha_beta_EC/trajectory/competency_de/ (reruns overwrite):
 #   de_<contrast>.csv (mean contrast + per-cluster log2FC / FDR), summary.csv, pb_used.csv, logcpm.csv.gz (TMM logCPM per
@@ -76,10 +80,10 @@ within <- function(g, g1, g2) {
   cls <- CLUSTERS[sapply(CLUSTERS, function(cl) ok(g, cl, g1) && ok(g, cl, g2))]
   setNames(lapply(cls, function(cl) setNames(c(1, -1), c(cn(g, cl, g1), cn(g, cl, g2)))), cls)
 }
-inter <- function() {
-  cls <- CLUSTERS[sapply(CLUSTERS, function(cl) all(c(ok("KO", cl, "EC"), ok("KO", cl, "beta"), ok("ctr", cl, "EC"), ok("ctr", cl, "beta"))))]
-  setNames(lapply(cls, function(cl) setNames(c(1, -1, -1, 1), c(cn("KO", cl, "EC"), cn("KO", cl, "beta"), cn("ctr", cl, "EC"),
-                                                                cn("ctr", cl, "beta")))), cls)
+inter <- function(g1 = "EC", g2 = "beta") {
+  cls <- CLUSTERS[sapply(CLUSTERS, function(cl) all(c(ok("KO", cl, g1), ok("KO", cl, g2), ok("ctr", cl, g1), ok("ctr", cl, g2))))]
+  setNames(lapply(cls, function(cl) setNames(c(1, -1, -1, 1), c(cn("KO", cl, g1), cn("KO", cl, g2), cn("ctr", cl, g1),
+                                                                cn("ctr", cl, g2)))), cls)
 }
 geno <- function(gr) {
   cls <- CLUSTERS[sapply(CLUSTERS, function(cl) ok("KO", cl, gr) && ok("ctr", cl, gr))]
@@ -95,7 +99,8 @@ both <- function(g1, g2) {
 }
 CON <- list(alpha_vs_beta_ctr = mk(within("ctr", "alpha", "beta")), alpha_vs_beta_KO = mk(within("KO", "alpha", "beta")),
             EC_vs_beta_ctr = mk(within("ctr", "EC", "beta")), EC_vs_beta_KO = mk(within("KO", "EC", "beta")),
-            EC_vs_beta_both = both("EC", "beta"), EC_KO_specific = mk(inter()), KO_vs_ctr_alpha = mk(geno("alpha")),
+            EC_vs_beta_both = both("EC", "beta"), EC_KO_specific = mk(inter()),
+            alpha_beta_KO_specific = mk(inter("alpha", "beta")), KO_vs_ctr_alpha = mk(geno("alpha")),
             KO_vs_ctr_beta = mk(geno("beta")), KO_vs_ctr_EC = mk(geno("EC")))
 vec <- function(terms, w = rep(1, length(terms))) {
   v <- setNames(rep(0, ncol(des)), colnames(des))
@@ -121,7 +126,7 @@ for (nm in names(CON)) {
   pos <- names(cf)[cf > 0]; neg <- names(cf)[cf < 0]
   eu <- expr(pos); ed <- expr(neg)
   out[, `:=`(logCPM_up_side = eu$lcpm, pct_up_side = eu$pct, logCPM_down_side = ed$lcpm, pct_down_side = ed$pct)]
-  if (nm == "EC_KO_specific") {   # any of the four genotype x group sets
+  if (grepl("_KO_specific$", nm)) {   # any of the four genotype x group sets
     sets <- split(c(pos, neg), sub("_.*_", "_", c(pos, neg)))
     out[, expressed := Reduce(`|`, lapply(sets, function(cs) passes(expr(cs))))]
   } else out[, expressed := fifelse(log2FC > 0, passes(eu), passes(ed))]

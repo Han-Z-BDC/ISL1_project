@@ -5,7 +5,8 @@
 #   paired across genotypes); filterByExpr (cell), TMM, estimateDisp, glmQLFit robust (as part 2).
 # Contrasts: alpha_vs_beta, EC_vs_beta, EC_vs_alpha within each genotype; KO_vs_ctr per group (unpaired);
 #   EC_vs_beta_both = the mean of the control and KO EC_vs_beta (user, 2026-12-02: combined EC contrast);
-#   EC_KO_specific = (KO EC - KO beta) - (ctr EC - ctr beta). Call = FDR < 0.05 and |log2FC| >= 0.5; program = call and the
+#   EC_KO_specific = (KO EC - KO beta) - (ctr EC - ctr beta); alpha_beta_KO_specific = (KO alpha - KO beta) - (ctr alpha -
+#   ctr beta) (user, 2026-12-02: "add the interaction contrast"). Call = FDR < 0.05 and |log2FC| >= 0.5; program = call and the
 #   gene expressed in the higher group (expression rule as part 2, user, 2026-12-02: mean logCPM >= 3.5 over the higher
 #   side's pseudobulks and detected in >= 10% of its cells; EC_KO_specific: in any of its four groups); there is no
 #   per-cluster consistency here.
@@ -63,6 +64,7 @@ for (g in c("ctr", "KO")) {
 for (gr in c("alpha", "beta", "EC")) CON[[sprintf("KO_vs_ctr_%s", gr)]] <- do.call(v, setNames(list(1, -1), paste0(c("KO_", "ctr_"), gr)))
 CON[["EC_vs_beta_both"]] <- v(ctr_EC = 0.5, ctr_beta = -0.5, KO_EC = 0.5, KO_beta = -0.5)
 CON[["EC_KO_specific"]] <- v(KO_EC = 1, KO_beta = -1, ctr_EC = -1, ctr_beta = 1)
+CON[["alpha_beta_KO_specific"]] <- v(KO_alpha = 1, KO_beta = -1, ctr_alpha = -1, ctr_beta = 1)   # user, 2026-12-02
 
 summ <- rbindlist(lapply(names(CON), function(nm) {
   r <- topTags(glmQLFTest(fit, contrast = CON[[nm]]), n = Inf, sort.by = "none")$table
@@ -71,7 +73,7 @@ summ <- rbindlist(lapply(names(CON), function(nm) {
   cf <- CON[[nm]]; pos <- names(cf)[cf > 0]; neg <- names(cf)[cf < 0]
   eu <- expr(pos); ed <- expr(neg)
   out[, `:=`(logCPM_up_side = eu$lcpm, pct_up_side = eu$pct, logCPM_down_side = ed$lcpm, pct_down_side = ed$pct)]
-  if (nm == "EC_KO_specific") out[, expressed := Reduce(`|`, lapply(c(pos, neg), function(cs) passes(expr(cs))))] else
+  if (grepl("_KO_specific$", nm)) out[, expressed := Reduce(`|`, lapply(c(pos, neg), function(cs) passes(expr(cs))))] else
     out[, expressed := fifelse(log2FC > 0, passes(eu), passes(ed))]
   out[, program := fifelse(call != "-" & expressed, call, "-")]
   setorder(out, p)

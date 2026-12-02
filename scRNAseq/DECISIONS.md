@@ -379,6 +379,13 @@ Cells kept after 1.3: 46,477 (per-sample table from `analysis/scripts/1.4_qc_cel
         original"; a softer test in the second genotype, same sign at FDR < 0.05, was considered: it would make NKX6-1
         and MNX1 "both"). The per-genotype log2FC / FDR columns of the table show how a "control" or "KO" gene behaves
         in the other genotype.
+      - **alpha / beta interaction** (user, 2026-12-02: "add the interaction contrast"): alpha_beta_KO_specific =
+        (KO alpha - KO beta) - (ctr alpha - ctr beta), mean over the clusters with all four groups (ENP2, ENP_FEV_high in
+        both cluster sets), same call and expression rule (any of the four groups). Mac run (2026-12-02, edgeR 4.4.0):
+        91 genes FDR < 0.05, 57 program genes (42 up / 15 down); 30 of them are control alpha / beta program genes
+        whose difference shrinks in the KO, mostly beta-side (23; e.g. ABCC8, PAX6, TENM2, MED17) and 7 alpha-side
+        (TXNIP, SLC18A2, DAAM2, ZFP36L2). ARX, LMO4, ETS1, NKX6-1, MNX1, THRB and PHOX2A: no significant interaction.
+        Column in the regulator table (FDR_alpha_beta_KO_specific).
     - Outputs `day_analysis/D15/trajectory/alpha_bias/{D15,D15_D22}/`; report `results/trajectory/alpha_bias/index.html`
       (`analysis/scripts/build_alpha_bias_report.py`, Mac).
   - Next: cross the 7.3f lists with ISL1 CUT&RUN and bulk KO; comparison report (Slingshot, velocity, CellRank,

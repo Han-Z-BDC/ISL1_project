@@ -10,7 +10,8 @@
 #   "opposite".
 # Table regulator_programs<TAG>.csv: every regulator in a program: gene, class, family_complex (AnimalTFDB family or
 #   EpiFactors complex), program, called_in, and per contrast (alpha_vs_beta_ctr / _KO, EC_vs_beta_ctr / _KO / _both)
-#   log2FC, FDR, program call; expr_logCPM / expr_pct = the higher group's mean logCPM and detected fraction in the
+#   log2FC, FDR, program call; alpha_beta_KO_specific = the interaction (KO alpha - KO beta) - (ctr alpha - ctr beta)
+#   (user, 2026-12-02: "add the interaction contrast"): FDR < 0.05 there = the alpha / beta difference changes in the KO; expr_logCPM / expr_pct = the higher group's mean logCPM and detected fraction in the
 #   contrast that defined the row (control for alpha / beta when called there, otherwise KO; EC_vs_beta_both for EC).
 # Heatmap regulator_heatmap<TAG>.pdf: all those regulators; rows grouped by program, then called in (both, control, KO),
 #   class, |log2FC|; left columns = class, called in, family / complex; columns = 7.4k pseudobulks (>= 20 cells) of the
@@ -26,7 +27,7 @@ GRP <- c(alpha = "A", beta = "B", EC = "EC")
 reg <- fread("study_config/annotation/regulators.tsv")
 reg[, family_complex := fifelse(class == "epigenetic" & epi_complex != "", epi_complex, cofactor_family)]
 reg[, family_complex := fifelse(nchar(family_complex) > 22, paste0(substr(family_complex, 1, 21), "…"), family_complex)]
-CONS <- c("alpha_vs_beta_ctr", "alpha_vs_beta_KO", "EC_vs_beta_ctr", "EC_vs_beta_KO", "EC_vs_beta_both")
+CONS <- c("alpha_vs_beta_ctr", "alpha_vs_beta_KO", "EC_vs_beta_ctr", "EC_vs_beta_KO", "EC_vs_beta_both", "alpha_beta_KO_specific")
 
 reg_set <- function(PFX, CLS, TAG, TITLE) {
   de <- setNames(lapply(CONS, function(n) fread(file.path(CD, sprintf("de_%s%s.csv", PFX, n)))), CONS)
