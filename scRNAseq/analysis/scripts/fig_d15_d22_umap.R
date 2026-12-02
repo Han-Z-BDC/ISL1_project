@@ -1,13 +1,14 @@
 # Figure: the D15 + D22 scVI UMAP (step 7.2, alpha_beta_EC subset) in four colourings (user, 2026-12-01: "I will only
 # use the scVI UMAP, 4 of them in your html, can you make pdf and then png of UMAP cores"): stage, genotype, D22 labels
-# (D15 cells grey) and D15 labels (D22 cells grey), as the scVI row of the 7.2d overview.
+# (D15 cells grey) and D15 labels (D22 cells grey), as the scVI row of the 7.2d overview; plus all labels (user,
+# 2026-12-02: the D15 and D22 label panels put into one UMAP, every cell in its own day's label colour, random order).
 # Style as fig_umap_labels.R: no labels on the UMAP (legend only, with cell numbers), every plotting region a square of
 # PANEL_CM, equal x / y scales (the data range centred in the square), cells drawn in a fixed random order (seed 1234).
 # Colours: stage and genotype as the 7.2d report (D15 #e08214, D22 #5e3c99; control #4393c3, KO #d6604d); labels from
 # study_config/annotation/label_colours.tsv (the finalized D15 endocrine and D22 colours), legend in lineage order.
 # Inputs: ${INT_DIR}/umap_scvi.csv and cells.tsv (default out_all/day_analysis/integration_D15_D22_endocrine_alpha_beta_EC).
 # Outputs in ${PLOT_DIR} (default plot/D15_D22; git-ignored):
-#   umap_D15_D22_scvi_{stage,genotype,D22_labels,D15_labels}.pdf   one panel each, PANEL_CM square, legend
+#   umap_D15_D22_scvi_{stage,genotype,D22_labels,D15_labels,all_labels}.pdf   one panel each, PANEL_CM square, legend
 #   umap_core/umap_D15_D22_scvi_{...}.png                           the plotting square only, PANEL_CM at PNG_DPI
 # Usage (from scRNAseq/ or the fig_regen folder): Rscript analysis/scripts/fig_d15_d22_umap.R
 suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(grid) })
@@ -83,4 +84,11 @@ p <- ggplot(x, aes(UMAP1, UMAP2)) + geom_point(data = x[stage == "D22"], colour 
   scale_colour_manual(values = pal[D15_ORDER], labels = labs_n(d15$lab, D15_ORDER), name = "D15 (D22 grey)") +
   labs(title = "D15 labels") + base
 out(p, "D15_labels")
+# 5 all labels: D15 cells by D15 label, D22 cells by D22 label, drawn in the shared random order
+ALL_ORDER <- c(D15_ORDER, D22_ORDER)
+x[, f_all := factor(lab, ALL_ORDER)]
+p <- ggplot(x, aes(UMAP1, UMAP2, colour = f_all)) + geom_point(size = POINT_SIZE, stroke = 0) +
+  scale_colour_manual(values = pal[ALL_ORDER], labels = labs_n(x$lab, ALL_ORDER), name = NULL) +
+  labs(title = "D15 + D22 labels") + base
+out(p, "all_labels")
 cat("wrote", PLOT, "\n")
