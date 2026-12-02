@@ -328,8 +328,7 @@ panel_d <- function(cells, unit_col, units, trend_axis, gen_type, title, xlab, f
     scale_colour_manual(values = setNames(GCOL, GENO[names(GCOL)]), name = NULL) +
     scale_linetype_manual(values = setNames(c("solid", "22"), GENO), name = NULL) +
     scale_y_continuous(limits = c(0, 115), breaks = seq(0, 100, 25), expand = c(0, 0)) +
-    labs(x = xlab, y = "% of cells",   # no title (user, 2026-12-02: "taller, and no need title")
-         subtitle = "points = replicates, lines = genotype means; KO vs control (replicate-level): ** FDR < 0.01, * < 0.05, . < 0.1") +
+    labs(x = xlab, y = "% of cells") +   # no title / subtitle (user, 2026-12-02: "no need title", subtitle removed)
     theme_classic(base_size = 7) +
     theme(axis.text.x = element_text(angle = 45, hjust = 1, colour = "black"), strip.background = element_blank(),
           strip.text = element_text(face = "bold", size = 7), plot.title = element_text(face = "bold"),
