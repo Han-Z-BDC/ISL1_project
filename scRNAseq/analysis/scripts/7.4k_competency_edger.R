@@ -7,8 +7,9 @@
 # Contrasts: the mean of the per-cluster differences (user), each cluster weighted equally; per-cluster contrasts are
 #   tested too. Call = FDR < 0.05 and |log2FC| >= 0.5 in the mean contrast (BH within the contrast); program gene = called
 #   and the per-cluster log2FC has the same sign in every contributing cluster and the gene is expressed in the higher
-#   group (expression rule, user, 2026-12-02, option A): mean logCPM >= 4 over the higher side's pseudobulks and detected
-#   (>= 1 count) in >= 20% of that side's cells (7.4k part 1 pb_detected.csv.gz); higher side = the groups with positive
+#   group (expression rule, user, 2026-12-02: option A, then "go for logCPM>3.5 and 10% detected" so that on / off genes
+#   such as ARX pass): mean logCPM >= 3.5 over the higher side's pseudobulks and detected
+#   (>= 1 count) in >= 10% of that side's cells (7.4k part 1 pb_detected.csv.gz); higher side = the groups with positive
 #   contrast weights for up calls, negative for down; for EC_KO_specific the gene must pass in any of its four groups.
 #   Columns logCPM_up_side / pct_up_side / logCPM_down_side / pct_down_side / expressed give the numbers.
 #   alpha_vs_beta_ctr, alpha_vs_beta_KO      alpha-leaning - beta-leaning within genotype
@@ -56,7 +57,7 @@ fwrite(data.table(gene = rownames(lc), lc), file.path(od, "logcpm.csv.gz"))
 det <- fread(file.path(od, "pb_detected.csv.gz"))
 dm <- as.matrix(det[, -1]); rownames(dm) <- det[[1]]; dm <- dm[rownames(y), s$pb, drop = FALSE]
 stopifnot(identical(colnames(lc), s$pb))
-EXPR_LOGCPM <- 4; EXPR_PCT <- 0.2
+EXPR_LOGCPM <- 3.5; EXPR_PCT <- 0.1
 # expression of a set of model cells (genotype_cluster_group): mean logCPM over their pseudobulks, fraction of their cells
 # with >= 1 count
 expr <- function(cells) {

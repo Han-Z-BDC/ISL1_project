@@ -353,7 +353,9 @@ Cells kept after 1.3: 46,477 (per-sample table from `analysis/scripts/1.4_qc_cel
         27 / 23, KO 104 / 204, EC KO-specific 0. Heatmaps plot/D15_D22/competency/program_heatmap{,_enp,_overall}.pdf.
       - **Expression rule for program genes** (user, 2026-12-02, option A: "genes with very low expression should not be
         key regulators of competency"): a called gene counts only if it is expressed in the group where it is higher:
-        mean logCPM >= 4 over that side's pseudobulks and detected (>= 1 count) in >= 20% of that side's cells
+        mean logCPM >= 3.5 over that side's pseudobulks and detected (>= 1 count) in >= 10% of that side's cells
+        (user, 2026-12-02: "go for logCPM>3.5 and 10% detected"; the first cut, logCPM >= 4 and 20%, removed ARX from
+        the control alpha program: 11% of control alpha-leaning ENP2 / ENP_FEV_high cells, logCPM 3.8)
         (edgeR's average logCPM is not used, since it penalises on/off genes such as ARX). EC_KO_specific: expressed in
         any of its four groups. Applies to de_*, de_enp_* and de_pooled_*.
       - **Combined EC contrast** (user, 2026-12-02): EC_vs_beta_both = the mean of the control and KO EC vs beta

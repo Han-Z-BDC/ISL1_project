@@ -2,7 +2,7 @@
 # transcriptional regulators such as LMO4"; regulators = study_config/annotation/regulators.tsv: Lambert TFs, EpiFactors
 # v2.0, AnimalTFDB 4 cofactors + LMO3 / LMO4; one class per gene, TF > epigenetic > cofactor).
 # Programs (7.4k de_*.csv, program_filtered: FDR < 0.05, |log2FC| >= 0.5, same sign in every contributing term, expressed
-#   in the higher group: logCPM >= 4 and >= 20% of cells detected):
+#   in the higher group: logCPM >= 3.5 and >= 10% of cells detected):
 #   alpha   alpha_vs_beta up in control or KO       beta   alpha_vs_beta down in control or KO
 #   EC      EC_vs_beta_both up (genotypes together), not already alpha / beta
 #   "called in" = control, KO or both (alpha / beta; the user's logic, 2026-12-02: bias regulators should change little

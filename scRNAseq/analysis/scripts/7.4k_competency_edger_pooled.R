@@ -6,8 +6,8 @@
 # Contrasts: alpha_vs_beta, EC_vs_beta, EC_vs_alpha within each genotype; KO_vs_ctr per group (unpaired);
 #   EC_vs_beta_both = the mean of the control and KO EC_vs_beta (user, 2026-12-02: combined EC contrast);
 #   EC_KO_specific = (KO EC - KO beta) - (ctr EC - ctr beta). Call = FDR < 0.05 and |log2FC| >= 0.5; program = call and the
-#   gene expressed in the higher group (expression rule as part 2, user, 2026-12-02: mean logCPM >= 4 over the higher
-#   side's pseudobulks and detected in >= 20% of its cells; EC_KO_specific: in any of its four groups); there is no
+#   gene expressed in the higher group (expression rule as part 2, user, 2026-12-02: mean logCPM >= 3.5 over the higher
+#   side's pseudobulks and detected in >= 10% of its cells; EC_KO_specific: in any of its four groups); there is no
 #   per-cluster consistency here.
 # Caveat: the groups also differ in cluster / stage (alpha-leaning cells are mostly early ENP1 / ENP2, EC-committed cells
 #   late ENP_FEV_high / pre_EC), so these contrasts mix fate lean and maturation; the within-cluster contrasts (part 2)
@@ -46,7 +46,7 @@ cat("genes tested:", nrow(y), "| common BCV:", round(sqrt(y$common.dispersion), 
 lc <- cpm(y, log = TRUE, prior.count = 1); colnames(lc) <- sp$key
 fwrite(data.table(gene = rownames(lc), lc), file.path(od, "logcpm_pooled.csv.gz"))
 dp <- dp[rownames(y), sp$key, drop = FALSE]
-EXPR_LOGCPM <- 4; EXPR_PCT <- 0.2
+EXPR_LOGCPM <- 3.5; EXPR_PCT <- 0.1
 expr <- function(cells) {
   i <- which(sp$cell %in% cells)
   list(lcpm = rowMeans(lc[, i, drop = FALSE]), pct = rowSums(dp[, i, drop = FALSE]) / sum(sp$cells[i]))
