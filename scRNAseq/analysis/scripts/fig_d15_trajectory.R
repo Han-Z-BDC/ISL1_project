@@ -28,6 +28,7 @@
 #                                 as 7.3h: curve weight >= 0.5, 10 equal-width bins, curve-weighted mean log1p, 3-bin
 #                                 moving average, no line where a genotype has < 15 cells in the bin
 # Usage (from scRNAseq/): Rscript analysis/scripts/fig_d15_trajectory.R [GENES for figure 8, comma list]
+#   (GENE_DYN_FILE=<name>.pdf writes figure 8 under another name, e.g. GENE_DYN_FILE=gene_dynamics_LMO.pdf ... LMO4,LMO2)
 suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(grid) })
 PLOT <- Sys.getenv("PLOT_DIR", "plot/D15/trajectory"); dir.create(PLOT, showWarnings = FALSE, recursive = TRUE)
 TR <- "reports/trajectory/D15"
@@ -427,6 +428,7 @@ p <- ggplot(cur, aes(mid, smooth, colour = lineage, linetype = genotype)) +
   theme_classic(base_size = 7) + theme(strip.background = element_blank(), strip.text.y.left = element_text(angle = 0, face = "bold"),
                                        strip.text.x = element_text(face = "bold"), strip.placement = "outside",
                                        plot.title = element_text(face = "bold"), legend.position = "top")
-ggsave(file.path(PLOT, "gene_dynamics.pdf"), p, width = 6.2, height = 0.95 * length(GENES) + 1.1, useDingbats = FALSE,
-       limitsize = FALSE)
-cat("wrote", file.path(PLOT, "gene_dynamics.pdf"), "\n")
+# GENE_DYN_FILE: another file name for another gene set (user, 2026-12-01: LMO4 / LMO2 -> gene_dynamics_LMO.pdf)
+GD <- Sys.getenv("GENE_DYN_FILE", "gene_dynamics.pdf")
+ggsave(file.path(PLOT, GD), p, width = 6.2, height = 0.95 * length(GENES) + 1.1, useDingbats = FALSE, limitsize = FALSE)
+cat("wrote", file.path(PLOT, GD), "\n")
