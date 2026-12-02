@@ -328,13 +328,13 @@ panel_d <- function(cells, unit_col, units, trend_axis, gen_type, title, xlab, f
     scale_colour_manual(values = setNames(GCOL, GENO[names(GCOL)]), name = NULL) +
     scale_linetype_manual(values = setNames(c("solid", "22"), GENO), name = NULL) +
     scale_y_continuous(limits = c(0, 115), breaks = seq(0, 100, 25), expand = c(0, 0)) +
-    labs(x = xlab, y = "% of cells", title = title,
+    labs(x = xlab, y = "% of cells",   # no title (user, 2026-12-02: "taller, and no need title")
          subtitle = "points = replicates, lines = genotype means; KO vs control (replicate-level): ** FDR < 0.01, * < 0.05, . < 0.1") +
     theme_classic(base_size = 7) +
     theme(axis.text.x = element_text(angle = 45, hjust = 1, colour = "black"), strip.background = element_blank(),
           strip.text = element_text(face = "bold", size = 7), plot.title = element_text(face = "bold"),
           legend.position = "top", legend.key.width = unit(0.6, "cm"))
-  ggsave(file.path(PLOT, f), p, width = 8.2, height = 2.8, useDingbats = FALSE)
+  ggsave(file.path(PLOT, f), p, width = 8.2, height = 4, useDingbats = FALSE)
 }
 TRUNK <- c("ENP1", "ENP2", "ENP_FEV_high", "pre_EC")
 panel_d(abs_, "lab", TRUNK, "trunk clusters", "cluster", "D15 progenitor groups along the shared trunk", NULL,
