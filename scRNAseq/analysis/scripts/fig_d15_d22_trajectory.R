@@ -241,7 +241,8 @@ for (gt in names(GENO)) core_png(list(
   BIAS_SCALE), file.path(PNG, sprintf("alpha_bias_umap_%s.png", gt)))
 # histogram: only the cells grouped as alpha- / beta-leaning (P(alpha) + P(beta) >= 0.05); EC-committed cells (< 0.05)
 # counted in the strip (user, 2026-12-01: "drop EC-leaning"; group named EC-committed by the user)
-# 4b. the grouping on the UMAP (DECISIONS.md, progenitor grouping)
+# 4b. the grouping on the UMAP (DECISIONS.md, progenitor grouping); grey background = TREE_BG, as the lineage tree
+# (user, 2026-12-02: "the grey cells are too light", "match this background")
 GRP <- c("alpha-leaning", "beta-leaning", "EC-committed")
 GCOL3 <- c(`alpha-leaning` = pal[["SC_alpha"]], `beta-leaning` = pal[["SC_beta"]], `EC-committed` = "#3d3d3d")
 ab[, grp := factor(fifelse(S < 0.05, "EC-committed", fifelse(bias > 0.5, "alpha-leaning", "beta-leaning")), levels = GRP)]
@@ -253,7 +254,7 @@ GP <- setNames(sapply(names(GENO), function(g) sprintf("%s\n%s", GENO[[g]], past
 ab[, gpanel := factor(GP[genotype], levels = GP[names(GENO)])]
 gbg <- x[, .(UMAP1, UMAP2, gpanel = factor(GP[genotype], levels = GP[names(GENO)]))]
 set.seed(SEED); abg <- ab[sample(.N)]
-p <- ggplot(gbg, aes(UMAP1, UMAP2)) + geom_point(colour = GREY, size = POINT_SIZE, stroke = 0) +
+p <- ggplot(gbg, aes(UMAP1, UMAP2)) + geom_point(colour = TREE_BG, size = POINT_SIZE, stroke = 0) +
   geom_point(data = abg, aes(colour = grp), size = POINT_SIZE, stroke = 0) +
   facet_wrap(~gpanel, nrow = 1) +
   scale_colour_manual(values = GCOL3, name = NULL) + guides(colour = guide_legend(override.aes = list(size = 2.5))) +
@@ -262,7 +263,7 @@ p <- ggplot(gbg, aes(UMAP1, UMAP2)) + geom_point(colour = GREY, size = POINT_SIZ
        subtitle = "alpha- / beta-leaning: P(alpha) + P(beta) >= 0.05 and bias > / < 0.5; EC-committed: P(alpha) + P(beta) < 0.05")
 save_fixed(p, file.path(PLOT, "progenitor_groups_umap.pdf"))
 for (gt in names(GENO)) core_png(list(
-  geom_point(data = x[genotype == gt], aes(UMAP1, UMAP2), colour = GREY, size = POINT_SIZE, stroke = 0),
+  geom_point(data = x[genotype == gt], aes(UMAP1, UMAP2), colour = TREE_BG, size = POINT_SIZE, stroke = 0),
   geom_point(data = abg[genotype == gt], aes(UMAP1, UMAP2, colour = grp), size = POINT_SIZE, stroke = 0),
   scale_colour_manual(values = GCOL3)), file.path(PNG, sprintf("progenitor_groups_umap_%s.png", gt)))
 
