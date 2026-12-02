@@ -12,64 +12,70 @@
 #   centred within each genotype x cluster block (program_heatmap.pdf; user, 2026-12-01: "within cluster") or scaled
 #   per gene over all columns (program_heatmap_overall.pdf, supplementary).
 # Output: ${PLOT_DIR} (default plot/D15_D22/competency): program_heatmap.pdf, program_heatmap_overall.pdf,
-#   program_heatmap_genes.csv
+#   program_heatmap_genes.csv; program_heatmap_enp.pdf / _enp_genes.csv from the ENP2 + ENP_FEV_high contrasts
+#   (de_enp_*.csv; user, 2026-12-01), columns of those two clusters only
 # Usage (from the fig_regen folder): Rscript analysis/scripts/fig_d15_d22_competency_heatmap.R
 suppressPackageStartupMessages({ library(data.table); library(ggplot2) })
 CD <- Sys.getenv("CD_DIR", "/scratch/alpine/hzhu10@xsede.org/ISL1_scRNAseq/out_all/day_analysis/integration_D15_D22_endocrine_alpha_beta_EC/trajectory/competency_de")
 PLOT <- Sys.getenv("PLOT_DIR", "plot/D15_D22/competency"); dir.create(PLOT, showWarnings = FALSE, recursive = TRUE)
 TOP_N <- 20; MIN_LOGCPM <- 4
 MARKERS <- c("ARX", "NEUROG3", "NKX6-1")
-CLS <- c("ENP2", "ENP_FEV_high", "pre_EC", "pre_beta1")
 GRP <- c(alpha = "alpha-leaning", beta = "beta-leaning", EC = "EC-committed")
 pal <- fread("study_config/annotation/label_colours.tsv"); pal <- setNames(pal$colour, pal$label)
 GCOL3 <- c(`alpha-leaning` = pal[["SC_alpha"]], `beta-leaning` = pal[["SC_beta"]], `EC-committed` = "#3d3d3d")
 
-rd <- function(n) fread(file.path(CD, sprintf("de_%s.csv", n)))
-ab <- rd("alpha_vs_beta_ctr"); ec <- rd("EC_vs_beta_ctr"); eck <- rd("EC_vs_beta_KO")
-prog <- rbind(ab[program_filtered == "up", .(gene, program = "alpha", logCPM, log2FC)],
-              ab[program_filtered == "down", .(gene, program = "beta", logCPM, log2FC)],
-              ec[program_filtered == "up", .(gene, program = "EC", logCPM, log2FC)],
-              eck[program_filtered == "up" & !gene %in% ec[program_filtered == "up", gene], .(gene, program = "EC (KO)", logCPM, log2FC)])
-prog <- prog[!duplicated(gene)]
-print(prog[, .N, by = program])
-sel <- prog[logCPM >= MIN_LOGCPM][order(program, -abs(log2FC))][, head(.SD, TOP_N), by = program][, reason := "top |log2FC|"]
-mk <- prog[gene %in% MARKERS & !gene %in% sel$gene][, reason := "marker"]
-sel <- rbind(sel, mk)[order(program, -abs(log2FC))]
-print(sel[gene %in% MARKERS])
-sel[, program := factor(program, levels = c("alpha", "beta", "EC", "EC (KO)"))]
-fwrite(sel, file.path(PLOT, "program_heatmap_genes.csv"))
+heat_set <- function(PFX, CLS, TAG, TITLE, OVERALL) {
+  rd <- function(n) fread(file.path(CD, sprintf("de_%s%s.csv", PFX, n)))
+  ab <- rd("alpha_vs_beta_ctr"); ec <- rd("EC_vs_beta_ctr"); eck <- rd("EC_vs_beta_KO")
+  prog <- rbind(ab[program_filtered == "up", .(gene, program = "alpha", logCPM, log2FC)],
+                ab[program_filtered == "down", .(gene, program = "beta", logCPM, log2FC)],
+                ec[program_filtered == "up", .(gene, program = "EC", logCPM, log2FC)],
+                eck[program_filtered == "up" & !gene %in% ec[program_filtered == "up", gene], .(gene, program = "EC (KO)", logCPM, log2FC)])
+  prog <- prog[!duplicated(gene)]
+  print(prog[, .N, by = program])
+  sel <- prog[logCPM >= MIN_LOGCPM][order(program, -abs(log2FC))][, head(.SD, TOP_N), by = program][, reason := "top |log2FC|"]
+  mk <- prog[gene %in% MARKERS & !gene %in% sel$gene][, reason := "marker"]
+  sel <- rbind(sel, mk)[order(program, -abs(log2FC))]
+  print(sel[gene %in% MARKERS])
+  sel[, program := factor(program, levels = c("alpha", "beta", "EC", "EC (KO)"))]
+  fwrite(sel, file.path(PLOT, sprintf("program_heatmap%s_genes.csv", TAG)))
 
-lc <- fread(file.path(CD, "logcpm.csv.gz")); s <- fread(file.path(CD, "pb_used.csv"))
-s <- s[cluster %in% CLS]
-x <- melt(lc[gene %in% sel$gene, c("gene", s$pb), with = FALSE], id.vars = "gene", variable.name = "pb", value.name = "logcpm")
-x[, z := (logcpm - mean(logcpm)) / sd(logcpm), by = gene]
-x <- merge(x, s[, .(pb, genotype, cluster, group, rep)], by = "pb")
-x[, `:=`(geno = factor(fifelse(genotype == "ctr", "Control", "ISL1 KO"), levels = c("Control", "ISL1 KO")),
-         cluster = factor(cluster, levels = CLS), grpl = factor(GRP[group], levels = GRP))]
-x[, col := factor(sprintf("%s %s", c(alpha = "A", beta = "B", EC = "EC")[group], rep),
-                  levels = c("A rep1", "A rep2", "B rep1", "B rep2", "EC rep1", "EC rep2"))]
-x <- merge(x, sel[, .(gene, program, logCPM)], by = "gene")
-x[, gene := factor(gene, levels = rev(sel$gene))]
-# two scalings (user, 2026-12-01: "within cluster"): main = logCPM centred within each genotype x cluster block (log2
-# difference from the block mean), as the DE compares groups within clusters; overall = z-score over all columns
-# (supplementary view of where the genes are expressed)
-x[, wc := logcpm - mean(logcpm), by = .(gene, genotype, cluster)]
-draw <- function(v, lim, lab, f, sub2) {
-  x[, val := pmax(pmin(get(v), lim), -lim)]
-  p <- ggplot(x, aes(col, gene, fill = val)) + geom_tile() +
-    facet_grid(program ~ geno + cluster, scales = "free", space = "free", switch = "y") +
-    scale_fill_gradient2(low = "#2166ac", mid = "white", high = "#b2182b", limits = c(-lim, lim), name = lab) +
-    labs(x = NULL, y = NULL, title = "Gene programs of the D15 progenitor groups (7.4k)",
-         subtitle = sprintf(paste0("top %d program genes per program by |log2FC| (logCPM >= %g) + ARX, NEUROG3, NKX6-1\ncolumns = pseudobulks ",
-                                   "(A alpha-leaning, B beta-leaning, EC EC-committed; rep1 / rep2)\n%s"), TOP_N, MIN_LOGCPM, sub2)) +
-    theme_minimal(base_size = 6) +
-    theme(panel.grid = element_blank(), axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5, size = 5),
-          axis.text.y = element_text(size = 5), strip.text.x = element_text(size = 5.5, face = "bold"),
-          strip.text.y.left = element_text(angle = 0, face = "bold", size = 6), strip.placement = "outside",
-          panel.spacing = unit(0.06, "cm"), plot.title = element_text(face = "bold", size = 7), legend.position = "right")
-  ggsave(file.path(PLOT, f), p, width = 7.5, height = 1.4 + 0.075 * nrow(sel), useDingbats = FALSE, limitsize = FALSE)
-  cat("wrote", file.path(PLOT, f), "\n")
+  lc <- fread(file.path(CD, "logcpm.csv.gz")); s <- fread(file.path(CD, "pb_used.csv"))
+  s <- s[cluster %in% CLS]
+  x <- melt(lc[gene %in% sel$gene, c("gene", s$pb), with = FALSE], id.vars = "gene", variable.name = "pb", value.name = "logcpm")
+  x[, z := (logcpm - mean(logcpm)) / sd(logcpm), by = gene]
+  x <- merge(x, s[, .(pb, genotype, cluster, group, rep)], by = "pb")
+  x[, `:=`(geno = factor(fifelse(genotype == "ctr", "Control", "ISL1 KO"), levels = c("Control", "ISL1 KO")),
+           cluster = factor(cluster, levels = CLS), grpl = factor(GRP[group], levels = GRP))]
+  x[, col := factor(sprintf("%s %s", c(alpha = "A", beta = "B", EC = "EC")[group], rep),
+                    levels = c("A rep1", "A rep2", "B rep1", "B rep2", "EC rep1", "EC rep2"))]
+  x <- merge(x, sel[, .(gene, program, logCPM)], by = "gene")
+  x[, gene := factor(gene, levels = rev(sel$gene))]
+  # two scalings (user, 2026-12-01: "within cluster"): main = logCPM centred within each genotype x cluster block (log2
+  # difference from the block mean), as the DE compares groups within clusters; overall = z-score over all columns
+  # (supplementary view of where the genes are expressed)
+  x[, wc := logcpm - mean(logcpm), by = .(gene, genotype, cluster)]
+  draw <- function(v, lim, lab, f, sub2) {
+    x[, val := pmax(pmin(get(v), lim), -lim)]
+    p <- ggplot(x, aes(col, gene, fill = val)) + geom_tile() +
+      facet_grid(program ~ geno + cluster, scales = "free", space = "free", switch = "y") +
+      scale_fill_gradient2(low = "#2166ac", mid = "white", high = "#b2182b", limits = c(-lim, lim), name = lab) +
+      labs(x = NULL, y = NULL, title = sprintf("Gene programs of the D15 progenitor groups (7.4k%s)", TITLE),
+           subtitle = sprintf(paste0("top %d program genes per program by |log2FC| (logCPM >= %g) + ARX, NEUROG3, NKX6-1\ncolumns = pseudobulks ",
+                                     "(A alpha-leaning, B beta-leaning, EC EC-committed; rep1 / rep2)\n%s"), TOP_N, MIN_LOGCPM, sub2)) +
+      theme_minimal(base_size = 6) +
+      theme(panel.grid = element_blank(), axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5, size = 5),
+            axis.text.y = element_text(size = 5), strip.text.x = element_text(size = 5.5, face = "bold"),
+            strip.text.y.left = element_text(angle = 0, face = "bold", size = 6), strip.placement = "outside",
+            panel.spacing = unit(0.06, "cm"), plot.title = element_text(face = "bold", size = 7), legend.position = "right")
+    ggsave(file.path(PLOT, f), p, width = 7.5, height = 1.4 + 0.075 * nrow(sel), useDingbats = FALSE, limitsize = FALSE)
+    cat("wrote", file.path(PLOT, f), "\n")
+  }
+  draw("wc", 1.5, "log2 vs\ncluster mean", sprintf("program_heatmap%s.pdf", TAG),
+       "colour = logCPM minus the mean of its genotype x cluster block")
+  if (OVERALL) draw("z", 2.5, "logCPM\nz-score", "program_heatmap_overall.pdf", "colour = z-score over all columns")
 }
-draw("wc", 1.5, "log2 vs\ncluster mean", "program_heatmap.pdf",
-     "colour = logCPM minus the mean of its genotype x cluster block")
-draw("z", 2.5, "logCPM\nz-score", "program_heatmap_overall.pdf", "colour = z-score over all columns")
+# main: clusters ENP2, ENP_FEV_high, pre_EC, pre_beta1 (de_<contrast>.csv); ENP2 + ENP_FEV_high only (de_enp_<contrast>.csv;
+# user, 2026-12-01)
+heat_set("", c("ENP2", "ENP_FEV_high", "pre_EC", "pre_beta1"), "", "", TRUE)
+heat_set("enp_", c("ENP2", "ENP_FEV_high"), "_enp", ", ENP2 + ENP_FEV_high", FALSE)

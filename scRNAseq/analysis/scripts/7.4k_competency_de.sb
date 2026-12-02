@@ -17,6 +17,8 @@ echo "[$(date '+%F %T')] pseudobulks"
 "${TOOLS}/python" "${REPO_DIR}/analysis/scripts/7.4k_competency_pseudobulk.py"
 echo "[$(date '+%F %T')] edgeR"
 "${TOOLS}/Rscript" "${REPO_DIR}/analysis/scripts/7.4k_competency_edger.R"
+echo "[$(date '+%F %T')] edgeR, ENP2 + ENP_FEV_high contrasts"
+"${TOOLS}/Rscript" "${REPO_DIR}/analysis/scripts/7.4k_competency_edger.R" enp
 echo "[$(date '+%F %T')] edgeR, groups pooled over clusters"
 "${TOOLS}/Rscript" "${REPO_DIR}/analysis/scripts/7.4k_competency_edger_pooled.R"
 echo "[$(date '+%F %T')] flags (line-wide, hepatic ambient)"

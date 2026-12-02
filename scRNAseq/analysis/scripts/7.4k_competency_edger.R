@@ -14,10 +14,16 @@
 # Writes ${OUT_DIR}/day_analysis/integration_D15_D22_endocrine_alpha_beta_EC/trajectory/competency_de/ (reruns overwrite):
 #   de_<contrast>.csv (mean contrast + per-cluster log2FC / FDR), summary.csv, pb_used.csv, logcpm.csv.gz (TMM logCPM per
 #   pseudobulk, for heatmaps)
-# Run: sbatch analysis/scripts/7.4k_competency_de.sb   (TOOLS Rscript)
+# Cluster set (argument): "all" (default) = every D15 cluster that qualifies; "enp" = ENP2 and ENP_FEV_high only (user,
+#   2026-12-01: "do the same way you did but only do ENP2 and the FEV high clusters"; ENP2 has too few EC-committed cells,
+#   so the EC contrasts use ENP_FEV_high alone); the model is fitted on all pseudobulks either way (shared dispersion),
+#   only the contrasts change; outputs de_enp_<contrast>.csv, summary_enp.csv.
+# Run: sbatch analysis/scripts/7.4k_competency_de.sb   (TOOLS Rscript; Rscript 7.4k_competency_edger.R [all|enp])
 suppressPackageStartupMessages({ library(edgeR); library(data.table) })
 od <- file.path(Sys.getenv("OUT_DIR"), "day_analysis", "integration_D15_D22_endocrine_alpha_beta_EC", "trajectory", "competency_de")
 MIN_CELLS <- 20; LFC <- 0.5; FDR_MAX <- 0.05
+SET <- commandArgs(TRUE)[1]; if (is.na(SET)) SET <- "all"; stopifnot(SET %in% c("all", "enp"))
+PFX <- if (SET == "all") "" else "enp_"
 
 cnt <- fread(file.path(od, "pb_counts.csv.gz"))
 genes <- cnt[[1]]; m <- as.matrix(cnt[, -1]); rownames(m) <- genes
@@ -43,7 +49,8 @@ fwrite(data.table(gene = rownames(lc), lc), file.path(od, "logcpm.csv.gz"))
 
 # a (genotype, cluster, group) cell is usable when both replicates passed the filter
 ok <- function(g, cl, gr) s[genotype == g & cluster == cl & group == gr, uniqueN(rep)] == 2
-CLUSTERS <- c("ENP1", "ENP2", "ENP_FEV_high", "pre_EC", "pre_beta1", "pre_beta2", "pre_alpha_KO", "pre_alpha")
+CLUSTERS <- if (SET == "all") c("ENP1", "ENP2", "ENP_FEV_high", "pre_EC", "pre_beta1", "pre_beta2", "pre_alpha_KO", "pre_alpha") else
+  c("ENP2", "ENP_FEV_high")
 cn <- function(g, cl, gr) paste(g, cl, gr, sep = "_")
 # each contrast: a list of per-cluster terms (named vectors of coefficients)
 within <- function(g, g1, g2) {
@@ -80,18 +87,18 @@ for (nm in names(CON)) {
   out[, consistent := apply(sign(lfcs), 1, function(z) length(unique(z)) == 1)]
   out[, program := fifelse(call != "-" & consistent, call, "-")]
   setorder(out, p)
-  fwrite(out, file.path(od, sprintf("de_%s.csv", nm)))
+  fwrite(out, file.path(od, sprintf("de_%s%s.csv", PFX, nm)))
   summ[[nm]] <- data.table(contrast = nm, clusters = paste(names(terms), collapse = ", "), up = out[call == "up", .N],
                            down = out[call == "down", .N], program_up = out[program == "up", .N],
                            program_down = out[program == "down", .N],
                            top_up = paste(head(out[program == "up"][order(-log2FC)]$gene, 12), collapse = " "),
                            top_down = paste(head(out[program == "down"][order(log2FC)]$gene, 12), collapse = " "))
 }
-summ <- rbindlist(summ); fwrite(summ, file.path(od, "summary.csv"))
+summ <- rbindlist(summ); fwrite(summ, file.path(od, sprintf("summary%s.csv", if (SET == "all") "" else "_enp")))
 options(width = 250); print(summ[, .(contrast, clusters, up, down, program_up, program_down)])
 for (i in seq_len(nrow(summ))) cat("\n", summ$contrast[i], "\n  up:  ", summ$top_up[i], "\n  down:", summ$top_down[i], "\n")
 for (g in c("NKX6-1", "ARX", "PDX1", "MAFB", "ISL1", "PAX6", "NEUROD1", "TPH1", "LMX1A", "FEV")) {
-  if (!file.exists(file.path(od, "de_KO_vs_ctr_alpha.csv"))) break
-  x <- fread(file.path(od, "de_KO_vs_ctr_alpha.csv"))[gene == g]
+  if (!file.exists(file.path(od, sprintf("de_%sKO_vs_ctr_alpha.csv", PFX)))) break
+  x <- fread(file.path(od, sprintf("de_%sKO_vs_ctr_alpha.csv", PFX)))[gene == g]
   if (nrow(x)) cat(sprintf("KO_vs_ctr_alpha %-8s log2FC %6.2f FDR %.3g\n", g, x$log2FC, x$FDR))
 }

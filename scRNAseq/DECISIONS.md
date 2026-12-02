@@ -346,6 +346,11 @@ Cells kept after 1.3: 46,477 (per-sample table from `analysis/scripts/1.4_qc_cel
         EC_KO_specific 0 / 0 (interaction, no power); KO_vs_ctr alpha 189 / 164, beta 77 / 127, EC 58 / 114, led by the
         KO-line-wide genes (TSPYL5, CTSF, BHMT2, GRIN3A) and hepatic ambient RNA (FGG, FGB, AFP, RBP4 lower in KO).
         NKX6-1 is not higher in KO alpha-leaning cells (log2FC -0.21, FDR 0.39); PDX1 lower (-0.75, FDR 6e-5), FEV higher.
+        Flags: KO-line-wide (397) and hepatic ambient (45, from D15 PP-hepatic vs endocrine) genes, filtered out of the KO vs
+        control programs only. Also run: groups pooled over clusters (de_pooled_*; stage-confounded, e.g. GCG / SST in the
+        alpha program) and **ENP2 + ENP_FEV_high only** (user, 2026-12-01: "Yes, ENP2 + FEV_high"; de_enp_*; EC contrasts
+        on ENP_FEV_high alone): program genes alpha 120 / beta 128 (control), KO alpha 171 / beta 60, EC vs beta control
+        27 / 23, KO 104 / 204, EC KO-specific 0. Heatmaps plot/D15_D22/competency/program_heatmap{,_enp,_overall}.pdf.
     - Outputs `day_analysis/D15/trajectory/alpha_bias/{D15,D15_D22}/`; report `results/trajectory/alpha_bias/index.html`
       (`analysis/scripts/build_alpha_bias_report.py`, Mac).
   - Next: cross the 7.3f lists with ISL1 CUT&RUN and bulk KO; comparison report (Slingshot, velocity, CellRank,
