@@ -79,3 +79,49 @@ heat_set <- function(PFX, CLS, TAG, TITLE, OVERALL) {
 # user, 2026-12-01)
 heat_set("", c("ENP2", "ENP_FEV_high", "pre_EC", "pre_beta1"), "", "", TRUE)
 heat_set("enp_", c("ENP2", "ENP_FEV_high"), "_enp", ", ENP2 + ENP_FEV_high", FALSE)
+
+# Program scores (user, 2026-12-01: "make the program score plot"): per 7.4k pseudobulk of ENP2 and ENP_FEV_high, score =
+# mean over the program's genes (ENP2 + ENP_FEV_high programs, de_enp_*, all program genes, not only the heatmap rows) of
+# logCPM minus that gene's mean over all pseudobulks of the cluster (both genotypes), so control vs KO level differences
+# stay visible (the heatmaps centre within genotype x cluster and hide them). Points = replicates, bars = genotype means.
+# Output: program_scores_enp.pdf, program_scores_enp.csv
+score_plot <- function() {
+  PFX <- "enp_"; CLS <- c("ENP2", "ENP_FEV_high")
+  rd <- function(n) fread(file.path(CD, sprintf("de_%s%s.csv", PFX, n)))
+  ab <- rd("alpha_vs_beta_ctr"); ec <- rd("EC_vs_beta_ctr"); eck <- rd("EC_vs_beta_KO")
+  prog <- rbind(ab[program_filtered == "up", .(gene, program = "alpha")], ab[program_filtered == "down", .(gene, program = "beta")],
+                ec[program_filtered == "up", .(gene, program = "EC")],
+                eck[program_filtered == "up" & !gene %in% ec[program_filtered == "up", gene], .(gene, program = "EC (KO)")])
+  prog <- prog[!duplicated(gene)]
+  lc <- fread(file.path(CD, "logcpm.csv.gz")); s <- fread(file.path(CD, "pb_used.csv"))[cluster %in% CLS]
+  x <- melt(lc[gene %in% prog$gene, c("gene", s$pb), with = FALSE], id.vars = "gene", variable.name = "pb", value.name = "logcpm")
+  x <- merge(x, s[, .(pb, genotype, cluster, group, rep)], by = "pb")
+  x[, cc := logcpm - mean(logcpm), by = .(gene, cluster)]
+  x <- merge(x, prog, by = "gene")
+  sc <- x[, .(score = mean(cc), genes = .N), by = .(program, pb, genotype, cluster, group, rep)]
+  fwrite(sc, file.path(PLOT, "program_scores_enp.csv"))
+  sc[, `:=`(program = factor(paste0(program, " program (", genes, ")"), levels = unique(paste0(program, " program (", genes, ")")[
+              order(match(program, c("alpha", "beta", "EC", "EC (KO)")))])),
+            cluster = factor(cluster, levels = CLS), grpl = factor(GRP[group], levels = GRP),
+            gl = factor(fifelse(genotype == "ctr", "Control", "ISL1 KO"), levels = c("Control", "ISL1 KO")))]
+  sm <- sc[, .(score = mean(score)), by = .(program, cluster, grpl, gl)]
+  GC2 <- c(Control = "#2166ac", `ISL1 KO` = "#d6604d")
+  p <- ggplot(sc, aes(grpl, score, colour = gl)) +
+    geom_hline(yintercept = 0, linewidth = 0.25, colour = "grey60") +
+    geom_crossbar(data = sm, aes(ymin = score, ymax = score), width = 0.5, linewidth = 0.35,
+                  position = position_dodge(width = 0.6)) +
+    geom_point(position = position_dodge(width = 0.6), size = 1.3) +
+    facet_grid(program ~ cluster, scales = "free_y") +
+    scale_colour_manual(values = GC2, name = NULL) +
+    labs(x = NULL, y = "program score (mean log2 vs cluster mean)",
+         title = "Program scores of the D15 progenitor groups (7.4k, ENP2 + ENP_FEV_high)",
+         subtitle = "per pseudobulk: mean over the program genes of logCPM minus the gene's cluster mean\n(both genotypes); points = replicates, bars = genotype means") +
+    theme_classic(base_size = 7) +
+    theme(strip.background = element_blank(), strip.text = element_text(face = "bold"), plot.title = element_text(face = "bold"),
+          axis.text.x = element_text(angle = 30, hjust = 1, colour = "black"), legend.position = "top")
+  ggsave(file.path(PLOT, "program_scores_enp.pdf"), p, width = 4.6, height = 6, useDingbats = FALSE)
+  print(dcast(sc[, .(score = round(mean(score), 2)), by = .(program, cluster, group, genotype)], program + cluster ~ group + genotype,
+              value.var = "score"))
+  cat("wrote", file.path(PLOT, "program_scores_enp.pdf"), "\n")
+}
+score_plot()
