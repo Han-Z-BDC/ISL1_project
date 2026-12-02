@@ -19,6 +19,10 @@ Tests
                not tested when no sample or every sample has the outcome); outcomes:
                EC-committed, beta-leaning, alpha-leaning; odds ratio KO / control; BH within outcome x unit type.
                0.5 added to every count of a unit when any count is 0.
+  4 alpha share  (user, 2026-12-02: "Yes, add it"; the histogram and panel D differ because panel D divides by all
+               cells and KO late-trunk cells are mostly EC-committed): outcome "alpha of alpha + beta" = alpha-leaning
+               among the alpha- + beta-leaning cells (EC-committed cells left out), in the trend (1) and genotype (2)
+               tests; a sample with no alpha- or beta-leaning cell in a unit is not tested.
   3 alpha potential  as 2, outcome = cells with P(alpha) >= 0.1 (and >= 0.05): are there more cells with alpha
                potential in the KO, or only more alpha-leaning cells (lost beta)?
 Writes ${OUT_DIR}/day_analysis/D15/trajectory/alpha_bias/D15_D22/ (reruns overwrite):
@@ -42,6 +46,7 @@ TRUNK = ["ENP1", "ENP2", "ENP_FEV_high", "pre_EC"]
 BR = [0, 0.4, 0.5, 0.6, 0.7, 1]
 BL = ["0-0.4", "0.4-0.5", "0.5-0.6", "0.6-0.7", "0.7-1"]
 GROUPS = ["alpha-leaning", "beta-leaning", "EC-committed"]
+SHARE = "alpha of alpha + beta"   # alpha-leaning among the alpha- + beta-leaning cells
 
 d = pd.read_csv(AB / "alpha_bias_cells_pseudotime.csv", index_col=0)
 c = pd.read_csv(INT / "cells.csv", index_col=0, usecols=["barcode", "sample"])
@@ -70,15 +75,18 @@ def logit_trend(y, x, cov=None):
 rows = []
 for axis, sub, step in [("trunk clusters", d[d.lab.isin(TRUNK)], lambda x: x.lab.map({l: i for i, l in enumerate(TRUNK)})),
                         ("pseudotime bins 0-0.7", d[d.tbin != "0.7-1"], lambda x: x.tbin.map({b: i for i, b in enumerate(BL[:4])}))]:
-    for g in GROUPS:
-        for geno, x in sub.groupby("genotype"):
+    for g in GROUPS + [SHARE]:
+        sg = sub[sub.grp != "EC-committed"] if g == SHARE else sub
+        g = "alpha-leaning" if g == SHARE else g
+        gl = SHARE if sg is not sub else g
+        for geno, x in sg.groupby("genotype"):
             pct = x.groupby(step(x)).apply(lambda z: round(100 * (z.grp == g).mean(), 1), include_groups=False).tolist()
             orr, p = logit_trend((x.grp == g), step(x), x["sample"])
-            rows.append(dict(axis=axis, group=g, genotype=geno, sample="both (sample covariate)", OR_per_step=orr, p=p,
+            rows.append(dict(axis=axis, group=gl, genotype=geno, sample="both (sample covariate)", OR_per_step=orr, p=p,
                              pct_by_step=pct, cells=len(x)))
             for smp, z in x.groupby("sample"):
                 orr, p = logit_trend((z.grp == g), step(z))
-                rows.append(dict(axis=axis, group=g, genotype=geno, sample=smp, OR_per_step=orr, p=p,
+                rows.append(dict(axis=axis, group=gl, genotype=geno, sample=smp, OR_per_step=orr, p=p,
                                  pct_by_step=z.groupby(step(z)).apply(lambda q: round(100 * (q.grp == g).mean(), 1),
                                                                       include_groups=False).tolist(), cells=len(z)))
 tr = pd.DataFrame(rows)
@@ -91,7 +99,7 @@ def qb(k, n, ko):
     Dispersion = max(1, Pearson chi2 / df_resid): with 2 residual df the estimate can fall below 1 and would make the
     test more liberal than a plain binomial one. Not tested (NaN) when no sample, or every sample, has the outcome."""
     k, n = np.asarray(k, float), np.asarray(n, float)
-    if k.sum() == 0 or (k == n).all():
+    if (n == 0).any() or k.sum() == 0 or (k == n).all():
         return np.nan, np.nan
     if (k == 0).any() or (k == n).any():
         k, n = k + 0.5, n + 1.0
@@ -105,7 +113,8 @@ def qb(k, n, ko):
 
 OUT = {"EC-committed": lambda x: x.grp == "EC-committed", "beta-leaning": lambda x: x.grp == "beta-leaning",
        "alpha-leaning": lambda x: x.grp == "alpha-leaning", "P(alpha) >= 0.1": lambda x: x.Pa10,
-       "P(alpha) >= 0.05": lambda x: x.Pa05}
+       "P(alpha) >= 0.05": lambda x: x.Pa05, SHARE: lambda x: x.grp == "alpha-leaning"}
+SUB = {SHARE: lambda x: x.grp != "EC-committed"}   # cells the outcome is counted among (default: all)
 rows = []
 for utype, col in [("cluster", "lab"), ("pseudotime bin", "tbin")]:
     for u, x in d.groupby(col):
@@ -115,7 +124,9 @@ for utype, col in [("cluster", "lab"), ("pseudotime bin", "tbin")]:
         if (cnt.groupby(level=0).size() < 2).any():
             continue
         for o, fn in OUT.items():
-            s = x.assign(y=fn(x)).groupby(["genotype", "sample"]).y.agg(["sum", "size"]).reset_index()
+            xs = x[SUB[o](x)] if o in SUB else x
+            s = xs.assign(y=fn(xs)).groupby(["genotype", "sample"]).y.agg(["sum", "size"])
+            s = s.reindex(cnt.index, fill_value=0).reset_index()
             orr, p = qb(s["sum"], s["size"], (s.genotype == "KO").astype(int))
             pc = s.assign(pct=100 * s["sum"] / s["size"])
             rows.append(dict(unit_type=utype, unit=u, outcome=o, OR_KO_vs_ctr=orr, p=p,

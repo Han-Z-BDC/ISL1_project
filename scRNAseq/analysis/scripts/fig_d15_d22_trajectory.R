@@ -297,28 +297,33 @@ ggsave(file.path(PLOT, "progenitor_groups_bars.pdf"), p, width = 7.2, height = 3
 ABDIR <- dirname(AB)
 trend_all <- fread(file.path(ABDIR, "group_tests_trend.tsv"))
 gen_all <- fread(file.path(ABDIR, "group_tests_genotype.tsv"))
+SHARE <- "alpha of alpha + beta"; LEV <- c(GRP, SHARE)   # 7.4j outcome name of the fourth panel
 pfmt <- function(p) if (p < 1e-6) "p < 1e-6" else sprintf("p %.1g", p)
 panel_d <- function(cells, unit_col, units, trend_axis, gen_type, title, xlab, f) {
   tt <- cells[get(unit_col) %in% units, .N, by = c(unit_col, "genotype", "rep", "grp")]
   setnames(tt, unit_col, "u")
   tt <- CJ(u = units, genotype = c("ctr", "KO"), rep = c("rep1", "rep2"), grp = GRP)[tt, N := i.N, on = .(u, genotype, rep, grp)]
   tt[is.na(N), N := 0L][, pct := 100 * N / sum(N), by = .(u, genotype, rep)]
-  tt[, `:=`(u = factor(u, levels = units), grp = factor(grp, levels = GRP), gl = factor(GENO[genotype], levels = GENO))]
+  # fourth panel (user, 2026-12-02: "Yes, add it"): alpha-leaning among the alpha- + beta-leaning cells (EC-committed
+  # left out), the share the bias histogram shows
+  sh <- tt[grp != "EC-committed", .(pct = 100 * sum(N[grp == "alpha-leaning"]) / sum(N), N = sum(N)), by = .(u, genotype, rep)][N > 0]
+  tt <- rbind(tt, sh[, .(u, genotype, rep, grp = SHARE, N, pct)])
+  tt[, `:=`(u = factor(u, levels = units), grp = factor(grp, levels = LEV), gl = factor(GENO[genotype], levels = GENO))]
   tm <- tt[, .(pct = mean(pct)), by = .(u, genotype, grp, gl)]
   trd <- trend_all[axis == trend_axis & genotype == "ctr" & grepl("^both", sample)]
-  gen <- gen_all[unit_type == gen_type & unit %in% units & outcome %in% GRP]
-  ann <- trd[, .(grp = factor(group, levels = GRP), txt = sprintf("control: OR %.2f per step, %s", OR_per_step, sapply(p, pfmt)))]
+  gen <- gen_all[unit_type == gen_type & unit %in% units & outcome %in% LEV]
+  ann <- trd[group %in% LEV, .(grp = factor(group, levels = LEV), txt = sprintf("control: OR %.2f per step, %s", OR_per_step, sapply(p, pfmt)))]
   gen[, star := fifelse(padj < 0.01, "**", fifelse(padj < 0.05, "*", fifelse(padj < 0.1, ".", "")))]
   ymax <- tt[, .(y = max(pct)), by = .(u, grp)]
   st <- merge(gen[, .(u = unit, grp = outcome, star)], ymax, by = c("u", "grp"))[star != ""]
-  st[, `:=`(u = factor(u, levels = units), grp = factor(grp, levels = GRP), y = pmin(y + 7, 104))]
+  st[, `:=`(u = factor(u, levels = units), grp = factor(grp, levels = LEV), y = pmin(y + 7, 104))]
   print(st)
   p <- ggplot(tt, aes(u, pct, colour = gl)) +
     geom_line(data = tm, aes(group = gl, linetype = gl), linewidth = 0.5) +
     geom_point(position = position_dodge(width = 0.25), size = 1.1, alpha = 0.9) +
     geom_text(data = st, aes(u, y, label = star), inherit.aes = FALSE, size = 7 / .pt) +
     geom_text(data = ann, aes(x = 0.6, y = 112, label = txt), inherit.aes = FALSE, hjust = 0, size = 5 / .pt, colour = "grey25") +
-    facet_wrap(~grp, nrow = 1) +
+    facet_wrap(~grp, nrow = 1, labeller = as_labeller(c(setNames(GRP, GRP), setNames("alpha-leaning\nof alpha + beta-leaning", SHARE)))) +
     scale_colour_manual(values = setNames(GCOL, GENO[names(GCOL)]), name = NULL) +
     scale_linetype_manual(values = setNames(c("solid", "22"), GENO), name = NULL) +
     scale_y_continuous(limits = c(0, 115), breaks = seq(0, 100, 25), expand = c(0, 0)) +
@@ -328,7 +333,7 @@ panel_d <- function(cells, unit_col, units, trend_axis, gen_type, title, xlab, f
     theme(axis.text.x = element_text(angle = 45, hjust = 1, colour = "black"), strip.background = element_blank(),
           strip.text = element_text(face = "bold", size = 7), plot.title = element_text(face = "bold"),
           legend.position = "top", legend.key.width = unit(0.6, "cm"))
-  ggsave(file.path(PLOT, f), p, width = 6.2, height = 2.7, useDingbats = FALSE)
+  ggsave(file.path(PLOT, f), p, width = 8.2, height = 2.8, useDingbats = FALSE)
 }
 TRUNK <- c("ENP1", "ENP2", "ENP_FEV_high", "pre_EC")
 panel_d(abs_, "lab", TRUNK, "trunk clusters", "cluster", "D15 progenitor groups along the shared trunk", NULL,

@@ -333,6 +333,12 @@ Cells kept after 1.3: 46,477 (per-sample table from `analysis/scripts/1.4_qc_cel
           alpha-leaning higher in ENP2 / ENP_FEV_high / pre_EC (p 0.07-0.09, FDR 0.18) and pseudotime 0.5-0.6 (p 0.024,
           FDR 0.12); cells with P(alpha) >= 0.1 in ENP2 29 / 25% vs 16 / 15% (p 0.059, FDR 0.35), no difference in later
           clusters. With 2 replicates per genotype only the large EC / beta shifts reach FDR < 0.05.
+        - **alpha-leaning of alpha + beta-leaning** (user, 2026-12-02: "Yes, add it"; the bias histogram leaves the
+          EC-committed cells out, panel D divided by all cells, so the KO alpha shift among the remaining competent
+          cells was hidden): control vs KO along the trunk ENP1 / ENP2 / ENP_FEV_high / pre_EC 99 / 54 / 13 / 8% vs 96 /
+          73 / 40 / 62% (trend OR per step control 0.12, KO 0.45); KO vs control ENP2 OR 2.3 (p 0.061), ENP_FEV_high 4.4
+          (p 0.028, FDR 0.083), pre_EC 19 (p 0.016, FDR 0.083); pseudotime 0.5-0.6 OR 5.2 and 0.6-0.7 OR 8.7 (FDR 0.017
+          each). Fourth panel of panel D (progenitor_groups_trunk.pdf, progenitor_groups_pseudotime.pdf).
       - Gene level (planned, 2026-12-01): pseudobulk edgeR QL (the project standard, as 7.1o) per sample x cluster x
         group; design ~ 0 + cell + ctr_rep2 + KO_rep2 (cell = genotype_cluster_group). **Replicates are not paired
         across genotypes** (user, 2026-12-01: "rep1 and rep2 are not paired"), so the replicate terms stay separate per
