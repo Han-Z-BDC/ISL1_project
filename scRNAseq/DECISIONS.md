@@ -339,6 +339,13 @@ Cells kept after 1.3: 46,477 (per-sample table from `analysis/scripts/1.4_qc_cel
         genotype and KO vs control contrasts are unpaired.
         Group contrasts across clusters = the **mean of the per-cluster differences** (user, 2026-12-01), each cluster
         weighted equally, with the per-cluster results reported for consistency.
+      - 7.4k run (2026-12-01; `trajectory/competency_de/` of the alpha_beta_EC subset): 48 pseudobulks (>= 20 cells),
+        14,383 genes, common BCV 0.063. Calls (FDR < 0.05, |log2FC| >= 0.5; program = same sign in every cluster):
+        alpha_vs_beta_ctr 148 up / 104 down (ENP2, ENP_FEV_high, pre_beta1; ARX top up); alpha_vs_beta_KO 126 / 53
+        (ENP2, ENP_FEV_high, pre_EC; ARX top); EC_vs_beta_ctr 38 / 25 and EC_vs_beta_KO 86 / 68 (ENP_FEV_high, pre_EC);
+        EC_KO_specific 0 / 0 (interaction, no power); KO_vs_ctr alpha 189 / 164, beta 77 / 127, EC 58 / 114, led by the
+        KO-line-wide genes (TSPYL5, CTSF, BHMT2, GRIN3A) and hepatic ambient RNA (FGG, FGB, AFP, RBP4 lower in KO).
+        NKX6-1 is not higher in KO alpha-leaning cells (log2FC -0.21, FDR 0.39); PDX1 lower (-0.75, FDR 6e-5), FEV higher.
     - Outputs `day_analysis/D15/trajectory/alpha_bias/{D15,D15_D22}/`; report `results/trajectory/alpha_bias/index.html`
       (`analysis/scripts/build_alpha_bias_report.py`, Mac).
   - Next: cross the 7.3f lists with ISL1 CUT&RUN and bulk KO; comparison report (Slingshot, velocity, CellRank,
