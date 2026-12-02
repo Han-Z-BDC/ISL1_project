@@ -218,7 +218,7 @@ AB <- Sys.getenv("AB_FILE", file.path(dirname(INT), "D15", "trajectory", "alpha_
 BIAS_MID <- "#a0a0a0"
 BIAS_SCALE <- scale_colour_gradientn(colours = c(pal[["SC_beta"]], BIAS_MID, pal[["SC_alpha"]]), values = c(0, 0.5, 1), limits = c(0, 1),
                                      name = "alpha bias\n0 = beta\n1 = alpha")
-GCOL <- c(ctr = "#2166ac", KO = "#d6604d")
+GCOL <- c(ctr = "#1b7837", KO = "#762a83")   # PRGn ends: control green, KO purple (panel D + bias histogram; user, 2026-12-02)
 ab <- fread(AB); setnames(ab, 1, "barcode")
 ab <- merge(x[, .(barcode, panel, UMAP1, UMAP2)], ab[, .(barcode, lab, genotype, bias, S, pseudotime)], by = "barcode")
 stopifnot(nrow(ab) == nrow(fread(AB)))
