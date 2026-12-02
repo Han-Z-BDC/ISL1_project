@@ -20,7 +20,8 @@
 #   clusters, grouped by genotype and cluster; colour = TMM logCPM centred within each genotype x cluster block (as
 #   program_heatmap.pdf).
 # Sets: "_enp" = ENP2 + ENP_FEV_high (de_enp_*), "" = ENP2, ENP_FEV_high, pre_EC, pre_beta1 (de_*).
-# Figure text: Arial (cairo_pdf, embedded), gene names / called in 8 pt, column labels and headers 10 pt, no title.
+# Figure text: Arial (cairo_pdf, embedded), 8 pt throughout (user, 2026-12-02: "Ctr should capitalize C, and make it
+#   narrow (chaning column labels to 8pt)"), no title; 5.1 x 7.6 in for the ENP set.
 # Output: ${PLOT_DIR} (default plot/D15_D22/competency); reruns overwrite.
 # Usage (from the fig_regen folder, after 7.4k): Rscript analysis/scripts/fig_d15_d22_regulator_heatmap.R
 suppressPackageStartupMessages({ library(data.table); library(ggplot2) })
@@ -38,13 +39,13 @@ reg_set <- function(PFX, CLS, TAG, TITLE) {
   a_c <- pc("alpha_vs_beta_ctr", "up"); a_k <- pc("alpha_vs_beta_KO", "up")
   b_c <- pc("alpha_vs_beta_ctr", "down"); b_k <- pc("alpha_vs_beta_KO", "down")
   rows <- rbind(data.table(gene = union(a_c, a_k), program = "alpha"), data.table(gene = union(b_c, b_k), program = "beta"))
-  rows[, called_in := fifelse(gene %in% c(a_c, b_c) & gene %in% c(a_k, b_k), "both", fifelse(gene %in% c(a_c, b_c), "ctr", "KO"))]
+  rows[, called_in := fifelse(gene %in% c(a_c, b_c) & gene %in% c(a_k, b_k), "both", fifelse(gene %in% c(a_c, b_c), "Ctr", "KO"))]
   opp <- intersect(c(a_c, a_k), c(b_c, b_k))
   rows <- rows[!(gene %in% opp & ((program == "alpha" & !gene %in% a_c) | (program == "beta" & !gene %in% b_c)))]
   rows[gene %in% opp, called_in := "opposite"]
   e_c <- pc("EC_vs_beta_ctr", "up"); e_k <- pc("EC_vs_beta_KO", "up")
   ec <- data.table(gene = setdiff(union(e_c, e_k), rows$gene), program = "EC")
-  ec[, called_in := fifelse(gene %in% e_c & gene %in% e_k, "both", fifelse(gene %in% e_c, "ctr", "KO"))]
+  ec[, called_in := fifelse(gene %in% e_c & gene %in% e_k, "both", fifelse(gene %in% e_c, "Ctr", "KO"))]
   rows <- rbind(rows, ec)
   # numbers per contrast
   for (n in CONS) {
@@ -61,7 +62,7 @@ reg_set <- function(PFX, CLS, TAG, TITLE) {
                       src == "alpha_vs_beta_KO", log2FC_alpha_vs_beta_KO, default = log2FC_alpha_vs_beta_ctr)]
   rows <- merge(rows, reg[, .(gene, class, family_complex)], by = "gene")
   rows[, `:=`(program = factor(program, levels = c("alpha", "beta", "EC")),
-              called_in = factor(called_in, levels = c("both", "ctr", "KO", "opposite")),
+              called_in = factor(called_in, levels = c("both", "Ctr", "KO", "opposite")),
               class = factor(class, levels = c("TF", "cofactor", "epigenetic")))]
   rows[, key := fifelse(program == "beta", lfc, -lfc)]   # strongest first within each block
   setorder(rows, program, called_in, key, gene)
@@ -83,26 +84,30 @@ reg_set <- function(PFX, CLS, TAG, TITLE) {
   lev <- function(d) {
     d[, `:=`(gene = factor(gene, levels = rev(rows$gene)), geno = factor(geno, levels = c("", "Control", "ISL1 KO")),
              panel = factor(panel, levels = c("gene", CLS)),
-             col = factor(col, levels = c("called in", "A rep1", "A rep2", "B rep1", "B rep2", "EC rep1", "EC rep2")))]
+             col = factor(col, levels = c(" ", "called in", "  ", "A rep1", "A rep2", "B rep1", "B rep2", "EC rep1", "EC rep2")))]
   }
   lev(x); lev(ann)
   x[, val := pmax(pmin(wc, 1.5), -1.5)]
-  p <- ggplot() + geom_tile(data = x, aes(col, gene, fill = val)) +
-    geom_text(data = ann, aes(col, gene, label = lab), size = 8 / .pt, hjust = 0.5, family = "Arial") +
+  # the called-in panel spans 3 column units (blank units either side) so its labels fit next to 10 pt-wide data columns
+  pad <- ann[, .(col = factor(c(" ", "called in", "  "), levels = levels(ann$col)), gene = gene[1], geno = geno[1], panel = panel[1]), by = program]
+  p <- ggplot() + geom_tile(data = x, aes(col, gene, fill = val)) + geom_blank(data = pad, aes(col, gene)) +
+    geom_text(data = ann[, col := factor(" ", levels = levels(col))], aes(col, gene, label = lab), size = 8 / .pt, hjust = 0.2,
+              family = "Arial") +
+    coord_cartesian(clip = "off") +
     facet_grid(program ~ geno + panel, scales = "free", space = "free", switch = "y",
                labeller = labeller(panel = function(v) ifelse(v == "gene", "", as.character(v)))) +
     scale_fill_gradient2(low = "#2166ac", mid = "white", high = "#b2182b", limits = c(-1.5, 1.5), name = "log2 vs\ncluster mean") +
     labs(x = NULL, y = NULL) +
     theme_minimal(base_size = 8, base_family = "Arial") +
-    theme(panel.grid = element_blank(), axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5, size = 10, colour = "black"),
-          axis.text.y = element_text(size = 8, colour = "black"), strip.text.x = element_text(size = 10, face = "bold"),
+    theme(panel.grid = element_blank(), axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5, size = 8, colour = "black"),
+          axis.text.y = element_text(size = 8, colour = "black"), strip.text.x = element_text(size = 8, face = "bold"),
           strip.text.y.left = element_text(angle = 0, face = "bold", size = 8), strip.placement = "outside",
           panel.spacing = unit(0.06, "cm"), legend.position = "right", legend.text = element_text(size = 8),
           legend.title = element_text(size = 8), legend.key.width = unit(0.25, "cm"), plot.margin = margin(2, 2, 2, 2))
   # size (user, 2026-12-02: "row labels with arial 8pt, column labels with arial 10pt, no title"; "go ahead with 5.6 x 7.6
   # in" for the ENP2 + ENP_FEV_high set, 55 rows x 20 pseudobulk columns): other sets scale from it (~8.5 pt per row,
   # 12 pt per column); the explanation of the columns / marks goes in the figure legend
-  W <- 5.6 + (uniqueN(x$pb) - 20) * 12 / 72; H <- 7.6 + (nrow(rows) - 55) * 8.5 / 72
+  W <- 5.1 + (uniqueN(x$pb) - 20) * 10 / 72; H <- 7.6 + (nrow(rows) - 55) * 8.5 / 72
   stopifnot("Arial" %in% systemfonts::system_fonts()$family)
   f <- file.path(PLOT, sprintf("regulator_heatmap%s.pdf", TAG))
   ggsave(f, p, width = W, height = H, device = cairo_pdf, family = "Arial")
