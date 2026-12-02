@@ -337,6 +337,8 @@ Cells kept after 1.3: 46,477 (per-sample table from `analysis/scripts/1.4_qc_cel
         group; design ~ 0 + cell + ctr_rep2 + KO_rep2 (cell = genotype_cluster_group). **Replicates are not paired
         across genotypes** (user, 2026-12-01: "rep1 and rep2 are not paired"), so the replicate terms stay separate per
         genotype and KO vs control contrasts are unpaired.
+        Group contrasts across clusters = the **mean of the per-cluster differences** (user, 2026-12-01), each cluster
+        weighted equally, with the per-cluster results reported for consistency.
     - Outputs `day_analysis/D15/trajectory/alpha_bias/{D15,D15_D22}/`; report `results/trajectory/alpha_bias/index.html`
       (`analysis/scripts/build_alpha_bias_report.py`, Mac).
   - Next: cross the 7.3f lists with ISL1 CUT&RUN and bulk KO; comparison report (Slingshot, velocity, CellRank,
