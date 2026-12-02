@@ -360,6 +360,12 @@ Cells kept after 1.3: 46,477 (per-sample table from `analysis/scripts/1.4_qc_cel
         contrasts (each the mean over its clusters), program = same sign in every genotype x cluster term; one EC program
         with both genotypes' power. The control vs KO EC difference is tested by EC_KO_specific only (the 27 / 23 vs
         104 / 204 gap reflects 219 vs 1,054 EC-committed cells, not a shown KO-specific program).
+      - **Regulator focus** (user, 2026-12-02: "focus on TFs and transcriptional regulators such as LMO4"; "include
+        cofactors like LMO4 too, and known epigenetic modifiers, such as genes in the PRC2 complex, swisniff complex"):
+        `study_config/annotation/regulators.tsv` (`analysis/scripts/build_regulator_list.py`), 2,965 genes = Lambert 2018
+        TFs + EpiFactors v2.0 + AnimalTFDB 4 cofactors (downloaded by the user) + LMO3 / LMO4 added by hand (user: "Add
+        LMO3 and LMO4"; missing from AnimalTFDB 4); one class per gene, TF > epigenetic > cofactor; the 72 EpiFactors
+        RNA-modification-only genes are kept (user, 2026-12-02: "Keep them").
     - Outputs `day_analysis/D15/trajectory/alpha_bias/{D15,D15_D22}/`; report `results/trajectory/alpha_bias/index.html`
       (`analysis/scripts/build_alpha_bias_report.py`, Mac).
   - Next: cross the 7.3f lists with ISL1 CUT&RUN and bulk KO; comparison report (Slingshot, velocity, CellRank,
