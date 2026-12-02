@@ -4,8 +4,11 @@
 #   pseudobulk per sample x group (12). Design ~ 0 + cell + ctr_rep2 + KO_rep2 (cell = genotype_group; replicates not
 #   paired across genotypes); filterByExpr (cell), TMM, estimateDisp, glmQLFit robust (as part 2).
 # Contrasts: alpha_vs_beta, EC_vs_beta, EC_vs_alpha within each genotype; KO_vs_ctr per group (unpaired);
-#   EC_KO_specific = (KO EC - KO beta) - (ctr EC - ctr beta). Call = FDR < 0.05 and |log2FC| >= 0.5 (program = call; there
-#   is no per-cluster consistency here).
+#   EC_vs_beta_both = the mean of the control and KO EC_vs_beta (user, 2026-12-02: combined EC contrast);
+#   EC_KO_specific = (KO EC - KO beta) - (ctr EC - ctr beta). Call = FDR < 0.05 and |log2FC| >= 0.5; program = call and the
+#   gene expressed in the higher group (expression rule as part 2, user, 2026-12-02: mean logCPM >= 4 over the higher
+#   side's pseudobulks and detected in >= 20% of its cells; EC_KO_specific: in any of its four groups); there is no
+#   per-cluster consistency here.
 # Caveat: the groups also differ in cluster / stage (alpha-leaning cells are mostly early ENP1 / ENP2, EC-committed cells
 #   late ENP_FEV_high / pre_EC), so these contrasts mix fate lean and maturation; the within-cluster contrasts (part 2)
 #   separate them.
@@ -23,6 +26,9 @@ stopifnot(identical(s$pb, colnames(m)))
 s[, key := paste(sample, group, sep = "|")]
 keys <- unique(s$key)
 mp <- sapply(keys, function(k) rowSums(m[, s$key == k, drop = FALSE])); colnames(mp) <- keys
+det <- fread(file.path(od, "pb_detected.csv.gz"))
+dm0 <- as.matrix(det[, -1]); rownames(dm0) <- det[[1]]; dm0 <- dm0[genes, s$pb]
+dp <- sapply(keys, function(k) rowSums(dm0[, s$key == k, drop = FALSE])); colnames(dp) <- keys
 sp <- s[, .(cells = sum(cells), clusters = paste(cluster[cells > 0], collapse = ",")), by = .(key, sample, genotype, rep, group)][match(keys, key)]
 sp[, cell := paste(genotype, group, sep = "_")]
 fwrite(sp, file.path(od, "pb_pooled.csv"))
@@ -39,6 +45,13 @@ fit <- glmQLFit(y, des, robust = TRUE)
 cat("genes tested:", nrow(y), "| common BCV:", round(sqrt(y$common.dispersion), 3), "\n")
 lc <- cpm(y, log = TRUE, prior.count = 1); colnames(lc) <- sp$key
 fwrite(data.table(gene = rownames(lc), lc), file.path(od, "logcpm_pooled.csv.gz"))
+dp <- dp[rownames(y), sp$key, drop = FALSE]
+EXPR_LOGCPM <- 4; EXPR_PCT <- 0.2
+expr <- function(cells) {
+  i <- which(sp$cell %in% cells)
+  list(lcpm = rowMeans(lc[, i, drop = FALSE]), pct = rowSums(dp[, i, drop = FALSE]) / sum(sp$cells[i]))
+}
+passes <- function(e) e$lcpm >= EXPR_LOGCPM & e$pct >= EXPR_PCT
 
 v <- function(...) { a <- list(...); x <- setNames(rep(0, ncol(des)), colnames(des)); for (n in names(a)) x[n] <- a[[n]]; x }
 CON <- list()
@@ -48,18 +61,27 @@ for (g in c("ctr", "KO")) {
   CON[[sprintf("EC_vs_alpha_%s", g)]] <- do.call(v, setNames(list(1, -1), paste0(g, c("_EC", "_alpha"))))
 }
 for (gr in c("alpha", "beta", "EC")) CON[[sprintf("KO_vs_ctr_%s", gr)]] <- do.call(v, setNames(list(1, -1), paste0(c("KO_", "ctr_"), gr)))
+CON[["EC_vs_beta_both"]] <- v(ctr_EC = 0.5, ctr_beta = -0.5, KO_EC = 0.5, KO_beta = -0.5)
 CON[["EC_KO_specific"]] <- v(KO_EC = 1, KO_beta = -1, ctr_EC = -1, ctr_beta = 1)
 
 summ <- rbindlist(lapply(names(CON), function(nm) {
   r <- topTags(glmQLFTest(fit, contrast = CON[[nm]]), n = Inf, sort.by = "none")$table
   out <- data.table(gene = rownames(r), log2FC = r$logFC, logCPM = r$logCPM, F = r$F, p = r$PValue, FDR = r$FDR)
-  out[, call := fifelse(FDR < FDR_MAX & abs(log2FC) >= LFC, fifelse(log2FC > 0, "up", "down"), "-")][, program := call]
+  out[, call := fifelse(FDR < FDR_MAX & abs(log2FC) >= LFC, fifelse(log2FC > 0, "up", "down"), "-")]
+  cf <- CON[[nm]]; pos <- names(cf)[cf > 0]; neg <- names(cf)[cf < 0]
+  eu <- expr(pos); ed <- expr(neg)
+  out[, `:=`(logCPM_up_side = eu$lcpm, pct_up_side = eu$pct, logCPM_down_side = ed$lcpm, pct_down_side = ed$pct)]
+  if (nm == "EC_KO_specific") out[, expressed := Reduce(`|`, lapply(c(pos, neg), function(cs) passes(expr(cs))))] else
+    out[, expressed := fifelse(log2FC > 0, passes(eu), passes(ed))]
+  out[, program := fifelse(call != "-" & expressed, call, "-")]
   setorder(out, p)
   fwrite(out, file.path(od, sprintf("de_pooled_%s.csv", nm)))
   data.table(contrast = nm, up = out[call == "up", .N], down = out[call == "down", .N],
-             top_up = paste(head(out[call == "up" & logCPM >= 4][order(-log2FC)]$gene, 12), collapse = " "),
-             top_down = paste(head(out[call == "down" & logCPM >= 4][order(log2FC)]$gene, 12), collapse = " "))
+             low_expression = out[call != "-" & !expressed, .N], program_up = out[program == "up", .N],
+             program_down = out[program == "down", .N],
+             top_up = paste(head(out[program == "up"][order(-log2FC)]$gene, 12), collapse = " "),
+             top_down = paste(head(out[program == "down"][order(log2FC)]$gene, 12), collapse = " "))
 }))
 fwrite(summ, file.path(od, "summary_pooled.csv"))
-options(width = 250); print(summ[, .(contrast, up, down)])
+options(width = 250); print(summ[, .(contrast, up, down, low_expression, program_up, program_down)])
 for (i in seq_len(nrow(summ))) cat("\n", summ$contrast[i], "\n  up:  ", summ$top_up[i], "\n  down:", summ$top_down[i], "\n")

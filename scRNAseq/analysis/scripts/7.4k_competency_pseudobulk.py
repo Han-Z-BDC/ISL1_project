@@ -7,7 +7,8 @@ bias > 0.5, beta-leaning = the same and bias < 0.5, EC-committed = P(alpha) + P(
 Pseudobulk = SoupX counts (7.2a merged_counts.h5ad of the alpha_beta_EC subset, X = counts) summed per sample x D15
 cluster x group; every combination is written with its cell number (the >= 20 cell filter is in the R part).
 Writes ${OUT_DIR}/day_analysis/integration_D15_D22_endocrine_alpha_beta_EC/trajectory/competency_de/ (reruns overwrite):
-  pb_counts.csv.gz (genes x pseudobulks), pb_samples.csv (pb, sample, genotype, rep, cluster, group, cells)
+  pb_counts.csv.gz (genes x pseudobulks), pb_detected.csv.gz (genes x pseudobulks: cells with >= 1 count, for the
+  7.4k expression rule), pb_samples.csv (pb, sample, genotype, rep, cluster, group, cells)
 Run: sbatch analysis/scripts/7.4k_competency_de.sb   (TOOLS python)
 """
 import os
@@ -41,6 +42,8 @@ ind = sp.csr_matrix((np.ones(len(obs)), (pd.Categorical(obs["pb"], categories=pb
 M = (ind @ X).toarray().T                       # genes x pseudobulks
 cnt = pd.DataFrame(M.round().astype(np.int64), index=a.var_names, columns=pbs)
 cnt.to_csv(OD / "pb_counts.csv.gz")
+D = (ind @ (X > 0).astype(np.float64)).toarray().T   # cells with >= 1 count, genes x pseudobulks
+pd.DataFrame(D.round().astype(np.int64), index=a.var_names, columns=pbs).to_csv(OD / "pb_detected.csv.gz")
 meta = obs.groupby("pb").agg(sample=("sample", "first"), genotype=("genotype", "first"), rep=("rep", "first"),
                              cluster=("lab", "first"), group=("group", "first"), cells=("pb", "size")).reindex(pbs)
 meta.to_csv(OD / "pb_samples.csv")

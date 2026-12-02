@@ -351,6 +351,15 @@ Cells kept after 1.3: 46,477 (per-sample table from `analysis/scripts/1.4_qc_cel
         alpha program) and **ENP2 + ENP_FEV_high only** (user, 2026-12-01: "Yes, ENP2 + FEV_high"; de_enp_*; EC contrasts
         on ENP_FEV_high alone): program genes alpha 120 / beta 128 (control), KO alpha 171 / beta 60, EC vs beta control
         27 / 23, KO 104 / 204, EC KO-specific 0. Heatmaps plot/D15_D22/competency/program_heatmap{,_enp,_overall}.pdf.
+      - **Expression rule for program genes** (user, 2026-12-02, option A: "genes with very low expression should not be
+        key regulators of competency"): a called gene counts only if it is expressed in the group where it is higher:
+        mean logCPM >= 4 over that side's pseudobulks and detected (>= 1 count) in >= 20% of that side's cells
+        (edgeR's average logCPM is not used, since it penalises on/off genes such as ARX). EC_KO_specific: expressed in
+        any of its four groups. Applies to de_*, de_enp_* and de_pooled_*.
+      - **Combined EC contrast** (user, 2026-12-02): EC_vs_beta_both = the mean of the control and KO EC vs beta
+        contrasts (each the mean over its clusters), program = same sign in every genotype x cluster term; one EC program
+        with both genotypes' power. The control vs KO EC difference is tested by EC_KO_specific only (the 27 / 23 vs
+        104 / 204 gap reflects 219 vs 1,054 EC-committed cells, not a shown KO-specific program).
     - Outputs `day_analysis/D15/trajectory/alpha_bias/{D15,D15_D22}/`; report `results/trajectory/alpha_bias/index.html`
       (`analysis/scripts/build_alpha_bias_report.py`, Mac).
   - Next: cross the 7.3f lists with ISL1 CUT&RUN and bulk KO; comparison report (Slingshot, velocity, CellRank,

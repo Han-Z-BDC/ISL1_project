@@ -6,9 +6,16 @@
 #   replicates of the genotype, both groups) passed the cell filter.
 # Contrasts: the mean of the per-cluster differences (user), each cluster weighted equally; per-cluster contrasts are
 #   tested too. Call = FDR < 0.05 and |log2FC| >= 0.5 in the mean contrast (BH within the contrast); program gene = called
-#   and the per-cluster log2FC has the same sign in every contributing cluster.
+#   and the per-cluster log2FC has the same sign in every contributing cluster and the gene is expressed in the higher
+#   group (expression rule, user, 2026-12-02, option A): mean logCPM >= 4 over the higher side's pseudobulks and detected
+#   (>= 1 count) in >= 20% of that side's cells (7.4k part 1 pb_detected.csv.gz); higher side = the groups with positive
+#   contrast weights for up calls, negative for down; for EC_KO_specific the gene must pass in any of its four groups.
+#   Columns logCPM_up_side / pct_up_side / logCPM_down_side / pct_down_side / expressed give the numbers.
 #   alpha_vs_beta_ctr, alpha_vs_beta_KO      alpha-leaning - beta-leaning within genotype
 #   EC_vs_beta_ctr, EC_vs_beta_KO            EC-committed - beta-leaning within genotype
+#   EC_vs_beta_both                          the two genotypes together (user, 2026-12-02: combined EC contrast): mean of
+#                                            the control and KO EC_vs_beta contrasts (each the mean over its clusters);
+#                                            program = same sign in every genotype x cluster term
 #   EC_KO_specific                           (KO EC - KO beta) - (ctr EC - ctr beta), clusters in both
 #   KO_vs_ctr_{alpha,beta,EC}                KO - control within the group (unpaired), clusters with both genotypes
 # Writes ${OUT_DIR}/day_analysis/integration_D15_D22_endocrine_alpha_beta_EC/trajectory/competency_de/ (reruns overwrite):
@@ -46,6 +53,17 @@ fit <- glmQLFit(y, des, robust = TRUE)
 cat("genes tested:", nrow(y), "| common BCV:", round(sqrt(y$common.dispersion), 3), "\n")
 lc <- cpm(y, log = TRUE, prior.count = 1)
 fwrite(data.table(gene = rownames(lc), lc), file.path(od, "logcpm.csv.gz"))
+det <- fread(file.path(od, "pb_detected.csv.gz"))
+dm <- as.matrix(det[, -1]); rownames(dm) <- det[[1]]; dm <- dm[rownames(y), s$pb, drop = FALSE]
+stopifnot(identical(colnames(lc), s$pb))
+EXPR_LOGCPM <- 4; EXPR_PCT <- 0.2
+# expression of a set of model cells (genotype_cluster_group): mean logCPM over their pseudobulks, fraction of their cells
+# with >= 1 count
+expr <- function(cells) {
+  i <- which(s$cell %in% cells)
+  list(lcpm = rowMeans(lc[, i, drop = FALSE]), pct = rowSums(dm[, i, drop = FALSE]) / sum(s$cells[i]))
+}
+passes <- function(e) e$lcpm >= EXPR_LOGCPM & e$pct >= EXPR_PCT
 
 # a (genotype, cluster, group) cell is usable when both replicates passed the filter
 ok <- function(g, cl, gr) s[genotype == g & cluster == cl & group == gr, uniqueN(rep)] == 2
@@ -66,17 +84,31 @@ geno <- function(gr) {
   cls <- CLUSTERS[sapply(CLUSTERS, function(cl) ok("KO", cl, gr) && ok("ctr", cl, gr))]
   setNames(lapply(cls, function(cl) setNames(c(1, -1), c(cn("KO", cl, gr), cn("ctr", cl, gr)))), cls)
 }
-CON <- list(alpha_vs_beta_ctr = within("ctr", "alpha", "beta"), alpha_vs_beta_KO = within("KO", "alpha", "beta"),
-            EC_vs_beta_ctr = within("ctr", "EC", "beta"), EC_vs_beta_KO = within("KO", "EC", "beta"),
-            EC_KO_specific = inter(), KO_vs_ctr_alpha = geno("alpha"), KO_vs_ctr_beta = geno("beta"), KO_vs_ctr_EC = geno("EC"))
-vec <- function(terms) { v <- setNames(rep(0, ncol(des)), colnames(des)); for (t in terms) v[names(t)] <- v[names(t)] + t; v }
+# a contrast = per-cluster terms and their weights (default: the mean over the terms)
+mk <- function(terms, w = rep(1 / length(terms), length(terms))) list(terms = terms, w = w)
+both <- function(g1, g2) {
+  a <- within("ctr", g1, g2); b <- within("KO", g1, g2)
+  if (!length(a) || !length(b)) return(mk(list()))
+  mk(c(setNames(a, paste0("ctr_", names(a))), setNames(b, paste0("KO_", names(b)))),
+     c(rep(0.5 / length(a), length(a)), rep(0.5 / length(b), length(b))))
+}
+CON <- list(alpha_vs_beta_ctr = mk(within("ctr", "alpha", "beta")), alpha_vs_beta_KO = mk(within("KO", "alpha", "beta")),
+            EC_vs_beta_ctr = mk(within("ctr", "EC", "beta")), EC_vs_beta_KO = mk(within("KO", "EC", "beta")),
+            EC_vs_beta_both = both("EC", "beta"), EC_KO_specific = mk(inter()), KO_vs_ctr_alpha = mk(geno("alpha")),
+            KO_vs_ctr_beta = mk(geno("beta")), KO_vs_ctr_EC = mk(geno("EC")))
+vec <- function(terms, w = rep(1, length(terms))) {
+  v <- setNames(rep(0, ncol(des)), colnames(des))
+  for (k in seq_along(terms)) { t <- terms[[k]]; v[names(t)] <- v[names(t)] + w[k] * t }
+  v
+}
 test <- function(v) topTags(glmQLFTest(fit, contrast = v), n = Inf, sort.by = "none")$table
 
 summ <- list()
 for (nm in names(CON)) {
-  terms <- CON[[nm]]
+  terms <- CON[[nm]]$terms
   if (!length(terms)) { cat(nm, ": no cluster qualifies\n"); next }
-  r <- test(vec(terms) / length(terms))
+  cf <- vec(terms, CON[[nm]]$w)
+  r <- test(cf)
   out <- data.table(gene = rownames(r), log2FC = r$logFC, logCPM = r$logCPM, F = r$F, p = r$PValue, FDR = r$FDR)
   for (cl in names(terms)) {
     rc <- test(vec(list(terms[[cl]])))
@@ -85,17 +117,25 @@ for (nm in names(CON)) {
   lfcs <- as.matrix(out[, paste0("log2FC_", names(terms)), with = FALSE])
   out[, call := fifelse(FDR < FDR_MAX & abs(log2FC) >= LFC, fifelse(log2FC > 0, "up", "down"), "-")]
   out[, consistent := apply(sign(lfcs), 1, function(z) length(unique(z)) == 1)]
-  out[, program := fifelse(call != "-" & consistent, call, "-")]
+  pos <- names(cf)[cf > 0]; neg <- names(cf)[cf < 0]
+  eu <- expr(pos); ed <- expr(neg)
+  out[, `:=`(logCPM_up_side = eu$lcpm, pct_up_side = eu$pct, logCPM_down_side = ed$lcpm, pct_down_side = ed$pct)]
+  if (nm == "EC_KO_specific") {   # any of the four genotype x group sets
+    sets <- split(c(pos, neg), sub("_.*_", "_", c(pos, neg)))
+    out[, expressed := Reduce(`|`, lapply(sets, function(cs) passes(expr(cs))))]
+  } else out[, expressed := fifelse(log2FC > 0, passes(eu), passes(ed))]
+  out[, program := fifelse(call != "-" & consistent & expressed, call, "-")]
   setorder(out, p)
   fwrite(out, file.path(od, sprintf("de_%s%s.csv", PFX, nm)))
   summ[[nm]] <- data.table(contrast = nm, clusters = paste(names(terms), collapse = ", "), up = out[call == "up", .N],
-                           down = out[call == "down", .N], program_up = out[program == "up", .N],
+                           down = out[call == "down", .N],
+                           low_expression = out[call != "-" & consistent & !expressed, .N], program_up = out[program == "up", .N],
                            program_down = out[program == "down", .N],
                            top_up = paste(head(out[program == "up"][order(-log2FC)]$gene, 12), collapse = " "),
                            top_down = paste(head(out[program == "down"][order(log2FC)]$gene, 12), collapse = " "))
 }
 summ <- rbindlist(summ); fwrite(summ, file.path(od, sprintf("summary%s.csv", if (SET == "all") "" else "_enp")))
-options(width = 250); print(summ[, .(contrast, clusters, up, down, program_up, program_down)])
+options(width = 250); print(summ[, .(contrast, clusters, up, down, low_expression, program_up, program_down)])
 for (i in seq_len(nrow(summ))) cat("\n", summ$contrast[i], "\n  up:  ", summ$top_up[i], "\n  down:", summ$top_down[i], "\n")
 for (g in c("NKX6-1", "ARX", "PDX1", "MAFB", "ISL1", "PAX6", "NEUROD1", "TPH1", "LMX1A", "FEV")) {
   if (!file.exists(file.path(od, sprintf("de_%sKO_vs_ctr_alpha.csv", PFX)))) break
