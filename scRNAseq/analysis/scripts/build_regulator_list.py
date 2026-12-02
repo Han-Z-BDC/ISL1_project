@@ -9,12 +9,20 @@ Sources (study_config/annotation/):
                                            public_data/v2.0/EpiGenes_main.csv, downloaded 2026-12-02
 Added by hand (user, 2026-12-02: "Add LMO3 and LMO4"): LMO3, LMO4 as cofactors (family LIM, as LMO1 / LMO2), missing
   from AnimalTFDB 4.
-One class per gene, in the order TF > epigenetic > cofactor (user, 2026-12-02); the membership columns keep every source.
-EpiFactors genes whose function is RNA modification only are kept, with epi_function showing it.
+Tighter list (option B, user, 2026-12-02: "go with B and add ERBB4"; "just the current ones + ERBB4"; the broad lists
+  brought in kinases, transporters and adhesion genes such as RPS6KA3, SLC26A3, TENM2):
+  EpiFactors   kept only with a core chromatin function (EPI_CORE: histone modification write / read / erase, chromatin
+               remodeling, Polycomb, histone chaperone, DNA modification, scaffold); genes listed only as "... cofactor",
+               RNA modification, TF or protein modification are left out
+  AnimalTFDB   every family except DROP_FAMILIES (the "Others" catch-all and non-transcriptional families)
+  ERBB4        added by hand (class cofactor; nuclear 4ICD acts as a transcriptional coregulator)
+One class per gene, in the order TF > epigenetic > cofactor (user, 2026-12-02); the membership columns keep every source
+(epifactors / cofactor_animaltfdb = in the source list, before the B filter).
 Writes study_config/annotation/regulators.tsv (reruns overwrite): gene, class, tf_lambert, epifactors, cofactor_animaltfdb,
   cofactor_family, epi_function, epi_complex, note
 Run (Mac or Alpine, light): python analysis/scripts/build_regulator_list.py   (from scRNAseq/)
 """
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -30,15 +38,27 @@ epi = epi.groupby("HGNC_symbol", sort=False).agg(epi_function=("Function", lambd
                                                   epi_complex=("Complex_name", lambda x: "; ".join(dict.fromkeys(x)))).reset_index()
 epi["epi_complex"] = epi.epi_complex.replace("#", "")
 
-genes = sorted(tf | set(cof.Symbol) | set(epi.HGNC_symbol))
+EPI_CORE = {"Histone modification write", "Histone modification writer", "Histone modification read",
+            "Histone modification erase", "Histone modification", "Chromatin remodeling", "Polycomb group (PcG) protein",
+            "Histone chaperone", "DNA modification", "Scaffold protein"}
+DROP_FAMILIES = {"Others", "SLC", "CAMK", "FGF", "Heat shock protein", "Coiled-coil", "Ankyrin repeat", "PARP", "MAGE", "FAM",
+                 "CENP", "RNA binding protein", "HNRNP", "Nucleoplasmin", "Casein", "Actin", "Cyclin", "Erbb2"}
+HAND = {"ERBB4": "cofactor added by hand (nuclear 4ICD acts as a transcriptional coregulator)"}
+epi["core"] = epi.epi_function.map(lambda f: any(t.strip() in EPI_CORE for t in re.split("[,;]", f)))
+epi_core = set(epi.HGNC_symbol[epi.core])
+cof_kept = set(cof.Symbol[~cof.Family.isin(DROP_FAMILIES)])
+
+genes = sorted(tf | epi_core | cof_kept | set(HAND))
 d = pd.DataFrame({"gene": genes})
 d["tf_lambert"] = d.gene.isin(tf)
 d["epifactors"] = d.gene.isin(epi.HGNC_symbol)
 d["cofactor_animaltfdb"] = d.gene.isin(cof.Symbol)
 d = d.merge(cof.rename(columns={"Symbol": "gene", "Family": "cofactor_family"}), on="gene", how="left")
 d = d.merge(epi.rename(columns={"HGNC_symbol": "gene"}), on="gene", how="left").fillna("")
-d["class"] = [("TF" if t else "epigenetic" if e else "cofactor") for t, e in zip(d.tf_lambert, d.epifactors)]
+d["class"] = [("TF" if t else "epigenetic" if g in epi_core else "cofactor") for g, t in zip(d.gene, d.tf_lambert)]
 d["note"] = d.gene.isin(added.Symbol).map({True: "cofactor added by hand (missing from AnimalTFDB 4)", False: ""})
+for g, n in HAND.items():
+    d.loc[d.gene == g, "note"] = n
 d = d[["gene", "class", "tf_lambert", "epifactors", "cofactor_animaltfdb", "cofactor_family", "epi_function", "epi_complex", "note"]]
 d.to_csv(A / "regulators.tsv", sep="\t", index=False)
 print(len(d), "genes;", d["class"].value_counts().to_dict())

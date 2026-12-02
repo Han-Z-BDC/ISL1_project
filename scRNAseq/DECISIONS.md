@@ -374,6 +374,14 @@ Cells kept after 1.3: 46,477 (per-sample table from `analysis/scripts/1.4_qc_cel
         TFs + EpiFactors v2.0 + AnimalTFDB 4 cofactors (downloaded by the user) + LMO3 / LMO4 added by hand (user: "Add
         LMO3 and LMO4"; missing from AnimalTFDB 4); one class per gene, TF > epigenetic > cofactor; the 72 EpiFactors
         RNA-modification-only genes are kept (user, 2026-12-02: "Keep them").
+        **Tightened (option B, user, 2026-12-02: "go with B and add ERBB4"; "don't add ID2, CDK19, BCL7A and drop
+        GADD45A/G, just the current ones + ERBB4")**: the broad lists brought in kinases, transporters and adhesion genes
+        (RPS6KA3, SLC26A3, TENM2, TXNIP). EpiFactors genes kept only with a core chromatin function (histone
+        modification write / read / erase, chromatin remodeling, Polycomb, histone chaperone, DNA modification,
+        scaffold; "... cofactor"-only and RNA-modification-only genes out); AnimalTFDB cofactors kept except the
+        "Others" family and non-transcriptional families (SLC, CAMK, FGF, Casein, Actin, Cyclin, Erbb2, heat shock,
+        RNA-binding, ...); ERBB4 added by hand (nuclear 4ICD). 2,346 genes: 1,639 TF, 437 epigenetic, 270 cofactor.
+        ENP2 + ENP_FEV_high program regulators 63 -> 50.
       - Regulator table / heatmap "called in" (alpha / beta programs): both = a program gene in both genotypes (FDR <
         0.05, |log2FC| >= 0.5, expression rule in each); kept as is (user, 2026-12-02: "I think we can keep the
         original"; a softer test in the second genotype, same sign at FDR < 0.05, was considered: it would make NKX6-1
