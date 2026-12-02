@@ -1,0 +1,2966 @@
+gene	class	tf_lambert	epifactors	cofactor_animaltfdb	cofactor_family	epi_function	epi_complex	note
+A1CF	epigenetic	False	True	False		RNA modification	APOB_mRNA_editosome	
+AATF	cofactor	False	False	True	Others			
+ABL1	cofactor	False	False	True	Others			
+ABRA	cofactor	False	False	True	Actin			
+ABT1	cofactor	False	False	True	Others			
+AC008770.3	TF	True	False	False				
+AC023509.3	TF	True	False	False				
+AC092835.1	TF	True	False	False				
+AC138696.1	TF	True	False	False				
+ACINU	epigenetic	False	True	False		RNA modification		
+ACTB	epigenetic	False	True	True	Actin	Chromatin remodeling cofactor	BAF, nBAF, npBAF, PBAF, SWI/SNF-like EPAFB, bBAF, SWI/SNF BRM-BRG1, NuA4, NuA4-related complex	
+ACTL6A	epigenetic	False	True	True	Actin	Chromatin remodeling cofactor	BAF, npBAF, PBAF, SWI/SNF_Brg1(I), SWI/SNF_Brg1(II), SWI/SNF_Brm, SWI/SNF-like_EPAFa, WINAC, SWI/SNF-like EPAFB, SWI/SNF BRM-BRG1, Ino80, NuA4, NuA4-related complex, SRCAP	
+ACTL6B	epigenetic	False	True	True	Actin	Chromatin remodeling cofactor	BAF, nBAF, PBAF, SWI/SNF_Brg1(I), SWI/SNF_Brg1(II), SWI/SNF_Brm, SWI/SNF BRM-BRG1	
+ACTN1	cofactor	False	False	True	Actin			
+ACTN2	cofactor	False	False	True	Actin			
+ACTN4	cofactor	False	False	True	Actin			
+ACTR3B	epigenetic	False	True	False		Chromatin remodeling		
+ACTR5	epigenetic	False	True	True	ACTR	Chromatin remodeling	Ino80	
+ACTR6	epigenetic	False	True	True	ACTR	Chromatin remodeling cofactor	SRCAP	
+ACTR8	epigenetic	False	True	True	ACTR	Histone modification read	Ino80	
+ADNP	TF	True	True	False		Chromatin remodeling cofactor		
+ADNP2	TF	True	False	False				
+ADRB2	cofactor	False	False	True	Others			
+AEBP1	TF	True	False	True	Others			
+AEBP2	TF	True	True	False		Histone modification write cofactor	PRC2	
+AGO1	cofactor	False	False	True	Others			
+AGO2	cofactor	False	False	True	Others			
+AHCTF1	TF	True	False	False				
+AHDC1	TF	True	False	False				
+AHR	TF	True	False	False				
+AHRR	TF	True	False	False				
+AICDA	epigenetic	False	True	False		DNA modification	APOB_mRNA_editosome	
+AIM2	cofactor	False	False	True	Others			
+AIP	cofactor	False	False	True	Others			
+AIRE	TF	True	True	False		Histone modification read, TF		
+AJUBA	cofactor	False	False	True	Others			
+AKAP8	TF	True	False	False				
+AKAP8L	TF	True	False	False				
+AKNA	TF	True	False	False				
+ALKBH1	epigenetic	False	True	False		Histone modification; RNA modification, DNA modification		
+ALKBH4	epigenetic	False	True	False		DNA modification		
+ALKBH5	epigenetic	False	True	False		RNA modification		
+ALPK3	cofactor	False	False	True	Others			
+ALX1	TF	True	False	False				
+ALX3	TF	True	False	False				
+ALX4	TF	True	False	False				
+ALYREF	cofactor	False	False	True	Others			
+ANHX	TF	True	False	False				
+ANKAR	cofactor	False	False	True	Ankyrin repeat			
+ANKRA2	cofactor	False	False	True	Ankyrin repeat			
+ANKRD1	cofactor	False	False	True	Ankyrin repeat			
+ANKRD2	cofactor	False	False	True	Ankyrin repeat			
+ANKRD32	epigenetic	False	True	False		Histone modification read		
+ANKZF1	TF	True	False	False				
+ANP32A	epigenetic	False	True	True	ANP	Chromatin remodeling cofactor		
+ANP32B	epigenetic	False	True	True	ANP	Histone chaperone		
+ANP32D	cofactor	False	False	True	ANP			
+ANP32E	epigenetic	False	True	True	ANP	Histone chaperone, Histone modification read	SWR	
+ANXA4	cofactor	False	False	True	Others			
+APBB1	epigenetic	False	True	True	Others	Histone modification		
+APEX1	epigenetic	False	True	True	Others	DNA modification cofactor		
+APOBEC1	epigenetic	False	True	False		DNA modification, RNA modification	APOB_mRNA_editosome	
+APOBEC2	epigenetic	False	True	False		DNA modification, RNA modification		
+APOBEC3A	epigenetic	False	True	False		DNA modification, RNA modification		
+APOBEC3B	epigenetic	False	True	False		DNA modification, RNA modification		
+APOBEC3C	epigenetic	False	True	False		DNA modification, RNA modification		
+APOBEC3D	epigenetic	False	True	False		DNA modification, RNA modification		
+APOBEC3F	epigenetic	False	True	False		DNA modification, RNA modification	APOB_mRNA_editosome	
+APOBEC3G	epigenetic	False	True	False		DNA modification, RNA modification	APOB_mRNA_editosome	
+APOBEC3H	epigenetic	False	True	False		DNA modification, RNA modification	APOB_mRNA_editosome	
+AR	TF	True	False	False				
+ARGFX	TF	True	False	False				
+ARGLU1	cofactor	False	False	True	Others			
+ARHGAP35	TF	True	False	True	Others			
+ARHGAP5	cofactor	False	False	True	Others			
+ARHGEF5	cofactor	False	False	True	Others			
+ARID1A	epigenetic	False	True	False		Chromatin remodeling cofactor	BAF, nBAF, npBAF, PBAF, SWI/SNF_Brg1(I), SWI/SNF_Brg1(II), SWI/SNF_Brm, WINAC, bBAF, SWI/SNF BRM-BRG1	
+ARID1B	epigenetic	False	True	False		Histone modification write	BAF, nBAF, npBAF, PBAF, SWI/SNF-like_EPAFa, SWI/SNF-like EPAFB, SWI/SNF BRM-BRG1	
+ARID2	TF	True	True	False		Chromatin remodeling cofactor	PBAF	
+ARID3A	TF	True	False	False				
+ARID3B	TF	True	False	False				
+ARID3C	TF	True	False	False				
+ARID4A	epigenetic	False	True	False		Histone modification write cofactor	mSin3A	
+ARID4B	epigenetic	False	True	False		Histone modification write cofactor	mSin3A	
+ARID5A	TF	True	False	False				
+ARID5B	TF	True	False	False				
+ARL2BP	cofactor	False	False	True	Others			
+ARNT	TF	True	False	False				
+ARNT2	TF	True	False	False				
+ARNTL	TF	True	True	False		Histone modification write cofactor, TF		
+ARNTL2	TF	True	False	False				
+ARRB1	epigenetic	False	True	True	Others	Histone modification		
+ARRB2	cofactor	False	False	True	Others			
+ARX	TF	True	False	False				
+ASCC1	cofactor	False	False	True	ASCC			
+ASCC2	cofactor	False	False	True	ASCC			
+ASCC3	cofactor	False	False	True	ASCC			
+ASCL1	TF	True	False	False				
+ASCL2	TF	True	False	False				
+ASCL3	TF	True	False	False				
+ASCL4	TF	True	False	False				
+ASCL5	TF	True	False	False				
+ASF1A	epigenetic	False	True	True	Others	Histone chaperone		
+ASF1B	epigenetic	False	True	True	Others	Histone chaperone		
+ASH1L	TF	True	True	True	Others	Histone modification write		
+ASH2L	epigenetic	False	True	True	Others	Histone modification write cofactor	COMPASS, Menin-associated_HMT, MLL-HCF, CHD8, MLL2/3, COMPASS-like MLL1,2, MLL4/WBP7, COMPASS-like MLL3,4	
+ASXL1	epigenetic	False	True	True	Others	Histone modification erase, Polycomb group (PcG) protein	PR-DUB	
+ASXL2	epigenetic	False	True	False		Histone modification read		
+ASXL3	epigenetic	False	True	False		Scaffold protein, Polycomb group (PcG) protein		
+ATAD2	epigenetic	False	True	True	Others	Chromatin remodeling		
+ATAD2B	epigenetic	False	True	False		Histone modification read		
+ATF1	TF	True	False	False				
+ATF2	TF	True	True	False		Histone modification write, TF		
+ATF3	TF	True	False	False				
+ATF4	TF	True	False	False				
+ATF5	TF	True	False	False				
+ATF6	TF	True	False	False				
+ATF6B	TF	True	False	False				
+ATF7	TF	True	False	False				
+ATF7IP	epigenetic	False	True	True	Others	Histone modification write cofactor		
+ATF7IP2	cofactor	False	False	True	Others			
+ATM	epigenetic	False	True	False		Histone modification write		
+ATMIN	TF	True	False	False				
+ATN1	epigenetic	False	True	True	Others	Histone modification erase cofactor		
+ATOH1	TF	True	False	False				
+ATOH7	TF	True	False	False				
+ATOH8	TF	True	False	False				
+ATR	epigenetic	False	True	False		Histone modification write		
+ATRX	epigenetic	False	True	True	Others	Chromatin remodeling		
+ATXN7	epigenetic	False	True	False		Histone modification write cofactor	SAGA	
+ATXN7L3	epigenetic	False	True	True	Others	Histone modification erase cofactor	SAGA	
+AURKA	epigenetic	False	True	False		Histone modification write		
+AURKAIP1	cofactor	False	False	True	Others			
+AURKB	epigenetic	False	True	True	Others	Histone modification write		
+AURKC	epigenetic	False	True	False		Histone modification write		
+AUTS2	cofactor	False	False	True	Others			
+AXIN1	cofactor	False	False	True	Others			
+BABAM1	epigenetic	False	True	False		Histone modification erase cofactor	BRISC, BRCA1-A	
+BACH1	TF	True	False	False				
+BACH2	TF	True	False	False				
+BAHCC1	cofactor	False	False	True	Others			
+BAHD1	epigenetic	False	True	False		Chromatin remodeling		
+BANP	epigenetic	False	True	True	Others	Histone modification write		
+BAP1	epigenetic	False	True	False		Histone modification erase, Polycomb group (PcG) protein	PR-DUB	
+BARD1	epigenetic	False	True	False		Histone modification write	BRCC, BRCA1-A	
+BARHL1	TF	True	False	False				
+BARHL2	TF	True	False	False				
+BARX1	TF	True	False	False				
+BARX2	TF	True	False	False				
+BASP1	cofactor	False	False	True	Others			
+BATF	TF	True	False	False				
+BATF2	TF	True	False	False				
+BATF3	TF	True	False	False				
+BAZ1A	epigenetic	False	True	True	Bromodomain	Histone chaperone	ACF, CHRAC	
+BAZ1B	epigenetic	False	True	True	Bromodomain	Histone modification write	B-WICH, WINAC	
+BAZ2A	TF	True	True	False		Chromatin remodeling, Histone modification erase	NoRC	
+BAZ2B	TF	True	True	False		Histone modification read		
+BBX	TF	True	False	False				
+BCAS3	cofactor	False	False	True	Others			
+BCL10	cofactor	False	False	True	BCL			
+BCL11A	TF	True	False	False				
+BCL11B	TF	True	False	False				
+BCL3	cofactor	False	False	True	BCL			
+BCL6	TF	True	False	False				
+BCL6B	TF	True	False	False				
+BCL9	cofactor	False	False	True	BCL			
+BCL9L	cofactor	False	False	True	BCL			
+BCOR	epigenetic	False	True	True	Other_Co-activator/repressors	Polycomb group (PcG) protein	BCOR	
+BCORL1	epigenetic	False	True	False		Histone modification erase cofactor	BCOR	
+BDP1	cofactor	False	False	True	GTF			
+BEND3	cofactor	False	False	True	Others			
+BEND6	cofactor	False	False	True	Others			
+BEX1	cofactor	False	False	True	Others			
+BHLHA15	TF	True	False	False				
+BHLHA9	TF	True	False	False				
+BHLHE22	TF	True	False	False				
+BHLHE23	TF	True	False	False				
+BHLHE40	TF	True	False	False				
+BHLHE41	TF	True	False	False				
+BIRC2	cofactor	False	False	True	Others			
+BIRC5	cofactor	False	False	True	Others			
+BLM	cofactor	False	False	True	Others			
+BMI1	epigenetic	False	True	True	Others	Polycomb group (PcG) protein	PRC1	
+BNC1	TF	True	False	False				
+BNC2	TF	True	False	False				
+BORCS8-MEF2B	TF	True	False	False				
+BPTF	TF	True	True	True	Bromodomain	Chromatin remodeling	NuRF	
+BRCA1	epigenetic	False	True	True	Others	Histone modification write cofactor, TF	BRCC, BRCA1-A	
+BRCA2	epigenetic	False	True	True	Others	Histone modification write	BRCC	
+BRCC3	epigenetic	False	True	False		Histone modification erase	BRISC, BRCA1-A	
+BRD1	epigenetic	False	True	True	Bromodomain	Histone modification read	MOZ/MORF	
+BRD2	epigenetic	False	True	True	Bromodomain	Histone modification read		
+BRD3	epigenetic	False	True	True	Bromodomain	Histone modification read		
+BRD4	epigenetic	False	True	True	Bromodomain	Histone modification read		
+BRD7	epigenetic	False	True	True	Bromodomain	Histone modification read	SWI/SNF BRM-BRG1	
+BRD8	epigenetic	False	True	True	Bromodomain	Histone modification read	SWR, NuA4, NuA4-related complex	
+BRD9	epigenetic	False	True	False		Histone modification read	SWI/SNF BRM-BRG1	
+BRDT	epigenetic	False	True	True	Bromodomain	Histone modification read		
+BRE	epigenetic	False	True	False		Histone modification write cofactor	BRISC, BRCC, BRCA1-A	
+BRF1	cofactor	False	False	True	GTF			
+BRF2	TF	True	False	True	GTF			
+BRIP1	cofactor	False	False	True	Others			
+BRMS1	epigenetic	False	True	True	Other_CRF	Chromatin remodeling	mSin3A	
+BRMS1L	epigenetic	False	True	True	Other_CRF	Histone modification erase	mSin3A	
+BRPF1	epigenetic	False	True	False		Histone modification read	MOZ/MORF	
+BRPF3	epigenetic	False	True	False		Histone modification write cofactor	MOZ/MORF	
+BRWD1	epigenetic	False	True	True	Bromodomain	Histone modification read		
+BRWD3	epigenetic	False	True	False		Histone modification read		
+BSX	TF	True	False	False				
+BTAF1	cofactor	False	False	True	Others			
+BTF3	cofactor	False	False	True	Others			
+BTG1	cofactor	False	False	True	Others			
+BTK	cofactor	False	False	True	Others			
+BTN3A3	cofactor	False	False	True	Others			
+BTRC	cofactor	False	False	True	Others			
+BUB1	epigenetic	False	True	False		Histone modification write		
+BUD31	cofactor	False	False	True	Others			
+C11orf30	epigenetic	False	True	False		Histone modification write cofactor		
+C11orf95	TF	True	False	False				
+C14orf169	epigenetic	False	True	False		Histone modification erase		
+C17orf49	epigenetic	False	True	False		Histone modification read	CHD8, MLL2/3, MLL4/WBP7	
+C1D	cofactor	False	False	True	Other_Co-activator/repressors			
+C1QBP	cofactor	False	False	True	Others			
+C6orf89	cofactor	False	False	True	Other_CRF			
+CALCOCO1	cofactor	False	False	True	Others			
+CALR	cofactor	False	False	True	Others			
+CAMK2A	cofactor	False	False	True	CAMK			
+CAMK2D	cofactor	False	False	True	CAMK			
+CAMK4	cofactor	False	False	True	CAMK			
+CAMTA1	TF	True	False	False				
+CAMTA2	TF	True	False	False				
+CARF	TF	True	False	False				
+CARM1	epigenetic	False	True	True	Others	Histone modification write		
+CASK	cofactor	False	False	True	CAMK			
+CASP8AP2	cofactor	False	False	True	Others			
+CASZ1	TF	True	False	False				
+CAVIN1	cofactor	False	False	True	Others			
+CBFA2T2	cofactor	False	False	True	Others			
+CBFA2T3	cofactor	False	False	True	Others			
+CBL	cofactor	False	False	True	Others			
+CBLL1	epigenetic	False	True	False		RNA modification	WMM	
+CBX1	epigenetic	False	True	False		Histone modification read		
+CBX2	TF	True	True	True	Chromobox	Histone modification read	PRC1	
+CBX3	epigenetic	False	True	True	Chromobox	Histone modification read	RING2-L3MBTL2, L3MBTL1	
+CBX4	epigenetic	False	True	True	Chromobox	Histone modification read	PRC1	
+CBX5	epigenetic	False	True	True	Chromobox	Histone modification read		
+CBX6	epigenetic	False	True	True	Chromobox	Histone modification read	PRC1	
+CBX7	epigenetic	False	True	True	Chromobox	Histone modification read	PRC1	
+CBX8	epigenetic	False	True	True	Chromobox	Histone modification read	PRC1	
+CC2D1A	TF	True	False	False				
+CCAR1	cofactor	False	False	True	Others			
+CCAR2	cofactor	False	False	True	Others			
+CCDC101	epigenetic	False	True	False		Histone modification read	ATAC	
+CCDC169-SOHLH2	TF	True	False	False				
+CCDC17	TF	True	False	False				
+CCDC59	cofactor	False	False	True	Coiled-coil			
+CCDC62	cofactor	False	False	True	Coiled-coil			
+CCDC85B	cofactor	False	False	True	Coiled-coil			
+CCNA1	cofactor	False	False	True	Cyclin			
+CCNA2	cofactor	False	False	True	Cyclin			
+CCNC	cofactor	False	False	True	Cyclin			
+CCND1	cofactor	False	False	True	Cyclin			
+CCNE1	cofactor	False	False	True	Cyclin			
+CCNH	cofactor	False	False	True	Cyclin			
+CCNK	cofactor	False	False	True	Cyclin			
+CCNT1	cofactor	False	False	True	Cyclin			
+CCNT2	cofactor	False	False	True	Cyclin			
+CD3D	cofactor	False	False	True	Others			
+CDC5L	TF	True	False	False				
+CDC6	epigenetic	False	True	False		Chromatin remodeling		
+CDC73	epigenetic	False	True	True	Others	Histone modification write cofactor		
+CDK1	epigenetic	False	True	True	Cyclin	Histone modification write		
+CDK12	cofactor	False	False	True	Cyclin			
+CDK13	cofactor	False	False	True	Cyclin			
+CDK17	epigenetic	False	True	False		Histone modification write		
+CDK2	epigenetic	False	True	True	Cyclin	Histone modification write		
+CDK3	epigenetic	False	True	False		Histone modification write		
+CDK5	epigenetic	False	True	True	Cyclin	Histone modification write		
+CDK5R1	cofactor	False	False	True	Cyclin			
+CDK5RAP3	cofactor	False	False	True	Cyclin			
+CDK7	epigenetic	False	True	True	Cyclin	Histone modification write		
+CDK8	cofactor	False	False	True	Cyclin			
+CDK9	epigenetic	False	True	True	Cyclin	Histone modification cofactor		
+CDKN1B	cofactor	False	False	True	Cyclin			
+CDKN1C	cofactor	False	False	True	Cyclin			
+CDX1	TF	True	False	False				
+CDX2	TF	True	False	False				
+CDX4	TF	True	False	False				
+CDY1	epigenetic	False	True	True	Chromodomain Y	Histone modification write		
+CDY1B	epigenetic	False	True	True	Chromodomain Y	Histone modification write		
+CDY2A	epigenetic	False	True	True	Chromodomain Y	Histone modification write		
+CDY2B	epigenetic	False	True	True	Chromodomain Y	Histone modification write		
+CDYL	epigenetic	False	True	True	Chromodomain Y	Histone modification write		
+CDYL2	epigenetic	False	True	True	Chromodomain Y	Histone modification read		
+CEBPA	TF	True	False	False				
+CEBPB	TF	True	False	False				
+CEBPD	TF	True	False	False				
+CEBPE	TF	True	False	False				
+CEBPG	TF	True	False	False				
+CEBPZ	TF	True	False	False				
+CECR2	epigenetic	False	True	True	Other_CRF	Histone modification read	CERF, CERF	
+CELF1	epigenetic	False	True	False		RNA modification		
+CELF2	epigenetic	False	True	False		RNA modification		
+CELF3	epigenetic	False	True	False		RNA modification		
+CELF4	epigenetic	False	True	False		RNA modification		
+CELF5	epigenetic	False	True	False		RNA modification		
+CELF6	epigenetic	False	True	False		RNA modification		
+CENPA	TF	True	False	False				
+CENPB	TF	True	False	True	CENP			
+CENPBD1	TF	True	False	False				
+CENPC	epigenetic	False	True	False		DNA modification		
+CENPF	cofactor	False	False	True	CENP			
+CENPS	TF	True	False	False				
+CENPT	TF	True	False	False				
+CENPU	cofactor	False	False	True	CENP			
+CENPX	TF	True	False	False				
+CEP290	cofactor	False	False	True	Others			
+CGGBP1	TF	True	False	True	Others			
+CHAF1A	epigenetic	False	True	False		Chromatin remodeling	CAF-1	
+CHAF1B	epigenetic	False	True	True	Others	Chromatin remodeling	WINAC, CAF-1	
+CHAMP1	TF	True	False	False				
+CHCHD2	cofactor	False	False	True	Coiled-coil			
+CHCHD3	TF	True	False	True	Coiled-coil			
+CHD1	epigenetic	False	True	True	CHD	Chromatin remodeling		
+CHD1L	epigenetic	False	True	True	CHD	Chromatin remodeling		
+CHD2	epigenetic	False	True	False		Chromatin remodeling		
+CHD3	epigenetic	False	True	True	CHD	Chromatin remodeling	NuRD	
+CHD4	epigenetic	False	True	True	CHD	Chromatin remodeling	NuRD	
+CHD5	epigenetic	False	True	False		Chromatin remodeling		
+CHD6	epigenetic	False	True	True	CHD	Chromatin remodeling		
+CHD7	epigenetic	False	True	True	CHD	Chromatin remodeling		
+CHD8	epigenetic	False	True	True	CHD	Chromatin remodeling	CHD8, MLL2/3, MLL4/WBP7	
+CHD9	epigenetic	False	True	True	CHD	Chromatin remodeling		
+CHEK1	epigenetic	False	True	True	Others	Histone modification write		
+CHEK2	cofactor	False	False	True	Others			
+CHMP1A	cofactor	False	False	True	Others			
+CHRAC1	epigenetic	False	True	True	Other_CRF	Histone chaperone	CHRAC	
+CHTOP	epigenetic	False	True	True	Others	#		
+CHUK	epigenetic	False	True	True	Others	Histone modification write		
+CIC	TF	True	False	False				
+CIDEA	cofactor	False	False	True	Others			
+CIITA	cofactor	False	False	True	Others			
+CIR1	epigenetic	False	True	True	Other_Co-activator/repressors	Histone modification read		
+CIT	epigenetic	False	True	False		Histone modification write cofactor, Histone modification write cofactor		
+CITED1	cofactor	False	False	True	CITED			
+CITED2	cofactor	False	False	True	CITED			
+CITED4	cofactor	False	False	True	CITED			
+CLNS1A	epigenetic	False	True	False		Histone modification write cofactor	methylosome	
+CLOCK	TF	True	True	False		Histone modification write		
+CLU	cofactor	False	False	True	Others			
+CNOT1	cofactor	False	False	True	CCR4-NOT			
+CNOT10	cofactor	False	False	True	CCR4-NOT			
+CNOT11	cofactor	False	False	True	CCR4-NOT			
+CNOT2	cofactor	False	False	True	CCR4-NOT			
+CNOT3	cofactor	False	False	True	CCR4-NOT			
+CNOT6	cofactor	False	False	True	CCR4-NOT			
+CNOT6L	cofactor	False	False	True	CCR4-NOT			
+CNOT7	cofactor	False	False	True	CCR4-NOT			
+CNOT8	cofactor	False	False	True	CCR4-NOT			
+CNOT9	cofactor	False	False	True	CCR4-NOT			
+COMMD1	cofactor	False	False	True	Others			
+COPRS	cofactor	False	False	True	Others			
+COPS2	cofactor	False	False	True	Others			
+COPS5	cofactor	False	False	True	Others			
+CPEB1	TF	True	False	False				
+CPXCR1	TF	True	False	False				
+CRB2	epigenetic	False	True	False		Histone modification read		
+CREB1	TF	True	False	False				
+CREB3	TF	True	False	False				
+CREB3L1	TF	True	False	False				
+CREB3L2	TF	True	False	False				
+CREB3L3	TF	True	False	False				
+CREB3L4	TF	True	False	False				
+CREB5	TF	True	False	False				
+CREBBP	epigenetic	False	True	True	CREB	Histone modification write		
+CREBL2	TF	True	False	False				
+CREBZF	TF	True	False	False				
+CREG1	cofactor	False	False	True	Others			
+CREM	TF	True	False	False				
+CRK	cofactor	False	False	True	Others			
+CRTC1	cofactor	False	False	True	CREB			
+CRTC2	cofactor	False	False	True	CREB			
+CRX	TF	True	False	False				
+CRY1	cofactor	False	False	True	Others			
+CRYM	cofactor	False	False	True	Others			
+CSNK2A1	epigenetic	False	True	True	Casein	Histone modification	RING2-FBRS	
+CSNK2A2	cofactor	False	False	True	Casein			
+CSRNP1	TF	True	False	False				
+CSRNP2	TF	True	False	False				
+CSRNP3	TF	True	False	False				
+CSRP2BP	epigenetic	False	True	False		Histone modification write	ATAC	
+CSRP3	cofactor	False	False	True	Others			
+CTBP1	epigenetic	False	True	True	Others	Chromatin remodeling	LSD-CoREST	
+CTBP2	epigenetic	False	True	True	Others	Histone modification write cofactor		
+CTCF	TF	True	True	False		Chromatin remodeling, TF		
+CTCFL	TF	True	True	False		Chromatin remodeling		
+CTDP1	cofactor	False	False	True	Others			
+CTDSP1	cofactor	False	False	True	Others			
+CTH	cofactor	False	False	True	Others			
+CTNNB1	cofactor	False	False	True	Casein			
+CTNNBIP1	cofactor	False	False	True	Casein			
+CTNND1	cofactor	False	False	True	Casein			
+CTNND2	cofactor	False	False	True	Casein			
+CTR9	epigenetic	False	True	True	Others	Histone modification cofactor		
+CUL1	epigenetic	False	True	False		Chromatin remodeling cofactor		
+CUL2	epigenetic	False	True	False		Chromatin remodeling cofactor		
+CUL3	epigenetic	False	True	False		Histone modification write		
+CUL4A	epigenetic	False	True	False		Histone modification write		
+CUL4B	epigenetic	False	True	False		Histone modification write		
+CUL5	epigenetic	False	True	False		DNA modification cofactor		
+CUX1	TF	True	False	False				
+CUX2	TF	True	False	False				
+CXXC1	TF	True	True	True	Others	Chromatin remodeling, TF	COMPASS	
+CXXC4	TF	True	False	False				
+CXXC5	TF	True	False	True	Others			
+DAB2	cofactor	False	False	True	Others			
+DACH1	TF	True	False	False				
+DACH2	TF	True	False	False				
+DACT1	cofactor	False	False	True	Others			
+DAPK3	epigenetic	False	True	True	Others	Histone modification write		
+DAXX	epigenetic	False	True	True	Other_CRF	#		
+DBP	TF	True	False	False				
+DBX1	TF	True	False	False				
+DBX2	TF	True	False	False				
+DCAF1	cofactor	False	False	True	Others			
+DCAF6	cofactor	False	False	True	Others			
+DCC	cofactor	False	False	True	Others			
+DDB1	epigenetic	False	True	False		Histone modification write		
+DDB2	epigenetic	False	True	False		Histone modification write cofactor		
+DDIT3	TF	True	False	False				
+DDX1	cofactor	False	False	True	RNA helicase			
+DDX17	epigenetic	False	True	True	RNA helicase	RNA modification		
+DDX20	cofactor	False	False	True	RNA helicase			
+DDX21	epigenetic	False	True	False		RNA modification	B-WICH	
+DDX39B	cofactor	False	False	True	RNA helicase			
+DDX5	epigenetic	False	True	True	RNA helicase	RNA modification		
+DDX50	epigenetic	False	True	False		RNA modification		
+DDX54	cofactor	False	False	True	RNA helicase			
+DEAF1	TF	True	False	False				
+DEK	epigenetic	False	True	True	Other_CRF	Chromatin remodeling	B-WICH	
+DEPDC1	cofactor	False	False	True	Others			
+DGKQ	cofactor	False	False	True	Others			
+DHX33	cofactor	False	False	True	RNA helicase			
+DHX36	cofactor	False	False	True	RNA helicase			
+DHX9	epigenetic	False	True	True	RNA helicase	RNA modification		
+DLX1	TF	True	False	False				
+DLX2	TF	True	False	False				
+DLX3	TF	True	False	False				
+DLX4	TF	True	False	False				
+DLX5	TF	True	False	False				
+DLX6	TF	True	False	False				
+DMAP1	epigenetic	False	True	True	DNA_methylase	Chromatin remodeling	NuA4, NuA4-related complex, SRCAP	
+DMBX1	TF	True	False	False				
+DMRT1	TF	True	False	False				
+DMRT2	TF	True	False	False				
+DMRT3	TF	True	False	False				
+DMRTA1	TF	True	False	False				
+DMRTA2	TF	True	False	False				
+DMRTB1	TF	True	False	False				
+DMRTC2	TF	True	False	False				
+DMTF1	TF	True	False	False				
+DNAJA3	cofactor	False	False	True	Others			
+DNAJB1	cofactor	False	False	True	Others			
+DNAJC1	epigenetic	False	True	False		Histone modification write cofactor, Histone modification erase cofactor		
+DNAJC2	epigenetic	False	True	False		Histone modification read		
+DND1	epigenetic	False	True	False		RNA modification		
+DNMT1	TF	True	True	True	DNA_methylase	DNA modification		
+DNMT3A	epigenetic	False	True	False		DNA modification		
+DNMT3B	epigenetic	False	True	True	DNA_methylase	DNA modification		
+DNMT3L	epigenetic	False	True	False		Histone modification read		
+DNTTIP1	TF	True	False	False				
+DNTTIP2	epigenetic	False	True	True	Others	Chromatin remodeling		
+DOT1L	TF	True	True	True	Others	Histone modification write		
+DPF1	TF	True	True	True	DPF	Chromatin remodeling cofactor	nBAF, SWI/SNF BRM-BRG1	
+DPF2	epigenetic	False	True	True	DPF	Chromatin remodeling	SWI/SNF BRM-BRG1	
+DPF3	TF	True	True	True	DPF	Chromatin remodeling	BAF, nBAF, SWI/SNF BRM-BRG1	
+DPPA2	cofactor	False	False	True	Others			
+DPPA3	epigenetic	False	True	False		Histone modification read		
+DPPA4	cofactor	False	False	True	Others			
+DPRX	TF	True	False	False				
+DPY30	epigenetic	False	True	True	Others	Histone modification write cofactor	COMPASS, Menin-associated_HMT, MLL-HCF, CHD8, MLL2/3, COMPASS-like MLL1,2, MLL4/WBP7, COMPASS-like MLL3,4	
+DR1	TF	True	True	True	Others	Histone chaperone	ATAC	
+DRAP1	TF	True	False	True	Others			
+DRGX	TF	True	False	False				
+DSCAM	cofactor	False	False	True	Others			
+DTX1	cofactor	False	False	True	Others			
+DTX3L	epigenetic	False	True	False		Histone modification write		
+DUSP26	cofactor	False	False	True	Others			
+DUX1	TF	True	False	False				
+DUX3	TF	True	False	False				
+DUX4	TF	True	False	False				
+DUXA	TF	True	False	False				
+DVL2	cofactor	False	False	True	Others			
+DVL3	cofactor	False	False	True	Others			
+DYRK1B	cofactor	False	False	True	Others			
+DZIP1	TF	True	False	False				
+DZIP3	epigenetic	False	True	False		Histone modification write		
+E2F1	TF	True	False	False				
+E2F2	TF	True	False	False				
+E2F3	TF	True	False	False				
+E2F4	TF	True	False	False				
+E2F5	TF	True	False	False				
+E2F6	TF	True	True	False		TF	RING2-L3MBTL2, CHD8, MLL2/3, MLL4/WBP7	
+E2F7	TF	True	False	False				
+E2F8	TF	True	False	False				
+E4F1	TF	True	False	False				
+EAF1	cofactor	False	False	True	Others			
+EAF2	cofactor	False	False	True	Others			
+EAPP	cofactor	False	False	True	Others			
+EBF1	TF	True	False	False				
+EBF2	TF	True	False	False				
+EBF3	TF	True	False	False				
+EBF4	TF	True	False	False				
+ECD	cofactor	False	False	True	Others			
+EDF1	cofactor	False	False	True	Others			
+EDRF1	cofactor	False	False	True	Others			
+EEA1	TF	True	False	False				
+EED	epigenetic	False	True	True	Others	Polycomb group (PcG) protein	PRC2	
+EEF1AKMT3	epigenetic	False	True	False		Protein modification		
+EEF1AKMT4	epigenetic	False	True	False		Protein modification		
+EEF1AKNMT	epigenetic	False	True	False		Protein modification		
+EFCAB6	cofactor	False	False	True	Others			
+EGFR	cofactor	False	False	True	Others			
+EGLN1	cofactor	False	False	True	Others			
+EGLN2	cofactor	False	False	True	Others			
+EGR1	TF	True	False	False				
+EGR2	TF	True	False	False				
+EGR3	TF	True	False	False				
+EGR4	TF	True	False	False				
+EHF	TF	True	False	False				
+EHMT1	epigenetic	False	True	True	Histone lysine methyltransferase	Histone modification write		
+EHMT2	epigenetic	False	True	True	Histone lysine methyltransferase	Histone modification write		
+EID1	epigenetic	False	True	True	EID	Histone modification write cofactor		
+EID2	epigenetic	False	True	True	EID	Histone modification write cofactor		
+EID2B	epigenetic	False	True	False		Histone modification erase cofactor		
+EID3	cofactor	False	False	True	EID			
+EIF4A3	epigenetic	False	True	False		RNA modification		
+ELANE	cofactor	False	False	True	Others			
+ELF1	TF	True	False	False				
+ELF2	TF	True	False	False				
+ELF3	TF	True	False	False				
+ELF4	TF	True	False	False				
+ELF5	TF	True	False	False				
+ELK1	TF	True	False	False				
+ELK3	TF	True	False	False				
+ELK4	TF	True	False	False				
+ELL	cofactor	False	False	True	GTF			
+ELL2	cofactor	False	False	True	GTF			
+ELL3	cofactor	False	False	True	GTF			
+ELOB	cofactor	False	False	True	Others			
+ELOC	cofactor	False	False	True	Others			
+ELOF1	cofactor	False	False	True	GTF			
+ELP1	cofactor	False	False	True	ELP			
+ELP2	epigenetic	False	True	True	ELP	Histone modification write cofactor	Pol2 elongator	
+ELP3	epigenetic	False	True	True	ELP	Histone modification write	Pol2 elongator	
+ELP4	epigenetic	False	True	True	ELP	Histone modification write cofactor	Pol2 elongator	
+ELP5	epigenetic	False	True	False		Histone modification write cofactor	Pol2 elongator	
+ELP6	epigenetic	False	True	False		Histone modification write cofactor	Pol2 elongator	
+EMSY	cofactor	False	False	True	Others			
+EMX1	TF	True	False	False				
+EMX2	TF	True	False	False				
+EN1	TF	True	False	False				
+EN2	TF	True	False	False				
+ENG	cofactor	False	False	True	Others			
+ENO1	cofactor	False	False	True	Others			
+ENY2	epigenetic	False	True	True	Others	Histone modification erase cofactor	SAGA	
+EOMES	TF	True	False	False				
+EP300	epigenetic	False	True	True	Others	Histone modification write		
+EP400	epigenetic	False	True	True	Others	Chromatin remodeling, Histone modification write	SWR, NuA4, NuA4-related complex	
+EPAS1	TF	True	False	False				
+EPC1	epigenetic	False	True	True	Others	Polycomb group (PcG) protein	NuA4, Piccolo_NuA4, NuA4-related complex	
+EPC2	epigenetic	False	True	True	Others	Chromatin remodeling		
+ERBB2	cofactor	False	False	True	Erbb2			
+ERBB4	epigenetic	False	True	True	Erbb2	Histone modification cofactor		
+ERBIN	cofactor	False	False	True	Erbb2			
+ERCC2	cofactor	False	False	True	Others			
+ERCC3	cofactor	False	False	True	Others			
+ERCC6	epigenetic	False	True	False		Chromatin remodeling	B-WICH	
+ERF	TF	True	False	False				
+ERG	TF	True	False	False				
+ERN1	cofactor	False	False	True	Others			
+ESF1	cofactor	False	False	True	Others			
+ESR1	TF	True	False	False				
+ESR2	TF	True	False	False				
+ESRRA	TF	True	False	False				
+ESRRB	TF	True	False	False				
+ESRRG	TF	True	False	False				
+ESX1	TF	True	False	False				
+ETS1	TF	True	False	False				
+ETS2	TF	True	False	False				
+ETV1	TF	True	False	False				
+ETV2	TF	True	False	False				
+ETV3	TF	True	False	False				
+ETV3L	TF	True	False	False				
+ETV4	TF	True	False	False				
+ETV5	TF	True	False	False				
+ETV6	TF	True	False	False				
+ETV7	TF	True	False	False				
+EVX1	TF	True	False	False				
+EVX2	TF	True	False	False				
+EWSR1	cofactor	False	False	True	Others			
+EXOSC1	epigenetic	False	True	False		Scaffold protein, RNA modification	RNA exosome	
+EXOSC2	epigenetic	False	True	False		Scaffold protein, RNA modification	RNA exosome	
+EXOSC3	epigenetic	False	True	False		Scaffold protein, RNA modification	RNA exosome	
+EXOSC4	epigenetic	False	True	False		Scaffold protein, RNA modification	RNA exosome	
+EXOSC5	epigenetic	False	True	False		Scaffold protein, RNA modification	RNA exosome	
+EXOSC6	epigenetic	False	True	False		Scaffold protein, RNA modification	RNA exosome	
+EXOSC7	epigenetic	False	True	False		Scaffold protein, RNA modification	RNA exosome	
+EXOSC8	epigenetic	False	True	False		Scaffold protein, RNA modification	RNA exosome	
+EXOSC9	epigenetic	False	True	False		Scaffold protein, RNA modification	RNA exosome	
+EYA1	epigenetic	False	True	True	EYA	Histone modification erase		
+EYA2	epigenetic	False	True	True	EYA	Histone modification erase		
+EYA3	epigenetic	False	True	True	EYA	Histone modification erase		
+EYA4	epigenetic	False	True	True	EYA	Histone modification erase		
+EZH1	epigenetic	False	True	True	Others	Histone modification write, Polycomb group (PcG) protein	PRC2	
+EZH2	epigenetic	False	True	True	Others	Histone modification write, Polycomb group (PcG) protein	PRC2	
+EZR	cofactor	False	False	True	Others			
+FAM170A	TF	True	False	False				
+FAM175A	epigenetic	False	True	False		Scaffold protein	BRCA1-A	
+FAM175B	epigenetic	False	True	False		Histone modification erase cofactor	BRISC	
+FAM200B	TF	True	False	False				
+FAM83G	cofactor	False	False	True	FAM			
+FBL	epigenetic	False	True	False		Histone modification write		
+FBP1	cofactor	False	False	True	Others			
+FBRS	epigenetic	False	True	False		Histone modification	RING2-FBRS	
+FBRSL1	epigenetic	False	True	False		Histone modification	RING2-FBRS	
+FBXL19	TF	True	False	False				
+FBXW11	cofactor	False	False	True	Others			
+FBXW7	cofactor	False	False	True	Others			
+FERD3L	TF	True	False	False				
+FEV	TF	True	False	False				
+FEZF1	TF	True	False	False				
+FEZF2	TF	True	False	False				
+FGF1	cofactor	False	False	True	FGF			
+FGF2	cofactor	False	False	True	FGF			
+FGFR1	cofactor	False	False	True	FGF			
+FGFR2	cofactor	False	False	True	FGF			
+FHIT	cofactor	False	False	True	Others			
+FHL2	cofactor	False	False	True	FHL			
+FHL3	cofactor	False	False	True	FHL			
+FHL5	cofactor	False	False	True	FHL			
+FHOD1	cofactor	False	False	True	Others			
+FIGLA	TF	True	False	False				
+FIZ1	TF	True	False	False				
+FLI1	TF	True	False	False				
+FLII	cofactor	False	False	True	Others			
+FLNA	cofactor	False	False	True	Others			
+FLYWCH1	TF	True	False	False				
+FOS	TF	True	False	False				
+FOSB	TF	True	False	False				
+FOSL1	TF	True	False	False				
+FOSL2	TF	True	False	False				
+FOXA1	TF	True	True	False		Chromatin remodeling, TF		
+FOXA2	TF	True	False	False				
+FOXA3	TF	True	False	False				
+FOXB1	TF	True	False	False				
+FOXB2	TF	True	False	False				
+FOXC1	TF	True	False	False				
+FOXC2	TF	True	False	False				
+FOXD1	TF	True	False	False				
+FOXD2	TF	True	False	False				
+FOXD3	TF	True	False	False				
+FOXD4	TF	True	False	False				
+FOXD4L1	TF	True	False	False				
+FOXD4L3	TF	True	False	False				
+FOXD4L4	TF	True	False	False				
+FOXD4L5	TF	True	False	False				
+FOXD4L6	TF	True	False	False				
+FOXE1	TF	True	False	False				
+FOXE3	TF	True	False	False				
+FOXF1	TF	True	False	False				
+FOXF2	TF	True	False	False				
+FOXG1	TF	True	False	False				
+FOXH1	TF	True	False	False				
+FOXI1	TF	True	False	False				
+FOXI2	TF	True	False	False				
+FOXI3	TF	True	False	False				
+FOXJ1	TF	True	False	False				
+FOXJ2	TF	True	False	False				
+FOXJ3	TF	True	False	False				
+FOXK1	TF	True	False	False				
+FOXK2	TF	True	False	False				
+FOXL1	TF	True	False	False				
+FOXL2	TF	True	False	False				
+FOXM1	TF	True	False	False				
+FOXN1	TF	True	False	False				
+FOXN2	TF	True	False	False				
+FOXN3	TF	True	False	False				
+FOXN4	TF	True	False	False				
+FOXO1	TF	True	True	False		TF		
+FOXO3	TF	True	False	False				
+FOXO4	TF	True	False	False				
+FOXO6	TF	True	False	False				
+FOXP1	TF	True	True	False		TF		
+FOXP2	TF	True	True	False		TF		
+FOXP3	TF	True	True	False		TF		
+FOXP4	TF	True	True	False		TF		
+FOXQ1	TF	True	False	False				
+FOXR1	TF	True	False	False				
+FOXR2	TF	True	False	False				
+FOXS1	TF	True	False	False				
+FRK	cofactor	False	False	True	Others			
+FTO	epigenetic	False	True	False		RNA modification		
+FUS	cofactor	False	False	True	Others			
+GABPA	TF	True	False	False				
+GADD45A	epigenetic	False	True	False		Chromatin remodeling		
+GADD45B	epigenetic	False	True	False		Chromatin remodeling		
+GADD45G	epigenetic	False	True	False		Chromatin remodeling		
+GATA1	TF	True	False	False				
+GATA2	TF	True	False	False				
+GATA3	TF	True	False	False				
+GATA4	TF	True	False	False				
+GATA5	TF	True	False	False				
+GATA6	TF	True	False	False				
+GATAD1	epigenetic	False	True	False		Histone modification read		
+GATAD2A	TF	True	True	False		Histone modification read	NuRD	
+GATAD2B	TF	True	True	False		Histone modification read	NuRD	
+GBX1	TF	True	False	False				
+GBX2	TF	True	False	False				
+GCM1	TF	True	False	False				
+GCM2	TF	True	False	False				
+GFI1	TF	True	True	False		Chromatin remodeling		
+GFI1B	TF	True	True	False		Histone modification cofactor		
+GLI1	TF	True	False	False				
+GLI2	TF	True	False	False				
+GLI3	TF	True	False	False				
+GLI4	TF	True	False	False				
+GLIS1	TF	True	False	False				
+GLIS2	TF	True	False	False				
+GLIS3	TF	True	False	False				
+GLMP	TF	True	False	False				
+GLYR1	TF	True	True	False		Histone modification read		
+GMEB1	TF	True	False	False				
+GMEB2	TF	True	False	False				
+GMNN	cofactor	False	False	True	Others			
+GNL3	cofactor	False	False	True	Others			
+GPBP1	TF	True	False	False				
+GPBP1L1	TF	True	False	False				
+GPS2	cofactor	False	False	True	Others			
+GRHL1	TF	True	False	False				
+GRHL2	TF	True	False	False				
+GRHL3	TF	True	False	False				
+GRHPR	cofactor	False	False	True	Others			
+GRIP1	cofactor	False	False	True	Others			
+GSC	TF	True	False	False				
+GSC2	TF	True	False	False				
+GSE1	epigenetic	False	True	False		Histone modification erase	BHC, LSD-CoREST	
+GSG2	epigenetic	False	True	False		Histone modification write		
+GSK3B	cofactor	False	False	True	Others			
+GSX1	TF	True	False	False				
+GSX2	TF	True	False	False				
+GTF2A1	cofactor	False	False	True	GTF			
+GTF2A1L	cofactor	False	False	True	GTF			
+GTF2A2	cofactor	False	False	True	GTF			
+GTF2B	TF	True	False	True	GTF			
+GTF2E1	cofactor	False	False	True	GTF			
+GTF2F1	cofactor	False	False	True	GTF			
+GTF2H1	cofactor	False	False	True	GTF			
+GTF2H2	cofactor	False	False	True	GTF			
+GTF2H2C	cofactor	False	False	True	GTF			
+GTF2H3	cofactor	False	False	True	GTF			
+GTF2H4	cofactor	False	False	True	GTF			
+GTF2H5	cofactor	False	False	True	GTF			
+GTF2I	TF	True	True	False		TF	BHC	
+GTF2IRD1	TF	True	False	False				
+GTF2IRD2	TF	True	False	False				
+GTF2IRD2B	TF	True	False	False				
+GTF3A	TF	True	False	False				
+GTF3C4	epigenetic	False	True	False		Histone modification write		
+GZF1	TF	True	False	False				
+H1-2	cofactor	False	False	True	Histone cluster 1 H1			
+H1-3	cofactor	False	False	True	Histone cluster 1 H1			
+H1-4	cofactor	False	False	True	Histone cluster 1 H1			
+H1-5	cofactor	False	False	True	Histone cluster 1 H1			
+H2AZ1	cofactor	False	False	True	Others			
+HABP4	cofactor	False	False	True	Others			
+HAND1	TF	True	False	False				
+HAND2	TF	True	False	False				
+HAT1	epigenetic	False	True	True	Others	Histone modification write		
+HBP1	TF	True	False	False				
+HCFC1	epigenetic	False	True	True	Others	Chromatin remodeling	NSL, COMPASS, MLL-HCF, CHD8, MLL2/3, COMPASS-like MLL1,2, MLL4/WBP7	
+HCFC2	epigenetic	False	True	True	Others	Histone modification write cofactor, Histone modification write cofactor	MLL-HCF, CHD8, MLL2/3, MLL4/WBP7	
+HCK	cofactor	False	False	True	Others			
+HCLS1	cofactor	False	False	True	Others			
+HDAC1	epigenetic	False	True	True	Histone deacetylase	Histone modification erase	SWI/SNF_Brm, NuRD, BHC, MeCP1, mSin3A, core HDAC, mSin3A-like complex, RING2-L3MBTL2, CREST-BRG1, LSD-CoREST	
+HDAC10	epigenetic	False	True	True	Histone deacetylase	Histone modification erase		
+HDAC11	epigenetic	False	True	True	Histone deacetylase	Histone modification erase		
+HDAC2	epigenetic	False	True	True	Histone deacetylase	Histone modification erase	SWI/SNF_Brg1(I), SWI/SNF_Brg1(II), SWI/SNF_Brm, NuRD, BHC, MeCP1, mSin3A, core HDAC, mSin3A-like complex, RING2-L3MBTL2, LSD-CoREST	
+HDAC3	epigenetic	False	True	True	Histone deacetylase	Histone modification erase		
+HDAC4	epigenetic	False	True	True	Histone deacetylase	Histone modification erase		
+HDAC5	epigenetic	False	True	True	Histone deacetylase	Histone modification erase		
+HDAC6	epigenetic	False	True	True	Histone deacetylase	Histone modification erase		
+HDAC7	epigenetic	False	True	True	Histone deacetylase	Histone modification erase		
+HDAC8	epigenetic	False	True	True	Histone deacetylase	Histone modification erase		
+HDAC9	epigenetic	False	True	True	Histone deacetylase	Histone modification erase		
+HDGF	epigenetic	False	True	True	Others	Chromatin remodeling, TF		
+HDGFL2	epigenetic	False	True	False		Histone modification read		
+HDX	TF	True	False	False				
+HEATR1	cofactor	False	False	True	Others			
+HELLS	epigenetic	False	True	True	Others	Chromatin remodeling		
+HELT	TF	True	False	False				
+HELZ2	cofactor	False	False	True	Others			
+HES1	TF	True	False	False				
+HES2	TF	True	False	False				
+HES3	TF	True	False	False				
+HES4	TF	True	False	False				
+HES5	TF	True	False	False				
+HES6	TF	True	False	False				
+HES7	TF	True	False	False				
+HESX1	TF	True	False	False				
+HEXIM1	cofactor	False	False	True	Others			
+HEXIM2	cofactor	False	False	True	Others			
+HEY1	TF	True	False	False				
+HEY2	TF	True	False	False				
+HEYL	TF	True	False	False				
+HHEX	TF	True	False	False				
+HIC1	TF	True	False	False				
+HIC2	TF	True	False	False				
+HIF1A	TF	True	False	False				
+HIF1AN	epigenetic	False	True	True	Others	Histone modification erase cofactor		
+HIF3A	TF	True	False	False				
+HINFP	TF	True	True	False		Histone modification read, TF		
+HINT1	cofactor	False	False	True	Others			
+HIPK1	cofactor	False	False	True	HIPK			
+HIPK2	cofactor	False	False	True	HIPK			
+HIPK3	cofactor	False	False	True	HIPK			
+HIRA	epigenetic	False	True	True	Others	Histone modification read		
+HIRIP3	epigenetic	False	True	False		Histone modification read		
+HIVEP1	TF	True	False	False				
+HIVEP2	TF	True	False	False				
+HIVEP3	TF	True	False	False				
+HJURP	epigenetic	False	True	False		Histone chaperone		
+HKR1	TF	True	False	False				
+HLCS	epigenetic	False	True	False		Histone modification write		
+HLF	TF	True	False	False				
+HLTF	epigenetic	False	True	True	Others	Chromatin remodeling cofactor		
+HLX	TF	True	False	False				
+HMBOX1	TF	True	False	False				
+HMG20A	TF	True	True	False		Chromatin remodeling cofactor	LSD-CoREST	
+HMG20B	TF	True	True	False		Chromatin remodeling	BHC, LSD-CoREST	
+HMGA1	TF	True	False	False				
+HMGA2	TF	True	False	False				
+HMGB1	epigenetic	False	True	False		Chromatin remodeling		
+HMGN1	epigenetic	False	True	False		Chromatin remodeling		
+HMGN2	epigenetic	False	True	False		Chromatin remodeling		
+HMGN3	TF	True	True	False		Chromatin remodeling		
+HMGN4	epigenetic	False	True	False		Chromatin remodeling		
+HMGN5	epigenetic	False	True	False		Chromatin remodeling		
+HMOX1	cofactor	False	False	True	Others			
+HMX1	TF	True	False	False				
+HMX2	TF	True	False	False				
+HMX3	TF	True	False	False				
+HNF1A	TF	True	False	False				
+HNF1B	TF	True	False	False				
+HNF4A	TF	True	False	False				
+HNF4G	TF	True	False	False				
+HNRNPC	cofactor	False	False	True	HNRNP			
+HNRNPD	cofactor	False	False	True	HNRNP			
+HNRNPK	cofactor	False	False	True	HNRNP			
+HNRNPU	epigenetic	False	True	True	HNRNP	RNA modification		
+HNRPL	epigenetic	False	True	False		RNA modification		
+HNRPM	epigenetic	False	True	False		RNA modification		
+HOMEZ	TF	True	False	False				
+HOXA1	TF	True	False	False				
+HOXA10	TF	True	False	False				
+HOXA11	TF	True	False	False				
+HOXA13	TF	True	False	False				
+HOXA2	TF	True	False	False				
+HOXA3	TF	True	False	False				
+HOXA4	TF	True	False	False				
+HOXA5	TF	True	False	False				
+HOXA6	TF	True	False	False				
+HOXA7	TF	True	False	False				
+HOXA9	TF	True	False	False				
+HOXB1	TF	True	False	False				
+HOXB13	TF	True	False	False				
+HOXB2	TF	True	False	False				
+HOXB3	TF	True	False	False				
+HOXB4	TF	True	False	False				
+HOXB5	TF	True	False	False				
+HOXB6	TF	True	False	False				
+HOXB7	TF	True	False	False				
+HOXB8	TF	True	False	False				
+HOXB9	TF	True	False	False				
+HOXC10	TF	True	False	False				
+HOXC11	TF	True	False	False				
+HOXC12	TF	True	False	False				
+HOXC13	TF	True	False	False				
+HOXC4	TF	True	False	False				
+HOXC5	TF	True	False	False				
+HOXC6	TF	True	False	False				
+HOXC8	TF	True	False	False				
+HOXC9	TF	True	False	False				
+HOXD1	TF	True	False	False				
+HOXD10	TF	True	False	False				
+HOXD11	TF	True	False	False				
+HOXD12	TF	True	False	False				
+HOXD13	TF	True	False	False				
+HOXD3	TF	True	False	False				
+HOXD4	TF	True	False	False				
+HOXD8	TF	True	False	False				
+HOXD9	TF	True	False	False				
+HP1BP3	epigenetic	False	True	False		Chromatin remodeling		
+HR	epigenetic	False	True	True	Lysine methyltransferase	Histone modification erase		
+HSBP1	cofactor	False	False	True	Heat shock protein			
+HSBP1L1	cofactor	False	False	True	Heat shock protein			
+HSF1	TF	True	False	False				
+HSF2	TF	True	False	False				
+HSF4	TF	True	False	False				
+HSF5	TF	True	False	False				
+HSFX1	TF	True	False	False				
+HSFX2	TF	True	False	False				
+HSFX3	epigenetic	False	True	False		#		
+HSFY1	TF	True	False	False				
+HSFY2	TF	True	False	False				
+HSPA1A	epigenetic	False	True	True	Heat shock protein	Histone modification write cofactor, Histone modification write cofactor; Histone modification write cofactor	CHD8, MLL2/3, MLL4/WBP7; #	
+HSPA1B	epigenetic	False	True	True	Heat shock protein	Histone modification write cofactor, Histone modification write cofactor; Histone modification write cofactor	CHD8, MLL2/3, MLL4/WBP7; #	
+HSPA8	cofactor	False	False	True	Heat shock protein			
+HTATIP2	cofactor	False	False	True	Others			
+HTATSF1	cofactor	False	False	True	Others			
+HUWE1	epigenetic	False	True	False		Histone modification write		
+HYAL2	cofactor	False	False	True	Others			
+ICE1	cofactor	False	False	True	Others			
+ICE2	cofactor	False	False	True	GTF			
+IKBKAP	epigenetic	False	True	False		Scaffold protein	Pol2 elongator	
+IKBKB	cofactor	False	False	True	Others			
+IKBKG	cofactor	False	False	True	Others			
+IKZF1	TF	True	True	False		Chromatin remodeling, TF		
+IKZF2	TF	True	False	False				
+IKZF3	TF	True	True	False		TF		
+IKZF4	TF	True	False	False				
+IKZF5	TF	True	False	False				
+ILF2	cofactor	False	False	True	Others			
+ILK	cofactor	False	False	True	Others			
+ING1	epigenetic	False	True	True	ING	Histone modification read		
+ING2	epigenetic	False	True	False		Histone modification read	mSin3A-like complex	
+ING3	epigenetic	False	True	True	ING	Chromatin remodeling, Histone modification write cofactor	SWR, NuA4, Piccolo_NuA4	
+ING4	epigenetic	False	True	True	ING	Histone modification read	HBO1	
+ING5	epigenetic	False	True	True	ING	Histone modification read	HBO1, MOZ/MORF	
+INO80	epigenetic	False	True	True	INO80 complex	Chromatin remodeling	Ino80	
+INO80B	epigenetic	False	True	True	INO80 complex	Chromatin remodeling cofactor	Ino80	
+INO80C	epigenetic	False	True	True	INO80 complex	Chromatin remodeling cofactor	Ino80, CHD8, MLL2/3, MLL4/WBP7	
+INO80D	epigenetic	False	True	True	INO80 complex	Chromatin remodeling cofactor	Ino80	
+INO80E	epigenetic	False	True	True	INO80 complex	Chromatin remodeling cofactor		
+INSM1	TF	True	False	False				
+INSM2	TF	True	False	False				
+INSR	cofactor	False	False	True	Others			
+IRF1	TF	True	False	False				
+IRF2	TF	True	False	False				
+IRF2BPL	cofactor	False	False	True	Others			
+IRF3	TF	True	False	False				
+IRF4	TF	True	False	False				
+IRF5	TF	True	False	False				
+IRF6	TF	True	False	False				
+IRF7	TF	True	False	False				
+IRF8	TF	True	False	False				
+IRF9	TF	True	False	False				
+IRX1	TF	True	False	False				
+IRX2	TF	True	False	False				
+IRX3	TF	True	False	False				
+IRX4	TF	True	False	False				
+IRX5	TF	True	False	False				
+IRX6	TF	True	False	False				
+ISL1	TF	True	False	False				
+ISL2	TF	True	False	False				
+ISX	TF	True	False	False				
+ITCH	cofactor	False	False	True	Others			
+ITGB3BP	cofactor	False	False	True	Others			
+JADE1	epigenetic	False	True	True	Others	Histone modification write	HBO1	
+JADE2	epigenetic	False	True	False		Histone modification write	HBO1	
+JADE3	epigenetic	False	True	False		Histone modification write	HBO1	
+JAK2	epigenetic	False	True	True	Others	Histone modification write		
+JARID2	epigenetic	False	True	False		Histone modification write cofactor	PRC2	
+JAZF1	TF	True	False	False				
+JDP2	TF	True	True	False		Chromatin remodeling, Histone modification erase cofactor		
+JMJD1C	epigenetic	False	True	True	Other_CRF	Histone modification erase		
+JMJD6	epigenetic	False	True	True	Others	Histone modification erase		
+JMY	cofactor	False	False	True	Others			
+JRK	TF	True	False	False				
+JRKL	TF	True	False	False				
+JUN	TF	True	False	False				
+JUNB	TF	True	False	False				
+JUND	TF	True	False	False				
+JUP	cofactor	False	False	True	Others			
+KANK1	cofactor	False	False	True	Others			
+KANSL1	epigenetic	False	True	False		Histone modification write cofactor, Histone modification write cofactor	NSL, CHD8, MLL2/3, MLL4/WBP7	
+KANSL2	epigenetic	False	True	False		Histone modification write cofactor	NSL	
+KANSL3	epigenetic	False	True	False		Histone modification write cofactor	NSL	
+KAT2A	epigenetic	False	True	True	Lysine acetyltransferase	Histone modification write	TFTC-HAT, SAGA, ATAC, STAGA	
+KAT2B	epigenetic	False	True	True	Lysine acetyltransferase	Histone modification write		
+KAT5	epigenetic	False	True	True	Lysine acetyltransferase	Histone modification write	SWR, NuA4, Piccolo_NuA4	
+KAT6A	epigenetic	False	True	True	Lysine acetyltransferase	Histone modification write	MOZ/MORF	
+KAT6B	epigenetic	False	True	True	Lysine acetyltransferase	Histone modification write	MOZ/MORF	
+KAT7	TF	True	True	False		Histone modification write	HBO1	
+KAT8	epigenetic	False	True	True	Lysine acetyltransferase	Histone modification write	NSL, CHD8, MLL2/3, COMPASS-like MLL1,2, MLL4/WBP7	
+KCMF1	TF	True	False	False				
+KCNIP3	TF	True	False	True	Others			
+KCTD1	cofactor	False	False	True	Others			
+KDM1A	epigenetic	False	True	True	Lysine demethylase	Histone modification erase	NuRD, BHC, SCL	
+KDM1B	epigenetic	False	True	True	Lysine demethylase	Histone modification erase		
+KDM2A	TF	True	True	True	Lysine demethylase	Histone modification erase		
+KDM2B	TF	True	True	True	Lysine demethylase	Histone modification erase	BCOR	
+KDM3A	epigenetic	False	True	True	Lysine demethylase	Histone modification erase		
+KDM3B	epigenetic	False	True	True	Lysine demethylase	Histone modification erase		
+KDM4A	epigenetic	False	True	True	Lysine demethylase	Histone modification erase		
+KDM4B	epigenetic	False	True	True	Lysine demethylase	Histone modification erase		
+KDM4C	epigenetic	False	True	True	Lysine demethylase	Histone modification erase		
+KDM4D	epigenetic	False	True	True	Lysine demethylase	Histone modification erase		
+KDM4E	epigenetic	False	True	True	Lysine demethylase	Histone modification erase		
+KDM5A	epigenetic	False	True	True	Lysine demethylase	Histone modification erase		
+KDM5B	TF	True	True	True	Lysine demethylase	Histone modification erase		
+KDM5C	epigenetic	False	True	True	Lysine demethylase	Histone modification erase		
+KDM5D	epigenetic	False	True	True	Lysine demethylase	Histone modification erase		
+KDM6A	epigenetic	False	True	True	Lysine demethylase	Histone modification erase	CHD8, MLL2/3, MLL4/WBP7, COMPASS-like MLL3,4	
+KDM6B	epigenetic	False	True	True	Lysine demethylase	Histone modification erase		
+KDM7A	epigenetic	False	True	True	Lysine demethylase	Histone modification erase		
+KDM8	epigenetic	False	True	True	Lysine demethylase	Histone modification erase		
+KEAP1	epigenetic	False	True	False		Chromatin remodeling		
+KHDRBS1	epigenetic	False	True	False		RNA modification		
+KIN	TF	True	False	False				
+KLF1	TF	True	False	False				
+KLF10	TF	True	False	False				
+KLF11	TF	True	False	False				
+KLF12	TF	True	False	False				
+KLF13	TF	True	False	False				
+KLF14	TF	True	False	False				
+KLF15	TF	True	False	False				
+KLF16	TF	True	False	False				
+KLF17	TF	True	False	False				
+KLF18	epigenetic	False	True	False		TF		
+KLF2	TF	True	False	False				
+KLF3	TF	True	False	False				
+KLF4	TF	True	False	False				
+KLF5	TF	True	False	False				
+KLF6	TF	True	False	False				
+KLF7	TF	True	False	False				
+KLF8	TF	True	False	False				
+KLF9	TF	True	False	False				
+KMT2A	TF	True	True	True	Lysine methyltransferase	Histone modification write	MLL-HCF, CHD8, COMPASS-like MLL1,2	
+KMT2B	TF	True	True	True	Lysine methyltransferase	Histone modification write	Menin-associated_HMT, MLL2/3, COMPASS-like MLL3,4	
+KMT2C	epigenetic	False	True	False		Histone modification write	MLL2/3, COMPASS-like MLL3,4	
+KMT2D	epigenetic	False	True	True	Lysine methyltransferase	Histone modification write	COMPASS-like MLL1,2, MLL4/WBP7, COMPASS-like MLL3,4	
+KMT2E	epigenetic	False	True	True	Lysine methyltransferase	Histone modification write		
+KMT5A	cofactor	False	False	True	Lysine methyltransferase			
+KMT5B	cofactor	False	False	True	Lysine methyltransferase			
+KMT5C	cofactor	False	False	True	Lysine methyltransferase			
+L3MBTL1	TF	True	True	False		Histone modification read	L3MBTL1	
+L3MBTL2	epigenetic	False	True	True	Others	Histone modification read	RING2-L3MBTL2	
+L3MBTL3	TF	True	True	False		Histone modification read		
+L3MBTL4	TF	True	True	False		Histone modification read		
+LANCL2	cofactor	False	False	True	Others			
+LAS1L	epigenetic	False	True	False		Histone modification write cofactor, Histone modification write cofactor	CHD8, MLL2/3, MLL4/WBP7	
+LBH	cofactor	False	False	True	Others			
+LBR	epigenetic	False	True	False		#		
+LBX1	TF	True	False	False				
+LBX2	TF	True	False	False				
+LCOR	TF	True	False	False				
+LCORL	TF	True	False	False				
+LDB1	cofactor	False	False	True	LIM			
+LDB2	cofactor	False	False	True	LIM			
+LEF1	TF	True	False	False				
+LEO1	epigenetic	False	True	True	Others	Histone modification write cofactor		
+LEUTX	TF	True	False	False				
+LGALS12	cofactor	False	False	True	Others			
+LGALS9	cofactor	False	False	True	Others			
+LHX1	TF	True	False	False				
+LHX2	TF	True	False	False				
+LHX3	TF	True	False	False				
+LHX4	TF	True	False	False				
+LHX5	TF	True	False	False				
+LHX6	TF	True	False	False				
+LHX8	TF	True	False	False				
+LHX9	TF	True	False	False				
+LIMD1	cofactor	False	False	True	LIM			
+LIN28A	TF	True	False	False				
+LIN28B	TF	True	False	False				
+LIN54	TF	True	False	True	Others			
+LIN9	cofactor	False	False	True	Others			
+LMCD1	cofactor	False	False	True	LIM			
+LMO1	cofactor	False	False	True	LIM			
+LMO2	cofactor	False	False	True	LIM			
+LMO3	cofactor	False	False	True	LIM			cofactor added by hand (missing from AnimalTFDB 4)
+LMO4	cofactor	False	False	True	LIM			cofactor added by hand (missing from AnimalTFDB 4)
+LMX1A	TF	True	False	False				
+LMX1B	TF	True	False	False				
+LOXL2	cofactor	False	False	True	Others			
+LOXL3	cofactor	False	False	True	Others			
+LPIN1	cofactor	False	False	True	LPIN			
+LPIN2	cofactor	False	False	True	LPIN			
+LPIN3	cofactor	False	False	True	LPIN			
+LPXN	cofactor	False	False	True	Others			
+LRIF1	cofactor	False	False	True	Others			
+LRPPRC	cofactor	False	False	True	Others			
+LRRK2	cofactor	False	False	True	Other_CRF			
+LRWD1	epigenetic	False	True	False		Chromatin remodeling		
+LTF	TF	True	False	False				
+LYL1	TF	True	False	False				
+LZTS1	cofactor	False	False	True	Others			
+MACROH2A2	cofactor	False	False	True	Others			
+MAD2L2	cofactor	False	False	True	Others			
+MAF	TF	True	False	False				
+MAFA	TF	True	False	False				
+MAFB	TF	True	False	False				
+MAFF	TF	True	False	False				
+MAFG	TF	True	False	False				
+MAFK	TF	True	False	False				
+MAGEA1	cofactor	False	False	True	MAGE			
+MAGEA2	cofactor	False	False	True	MAGE			
+MAGEA2B	cofactor	False	False	True	MAGE			
+MAGED1	cofactor	False	False	True	MAGE			
+MAGOH	epigenetic	False	True	False		RNA modification		
+MAK	cofactor	False	False	True	Others			
+MALT1	cofactor	False	False	True	Others			
+MAML1	cofactor	False	False	True	MAML			
+MAML2	cofactor	False	False	True	MAML			
+MAML3	cofactor	False	False	True	MAML			
+MAP3K7	epigenetic	False	True	False		Histone modification write		
+MAPKAPK3	epigenetic	False	True	False		Chromatin remodeling		
+MASTL	epigenetic	False	True	False		Histone modification write		
+MAX	TF	True	True	False		Histone modification write cofactor, TF	CHD8, MLL2/3, MLL4/WBP7	
+MAZ	TF	True	True	False		Chromatin remodeling		
+MBD1	TF	True	True	False		Histone modification write cofactor, TF		
+MBD2	TF	True	True	False		Histone modification write cofactor, Histone modification erase cofactor, TF	NuRD, MeCP1	
+MBD3	TF	True	True	False		Histone modification erase cofactor	NuRD	
+MBD3L1	cofactor	False	False	True	MBD			
+MBD3L2	cofactor	False	False	True	MBD			
+MBD4	TF	True	True	False		DNA modification		
+MBD5	epigenetic	False	True	False		Chromatin remodeling		
+MBD6	TF	True	True	False		Chromatin remodeling		
+MBIP	epigenetic	False	True	False		Histone modification write cofactor	ATAC	
+MBNL1	epigenetic	False	True	False		RNA modification		
+MBNL2	TF	True	False	False				
+MBNL3	epigenetic	False	True	False		RNA modification		
+MBTD1	epigenetic	False	True	True	Others	Polycomb group (PcG) protein		
+MCIDAS	cofactor	False	False	True	Others			
+MCRS1	epigenetic	False	True	True	Others	Histone modification write	Ino80, NSL, CHD8, MLL2/3, MLL4/WBP7	
+MDC1	epigenetic	False	True	False		Histone modification read		
+MDFI	cofactor	False	False	True	Others			
+MDM2	cofactor	False	False	True	Others			
+MDM4	cofactor	False	False	True	Others			
+MEAF6	epigenetic	False	True	True	Others	Histone modification write cofactor	HBO1, NuA4, MOZ/MORF	
+MECOM	TF	True	False	False				
+MECP2	TF	True	True	False		Histone modification write cofactor, Histone modification write cofactor, TF		
+MED1	cofactor	False	False	True	Mediator complex			
+MED10	cofactor	False	False	True	Mediator complex			
+MED11	cofactor	False	False	True	Mediator complex			
+MED12	cofactor	False	False	True	Mediator complex			
+MED12L	cofactor	False	False	True	Mediator complex			
+MED13	cofactor	False	False	True	Mediator complex			
+MED13L	cofactor	False	False	True	Mediator complex			
+MED14	cofactor	False	False	True	Mediator complex			
+MED15	cofactor	False	False	True	Mediator complex			
+MED16	cofactor	False	False	True	Mediator complex			
+MED17	cofactor	False	False	True	Mediator complex			
+MED18	cofactor	False	False	True	Mediator complex			
+MED19	cofactor	False	False	True	Mediator complex			
+MED20	cofactor	False	False	True	Mediator complex			
+MED21	cofactor	False	False	True	Mediator complex			
+MED22	cofactor	False	False	True	Mediator complex			
+MED23	cofactor	False	False	True	Mediator complex			
+MED24	cofactor	False	False	True	Mediator complex			
+MED25	cofactor	False	False	True	Mediator complex			
+MED26	cofactor	False	False	True	Mediator complex			
+MED27	cofactor	False	False	True	Mediator complex			
+MED28	cofactor	False	False	True	Mediator complex			
+MED29	cofactor	False	False	True	Mediator complex			
+MED30	cofactor	False	False	True	Mediator complex			
+MED31	cofactor	False	False	True	Mediator complex			
+MED4	cofactor	False	False	True	Mediator complex			
+MED6	cofactor	False	False	True	Mediator complex			
+MED7	cofactor	False	False	True	Mediator complex			
+MED8	cofactor	False	False	True	Mediator complex			
+MED9	cofactor	False	False	True	Mediator complex			
+MEF2A	TF	True	False	False				
+MEF2B	TF	True	False	False				
+MEF2C	TF	True	False	False				
+MEF2D	TF	True	False	False				
+MEIS1	TF	True	False	False				
+MEIS2	TF	True	False	False				
+MEIS3	TF	True	False	False				
+MEN1	epigenetic	False	True	True	Others	Histone modification write cofactor	Menin-associated_HMT, MLL-HCF, CHD8, MLL2/3, COMPASS-like MLL1,2, MLL4/WBP7	
+MEOX1	TF	True	False	False				
+MEOX2	TF	True	False	False				
+MESP1	TF	True	False	False				
+MESP2	TF	True	False	False				
+METTL11B	epigenetic	False	True	False		Histone modification writer		
+METTL14	epigenetic	False	True	False		RNA modification	WMM	
+METTL16	epigenetic	False	True	False		RNA modification		
+METTL21A	epigenetic	False	True	False		Protein modification		
+METTL3	epigenetic	False	True	False		RNA modification	WMM	
+METTL4	epigenetic	False	True	False		RNA modification, DNA modification		
+MGA	TF	True	True	False		Histone modification write cofactor, TF	RING2-L3MBTL2, CHD8, MLL2/3, MLL4/WBP7	
+MGEA5	epigenetic	False	True	False		Histone modification write		
+MIER2	cofactor	False	False	True	MIER			
+MINA	epigenetic	False	True	False		Histone modification erase		
+MIS18A	epigenetic	False	True	False		Chromatin remodeling	Mis18	
+MIS18BP1	epigenetic	False	True	False		Chromatin remodeling	Mis18	
+MITF	TF	True	False	False				
+MIXL1	TF	True	False	False				
+MKX	TF	True	False	False				
+MLLT1	epigenetic	False	True	True	GTF	Chromatin remodeling cofactor	SWI/SNF-like_EPAFa, SWI/SNF-like EPAFB	
+MLLT10	epigenetic	False	True	False		Histone modification write cofactor		
+MLLT3	cofactor	False	False	True	GTF			
+MLLT6	epigenetic	False	True	True	Others	Histone modification write cofactor		
+MLX	TF	True	False	False				
+MLXIP	TF	True	False	False				
+MLXIPL	TF	True	False	False				
+MMS19	cofactor	False	False	True	Others			
+MNAT1	cofactor	False	False	True	Others			
+MNDA	cofactor	False	False	True	Others			
+MNT	TF	True	False	False				
+MNX1	TF	True	False	False				
+MORF4L1	epigenetic	False	True	True	Other_CRF	Histone modification read	NuA4	
+MORF4L2	epigenetic	False	True	True	Other_CRF	Histone modification erase cofactor	NuA4	
+MOV10	epigenetic	False	True	False		#		
+MPHOSPH8	epigenetic	False	True	True	Others	Histone modification read		
+MPND	epigenetic	False	True	False		Histone modification erase		
+MRGBP	epigenetic	False	True	True	Others	Histone modification write cofactor	NuA4	
+MRTFA	cofactor	False	False	True	Others			
+MRTFB	cofactor	False	False	True	Others			
+MSANTD1	TF	True	False	False				
+MSANTD3	TF	True	False	False				
+MSANTD4	TF	True	False	False				
+MSC	TF	True	False	False				
+MSGN1	TF	True	False	False				
+MSH6	epigenetic	False	True	False		Histone modification read		
+MSL1	epigenetic	False	True	False		Histone modification write		
+MSL2	epigenetic	False	True	False		Histone modification write		
+MSL3	epigenetic	False	True	True	Others	Histone modification read		
+MST1	epigenetic	False	True	False		Histone modification		
+MSX1	TF	True	False	False				
+MSX2	TF	True	False	False				
+MTA1	epigenetic	False	True	False		Chromatin remodeling cofactor	NuRD	
+MTA2	epigenetic	False	True	False		Histone modification erase cofactor	NuRD	
+MTA3	epigenetic	False	True	False		Chromatin remodeling cofactor	NuRD	
+MTDH	cofactor	False	False	True	Others			
+MTERF1	TF	True	False	False				
+MTERF2	TF	True	False	False				
+MTERF3	TF	True	False	False				
+MTERF4	TF	True	False	False				
+MTF1	TF	True	False	False				
+MTF2	TF	True	True	True	Others	Polycomb group (PcG) protein	PRC2	
+MTOR	cofactor	False	False	True	Others			
+MTPN	cofactor	False	False	True	Others			
+MUC1	cofactor	False	False	True	Others			
+MUM1	epigenetic	False	True	False		Histone modification read		
+MXD1	TF	True	False	False				
+MXD3	TF	True	False	False				
+MXD4	TF	True	False	False				
+MXI1	TF	True	False	False				
+MYB	TF	True	False	False				
+MYBBP1A	epigenetic	False	True	True	MYB	Chromatin remodeling cofactor	B-WICH	
+MYBL1	TF	True	False	False				
+MYBL2	TF	True	False	False				
+MYC	TF	True	False	False				
+MYCBP	cofactor	False	False	True	MYC			
+MYCBP2	cofactor	False	False	True	MYC			
+MYCL	TF	True	False	False				
+MYCN	TF	True	False	False				
+MYF5	TF	True	False	False				
+MYF6	TF	True	False	False				
+MYNN	TF	True	False	False				
+MYO1C	epigenetic	False	True	False		Chromatin remodeling cofactor	B-WICH	
+MYO6	cofactor	False	False	True	Others			
+MYOCD	cofactor	False	False	True	Others			
+MYOD1	TF	True	False	False				
+MYOG	TF	True	False	False				
+MYPOP	TF	True	False	False				
+MYRF	TF	True	False	False				
+MYRFL	TF	True	False	False				
+MYSM1	TF	True	True	False		Histone modification erase		
+MYT1	TF	True	False	False				
+MYT1L	TF	True	False	False				
+MZF1	TF	True	False	False				
+N4BP2L2	cofactor	False	False	True	Others			
+NAA15	cofactor	False	False	True	Others			
+NAA60	epigenetic	False	True	False		Histone modification write		
+NAB1	cofactor	False	False	True	Others			
+NAB2	cofactor	False	False	True	Others			
+NACA	cofactor	False	False	True	Others			
+NACA2	cofactor	False	False	True	Others			
+NACC2	TF	True	False	False				
+NAIF1	TF	True	False	False				
+NANOG	TF	True	False	False				
+NANOGNB	TF	True	False	False				
+NANOGP8	TF	True	False	False				
+NAP1L1	epigenetic	False	True	False		Histone chaperone		
+NAP1L2	epigenetic	False	True	False		Histone modification cofactor		
+NAP1L4	epigenetic	False	True	False		Histone modification cofactor		
+NASP	epigenetic	False	True	False		Chromatin remodeling		
+NAT10	epigenetic	False	True	False		Histone modification write; RNA modification		
+NBN	epigenetic	False	True	False		Chromatin remodeling		
+NCK1	cofactor	False	False	True	Others			
+NCL	epigenetic	False	True	True	Others	Histone chaperone		
+NCOA1	TF	True	True	False		Histone modification write		
+NCOA2	TF	True	True	True	Nuclear receptor coactivator	Chromatin remodeling cofactor		
+NCOA3	TF	True	True	True	Nuclear receptor coactivator	Histone modification write		
+NCOA4	cofactor	False	False	True	Nuclear receptor coactivator			
+NCOA6	epigenetic	False	True	True	Nuclear receptor coactivator	Histone modification write cofactor	CHD8, MLL2/3, COMPASS-like MLL3,4	
+NCOA7	cofactor	False	False	True	Nuclear receptor coactivator			
+NCOR1	epigenetic	False	True	False		Histone modification erase cofactor		
+NCOR2	epigenetic	False	True	False		Histone modification erase cofactor		
+NDUFA13	cofactor	False	False	True	Others			
+NEDD8	cofactor	False	False	True	Others			
+NEK6	epigenetic	False	True	False		Histone modification write		
+NEK9	epigenetic	False	True	False		Histone modification write		
+NELFA	cofactor	False	False	True	GTF			
+NELFB	cofactor	False	False	True	GTF			
+NELFCD	cofactor	False	False	True	GTF			
+NELFE	cofactor	False	False	True	GTF			
+NEUROD1	TF	True	False	False				
+NEUROD2	TF	True	False	False				
+NEUROD4	TF	True	False	False				
+NEUROD6	TF	True	False	False				
+NEUROG1	TF	True	False	False				
+NEUROG2	TF	True	False	False				
+NEUROG3	TF	True	False	False				
+NFAT5	TF	True	False	False				
+NFATC1	TF	True	False	False				
+NFATC2	TF	True	False	False				
+NFATC2IP	cofactor	False	False	True	Nuclear coactivator			
+NFATC3	TF	True	False	False				
+NFATC4	TF	True	False	False				
+NFE2	TF	True	False	False				
+NFE2L1	TF	True	False	False				
+NFE2L2	TF	True	False	False				
+NFE2L3	TF	True	False	False				
+NFE4	TF	True	False	False				
+NFIA	TF	True	False	False				
+NFIB	TF	True	False	False				
+NFIC	TF	True	False	False				
+NFIL3	TF	True	False	False				
+NFIX	TF	True	False	False				
+NFKB1	TF	True	False	False				
+NFKB2	TF	True	False	False				
+NFKBIA	cofactor	False	False	True	NFKB associated			
+NFKBIB	cofactor	False	False	True	NFKB associated			
+NFKBID	cofactor	False	False	True	NFKB associated			
+NFKBIZ	cofactor	False	False	True	NFKB associated			
+NFRKB	epigenetic	False	True	False		Chromatin remodeling cofactor, TF	Ino80	
+NFX1	TF	True	False	False				
+NFXL1	TF	True	False	False				
+NFYA	TF	True	False	False				
+NFYB	TF	True	True	False		Chromatin remodeling, TF		
+NFYC	TF	True	True	False		Histone modification		
+NHLH1	TF	True	False	False				
+NHLH2	TF	True	False	False				
+NIBAN2	cofactor	False	False	True	FAM			
+NIF3L1	cofactor	False	False	True	Others			
+NIPBL	epigenetic	False	True	True	Others	Histone modification erase cofactor		
+NKAP	cofactor	False	False	True	NFKB associated			
+NKRF	TF	True	False	False				
+NKX1-1	TF	True	False	False				
+NKX1-2	TF	True	False	False				
+NKX2-1	TF	True	False	False				
+NKX2-2	TF	True	False	False				
+NKX2-3	TF	True	False	False				
+NKX2-4	TF	True	False	False				
+NKX2-5	TF	True	False	False				
+NKX2-6	TF	True	False	False				
+NKX2-8	TF	True	False	False				
+NKX3-1	TF	True	False	False				
+NKX3-2	TF	True	False	False				
+NKX6-1	TF	True	False	False				
+NKX6-2	TF	True	False	False				
+NKX6-3	TF	True	False	False				
+NLK	cofactor	False	False	True	Others			
+NLRP12	cofactor	False	False	True	Others			
+NLRP3	cofactor	False	False	True	Others			
+NME2	TF	True	False	False				
+NMI	cofactor	False	False	True	Others			
+NOBOX	TF	True	False	False				
+NOC2L	epigenetic	False	True	True	Others	Chromatin remodeling, TF		
+NOD2	cofactor	False	False	True	Others			
+NOL11	cofactor	False	False	True	Nuclear coactivator			
+NONO	cofactor	False	False	True	Others			
+NOTCH1	cofactor	False	False	True	Notch			
+NOTCH2	cofactor	False	False	True	Notch			
+NOTCH3	cofactor	False	False	True	Notch			
+NOTCH4	cofactor	False	False	True	Notch			
+NOTO	TF	True	False	False				
+NPAS1	TF	True	False	False				
+NPAS2	TF	True	True	False		Chromatin remodeling, TF		
+NPAS3	TF	True	False	False				
+NPAS4	TF	True	False	False				
+NPAT	cofactor	False	False	True	Nuclear coactivator			
+NPM1	epigenetic	False	True	True	Nucleoplasmin	Histone chaperone		
+NPM2	epigenetic	False	True	True	Nucleoplasmin	Histone chaperone		
+NPM3	cofactor	False	False	True	Nucleoplasmin			
+NR0B1	TF	True	False	False				
+NR1D1	TF	True	False	False				
+NR1D2	TF	True	False	False				
+NR1H2	TF	True	False	False				
+NR1H3	TF	True	False	False				
+NR1H4	TF	True	False	False				
+NR1I2	TF	True	False	False				
+NR1I3	TF	True	False	False				
+NR2C1	TF	True	False	False				
+NR2C2	TF	True	False	False				
+NR2E1	TF	True	False	False				
+NR2E3	TF	True	False	False				
+NR2F1	TF	True	False	False				
+NR2F2	TF	True	False	False				
+NR2F6	TF	True	False	False				
+NR3C1	TF	True	False	False				
+NR3C2	TF	True	False	False				
+NR4A1	TF	True	False	False				
+NR4A2	TF	True	False	False				
+NR4A3	TF	True	False	False				
+NR5A1	TF	True	False	False				
+NR5A2	TF	True	False	False				
+NR6A1	TF	True	False	False				
+NRBF2	cofactor	False	False	True	Nuclear receptor coactivator			
+NRF1	TF	True	False	False				
+NRG1	cofactor	False	False	True	Others			
+NRIP1	cofactor	False	False	True	Nuclear receptor coactivator			
+NRIP2	cofactor	False	False	True	Nuclear coactivator			
+NRL	TF	True	False	False				
+NSD1	epigenetic	False	True	True	Nuclear receptor coactivator	Histone modification write		
+NSD3	cofactor	False	False	True	Nuclear receptor coactivator			
+NSL1	epigenetic	False	True	False		Histone modification write cofactor		
+NSRP1	epigenetic	False	True	False		RNA modification		
+NSUN2	epigenetic	False	True	False		RNA modification		
+NSUN6	epigenetic	False	True	False		RNA modification		
+NTMT1	epigenetic	False	True	False		Histone modification writer		
+NUDT5	cofactor	False	False	True	Other_CRF			
+NUP62	cofactor	False	False	True	Others			
+NUP98	epigenetic	False	True	True	Others	RNA modification		
+OGT	epigenetic	False	True	True	Others	Histone modification write	NSL	
+OIP5	epigenetic	False	True	False		Chromatin remodeling	Mis18	
+OLIG1	TF	True	False	False				
+OLIG2	TF	True	False	False				
+OLIG3	TF	True	False	False				
+ONECUT1	TF	True	False	False				
+ONECUT2	TF	True	False	False				
+ONECUT3	TF	True	False	False				
+ORC2	cofactor	False	False	True	Others			
+OSR1	TF	True	False	False				
+OSR2	TF	True	False	False				
+OTP	TF	True	False	False				
+OTX1	TF	True	False	False				
+OTX2	TF	True	False	False				
+OVOL1	TF	True	False	False				
+OVOL2	TF	True	False	False				
+OVOL3	TF	True	False	False				
+PA2G4	TF	True	False	True	Others			
+PABPC1L	cofactor	False	False	True	Other_CRF			
+PADI1	epigenetic	False	True	False		Histone modification		
+PADI2	epigenetic	False	True	True	Other_CRF	Histone modification		
+PADI3	epigenetic	False	True	False		Histone modification		
+PADI4	epigenetic	False	True	True	Others	Histone modification		
+PAF1	epigenetic	False	True	True	Others	Histone modification write cofactor		
+PAGR1	epigenetic	False	True	True	Others	Histone modification write cofactor, Histone modification write cofactor	CHD8, MLL2/3, MLL4/WBP7, COMPASS-like MLL3,4	
+PAK2	epigenetic	False	True	False		Histone modification write		
+PAK6	cofactor	False	False	True	Others			
+PARG	epigenetic	False	True	False		Chromatin remodeling		
+PARK7	cofactor	False	False	True	Others			
+PARP1	epigenetic	False	True	False		Chromatin remodeling		
+PARP10	cofactor	False	False	True	PARP			
+PARP14	cofactor	False	False	True	PARP			
+PARP15	cofactor	False	False	True	PARP			
+PARP2	epigenetic	False	True	False		Chromatin remodeling cofactor		
+PARP3	epigenetic	False	True	False		Polycomb group (PcG) protein		
+PARP9	cofactor	False	False	True	PARP			
+PATZ1	TF	True	False	False				
+PAWR	cofactor	False	False	True	Others			
+PAX1	TF	True	False	False				
+PAX2	TF	True	False	False				
+PAX3	TF	True	False	False				
+PAX4	TF	True	False	False				
+PAX5	TF	True	False	False				
+PAX6	TF	True	False	False				
+PAX7	TF	True	False	False				
+PAX8	TF	True	False	False				
+PAX9	TF	True	False	False				
+PAXIP1	epigenetic	False	True	True	Others	Histone modification write cofactor	CHD8, MLL2/3, MLL4/WBP7, COMPASS-like MLL3,4	
+PBK	epigenetic	False	True	False		Histone modification write		
+PBRM1	epigenetic	False	True	False		Histone modification read	PBAF, SWI/SNF BRM-BRG1	
+PBX1	TF	True	False	False				
+PBX2	TF	True	False	False				
+PBX3	TF	True	False	False				
+PBX4	TF	True	False	False				
+PBXIP1	cofactor	False	False	True	Others			
+PCBD1	cofactor	False	False	True	Others			
+PCBD2	cofactor	False	False	True	Others			
+PCGF1	epigenetic	False	True	True	PCGF	Polycomb group (PcG) protein	PRC1, BCOR	
+PCGF2	TF	True	True	True	PCGF	Polycomb group (PcG) protein	PRC1	
+PCGF3	epigenetic	False	True	True	PCGF	Polycomb group (PcG) protein	PRC1, RING2-FBRS	
+PCGF5	epigenetic	False	True	True	PCGF	Polycomb group (PcG) protein	PRC1, RING2-FBRS	
+PCGF6	TF	True	True	True	PCGF	Polycomb group (PcG) protein	PRC1, RING2-L3MBTL2	
+PCNA	epigenetic	False	True	False		Chromatin remodeling		
+PDCD4	cofactor	False	False	True	Others			
+PDLIM1	cofactor	False	False	True	Others			
+PDP1	epigenetic	False	True	False		Histone modification read		
+PDX1	TF	True	False	False				
+PEG3	TF	True	False	False				
+PELI1	cofactor	False	False	True	Others			
+PELP1	epigenetic	False	True	True	Others	Histone modification read, Histone modification write cofactor	CHD8, MLL2/3, MLL4/WBP7	
+PER2	cofactor	False	False	True	Others			
+PEX14	cofactor	False	False	True	Others			
+PEX2	cofactor	False	False	True	Others			
+PFDN5	cofactor	False	False	True	Others			
+PGR	TF	True	False	False				
+PHC1	epigenetic	False	True	False		Polycomb group (PcG) protein	PRC1	
+PHC2	epigenetic	False	True	False		Polycomb group (PcG) protein	PRC1	
+PHC3	epigenetic	False	True	False		Polycomb group (PcG) protein	PRC1	
+PHF1	TF	True	True	True	PHF	Polycomb group (PcG) protein	PRC2	
+PHF10	epigenetic	False	True	True	PHF	Chromatin remodeling	npBAF, SWI/SNF BRM-BRG1	
+PHF12	epigenetic	False	True	True	PHF	Histone modification erase cofactor		
+PHF13	epigenetic	False	True	False		Histone modification read		
+PHF14	epigenetic	False	True	False		Histone modification read		
+PHF19	epigenetic	False	True	True	PHF	Chromatin remodeling, Histone modification write cofactor	PRC2	
+PHF19 	TF	True	False	False				
+PHF2	epigenetic	False	True	True	PHF	Histone modification erase		
+PHF20	TF	True	True	True	PHF	Histone modification write	NSL, CHD8, MLL2/3, MLL4/WBP7	
+PHF20L1	epigenetic	False	True	False		Histone modification read		
+PHF21A	TF	True	True	True	PHF	Histone modification erase cofactor	BHC, LSD-CoREST	
+PHF21B	cofactor	False	False	True	PHF			
+PHF5A	cofactor	False	False	True	PHF			
+PHF8	epigenetic	False	True	True	PHF	Histone modification erase		
+PHIP	epigenetic	False	True	True	Others	Histone modification read		
+PHOX2A	TF	True	False	False				
+PHOX2B	TF	True	False	False				
+PICALM	cofactor	False	False	True	Others			
+PID1	cofactor	False	False	True	Others			
+PIDD1	cofactor	False	False	True	Others			
+PIH1D1	cofactor	False	False	True	Other_CRF			
+PIK3R1	cofactor	False	False	True	Others			
+PIK3R2	cofactor	False	False	True	Others			
+PIM1	cofactor	False	False	True	Others			
+PIN1	TF	True	False	True	Others			
+PINK1	cofactor	False	False	True	Others			
+PIR	cofactor	False	False	True	Others			
+PITX1	TF	True	False	False				
+PITX2	TF	True	False	False				
+PITX3	TF	True	False	False				
+PIWIL4	epigenetic	False	True	False		Chromatin remodeling, Histone modification erase cofactor		
+PKM	epigenetic	False	True	False		Histone modification write cofactor		
+PKN1	epigenetic	False	True	False		Histone modification write		
+PKNOX1	TF	True	False	False				
+PKNOX2	TF	True	False	False				
+PLAG1	TF	True	False	False				
+PLAGL1	TF	True	False	False				
+PLAGL2	TF	True	False	False				
+PLK1	cofactor	False	False	True	Others			
+PLK3	cofactor	False	False	True	Others			
+PLRG1	cofactor	False	False	True	Others			
+PLSCR1	TF	True	False	False				
+PMF1	cofactor	False	False	True	Others			
+PMF1-BGLAP	cofactor	False	False	True	Others			
+PML	cofactor	False	False	True	Others			
+PNRC1	cofactor	False	False	True	Others			
+PNRC2	cofactor	False	False	True	Others			
+POGK	TF	True	False	False				
+POGZ	epigenetic	False	True	False		Histone modification read		
+POLE3	epigenetic	False	True	False		Histone chaperone	CHRAC	
+POLR2A	cofactor	False	False	True	POLR			
+POLR3C	cofactor	False	False	True	POLR			
+POLR3F	cofactor	False	False	True	POLR			
+POU1F1	TF	True	False	False				
+POU2AF1	TF	True	False	True	Others			
+POU2F1	TF	True	False	False				
+POU2F2	TF	True	False	False				
+POU2F3	TF	True	False	False				
+POU3F1	TF	True	False	False				
+POU3F2	TF	True	False	False				
+POU3F3	TF	True	False	False				
+POU3F4	TF	True	False	False				
+POU4F1	TF	True	False	False				
+POU4F2	TF	True	False	False				
+POU4F3	TF	True	False	False				
+POU5F1	TF	True	False	False				
+POU5F1B	TF	True	False	False				
+POU5F2	TF	True	False	False				
+POU6F1	TF	True	False	False				
+POU6F2	TF	True	False	False				
+PPARA	TF	True	False	False				
+PPARD	TF	True	False	False				
+PPARG	TF	True	False	False				
+PPARGC1A	epigenetic	False	True	True	Others	Histone modification cofactor		
+PPARGC1B	cofactor	False	False	True	Others			
+PPHLN1	cofactor	False	False	True	Others			
+PPID	cofactor	False	False	True	Others			
+PPIE	cofactor	False	False	True	Others			
+PPM1G	epigenetic	False	True	False		Chromatin remodeling		
+PPP2CA	epigenetic	False	True	False		Histone modification write		
+PPP4C	epigenetic	False	True	False		Histone modification erase	PPP4C-PPP4R2-PPP4R3A	
+PPP4R2	epigenetic	False	True	False		Histone modification cofactor	PPP4C-PPP4R2-PPP4R3A	
+PPRC1	cofactor	False	False	True	Others			
+PQBP1	epigenetic	False	True	True	Others	RNA modification		
+PRAME	cofactor	False	False	True	Others			
+PRDM1	TF	True	True	False		Histone modification write cofactor		
+PRDM10	TF	True	False	False				
+PRDM11	epigenetic	False	True	False		Histone modification write		
+PRDM12	TF	True	True	False		Histone modification write cofactor		
+PRDM13	TF	True	True	False		Histone modification write		
+PRDM14	TF	True	True	False		DNA modification		
+PRDM15	TF	True	False	False				
+PRDM16	TF	True	True	False		Histone modification write cofactor, TF		
+PRDM2	TF	True	True	False		Histone modification write		
+PRDM4	TF	True	True	False		Histone modification write		
+PRDM5	TF	True	True	False		Histone modification write		
+PRDM6	TF	True	True	False		Histone modification write		
+PRDM7	epigenetic	False	True	True	Others	Histone modification write		
+PRDM8	TF	True	True	False		Histone modification write		
+PRDM9	TF	True	True	False		Histone modification write		
+PRDX5	cofactor	False	False	True	Others			
+PREB	TF	True	False	False				
+PRKAA1	epigenetic	False	True	False		Histone modification write		
+PRKAA2	epigenetic	False	True	False		Histone modification write		
+PRKAB1	epigenetic	False	True	False		Histone modification write cofactor		
+PRKAB2	epigenetic	False	True	False		Histone modification write cofactor		
+PRKAG1	epigenetic	False	True	False		Histone modification write cofactor		
+PRKAG2	epigenetic	False	True	False		Histone modification write cofactor		
+PRKAG3	epigenetic	False	True	False		Histone modification write cofactor		
+PRKCA	epigenetic	False	True	False		Histone modification write cofactor		
+PRKCB	epigenetic	False	True	False		Histone modification write		
+PRKCD	epigenetic	False	True	False		Histone modification		
+PRKDC	epigenetic	False	True	False		Histone modification write		
+PRMT1	epigenetic	False	True	True	Arginine methyltransferase	Histone modification write		
+PRMT2	epigenetic	False	True	True	Arginine methyltransferase	Histone modification write		
+PRMT3	TF	True	False	False				
+PRMT5	epigenetic	False	True	True	Arginine methyltransferase	Histone modification write	methylosome	
+PRMT6	epigenetic	False	True	True	Arginine methyltransferase	Histone modification write		
+PRMT7	epigenetic	False	True	True	Arginine methyltransferase	Histone modification write		
+PRMT8	epigenetic	False	True	True	Arginine methyltransferase	Histone modification write		
+PRMT9	epigenetic	False	True	False		Histone modification write		
+PRNP	cofactor	False	False	True	Others			
+PROP1	TF	True	False	False				
+PROX1	TF	True	False	False				
+PROX2	TF	True	False	False				
+PRPF31	epigenetic	False	True	False		Histone modification write cofactor, Histone modification write cofactor	CHD8, MLL2/3, MLL4/WBP7	
+PRPF6	cofactor	False	False	True	Others			
+PRR12	TF	True	False	False				
+PRR14	epigenetic	False	True	False		Histone modification write		
+PRRX1	TF	True	False	False				
+PRRX2	TF	True	False	False				
+PSEN1	cofactor	False	False	True	Others			
+PSIP1	epigenetic	False	True	True	Others	Chromatin remodeling		
+PSPC1	cofactor	False	False	True	Others			
+PTBP1	epigenetic	False	True	False		RNA modification		
+PTEN	cofactor	False	False	True	Others			
+PTF1A	TF	True	False	False				
+PTTG1	cofactor	False	False	True	Others			
+PUF60	epigenetic	False	True	True	Others	RNA modification		
+PURA	TF	True	False	False				
+PURB	TF	True	False	False				
+PURG	TF	True	False	False				
+PYCARD	cofactor	False	False	True	Others			
+PYGO2	cofactor	False	False	True	Others			
+RAD21	cofactor	False	False	True	Others			
+RAD51	epigenetic	False	True	False		Histone modification erase	BRCC	
+RAD54B	epigenetic	False	True	False		Chromatin remodeling		
+RAD54L	epigenetic	False	True	False		Chromatin remodeling		
+RAD54L2	epigenetic	False	True	False		Chromatin remodeling		
+RAF1	cofactor	False	False	True	Others			
+RAG1	TF	True	True	False		Histone modification write		
+RAG2	epigenetic	False	True	False		Histone modification read		
+RAI1	epigenetic	False	True	True	Others	Chromatin remodeling		
+RALGAPA1	cofactor	False	False	True	Others			
+RALY	cofactor	False	False	True	Others			
+RAN	cofactor	False	False	True	Others			
+RAP2C	cofactor	False	False	True	Others			
+RARA	TF	True	True	False		Histone modification write cofactor, TF		
+RARB	TF	True	False	False				
+RARG	TF	True	False	False				
+RASD1	cofactor	False	False	True	Others			
+RAX	TF	True	False	False				
+RAX2	TF	True	False	False				
+RB1	epigenetic	False	True	True	Other_Co-activator/repressors	Chromatin remodeling, Histone modification write	CREST-BRG1, L3MBTL1	
+RBAK	TF	True	False	False				
+RBBP4	epigenetic	False	True	True	RBBP	Histone chaperone	NuRF, SWI/SNF_Brg1(I), SWI/SNF_Brg1(II), SWI/SNF_Brm, NuRD, mSin3A, core HDAC, mSin3A-like complex, PRC2, CAF-1	
+RBBP5	epigenetic	False	True	True	RBBP	Histone modification write cofactor	COMPASS, Menin-associated_HMT, MLL-HCF, CHD8, MLL2/3, COMPASS-like MLL1,2, MLL4/WBP7, COMPASS-like MLL3,4	
+RBBP7	epigenetic	False	True	True	RBBP	Histone chaperone	NuRF, NuRD, mSin3A, core HDAC, mSin3A-like complex, PRC2	
+RBBP8	cofactor	False	False	True	RBBP			
+RBCK1	TF	True	False	False				
+RBFOX1	epigenetic	False	True	False		RNA modification		
+RBFOX2	cofactor	False	False	True	Others			
+RBL1	cofactor	False	False	True	Other_Co-activator/repressors			
+RBL2	cofactor	False	False	True	Other_Co-activator/repressors			
+RBM11	epigenetic	False	True	False		RNA modification		
+RBM14	cofactor	False	False	True	RNA binding protein			
+RBM15	epigenetic	False	True	True	RNA binding protein	RNA modification	WMM	
+RBM15B	epigenetic	False	True	True	RNA binding protein	RNA modification	WMM	
+RBM17	epigenetic	False	True	False		RNA modification		
+RBM24	epigenetic	False	True	False		RNA modification		
+RBM25	epigenetic	False	True	False		RNA modification		
+RBM39	cofactor	False	False	True	RNA binding protein			
+RBM4	epigenetic	False	True	False		RNA modification		
+RBM5	epigenetic	False	True	False		RNA modification		
+RBM7	epigenetic	False	True	False		RNA modification		
+RBM8A	epigenetic	False	True	False		RNA modification		
+RBMX	cofactor	False	False	True	RNA binding protein			
+RBMY1A1	epigenetic	False	True	False		RNA modification		
+RBPJ	TF	True	False	False				
+RBPJL	TF	True	False	False				
+RBPMS	cofactor	False	False	True	RNA binding protein			
+RBSN	TF	True	False	False				
+RBX1	epigenetic	False	True	True	Others	Histone modification write cofactor		
+RCC1	epigenetic	False	True	False		Chromatin remodeling		
+RCOR1	epigenetic	False	True	False		Histone modification erase cofactor, Histone modification erase cofactor	BHC, SCL, LSD-CoREST	
+RCOR3	epigenetic	False	True	False		Histone modification erase cofactor	LSD-CoREST	
+RECQL5	cofactor	False	False	True	Others			
+REL	TF	True	False	False				
+RELA	TF	True	False	False				
+RELB	TF	True	False	False				
+REPIN1	TF	True	False	False				
+REST	TF	True	True	False		Histone modification erase cofactor, TF		
+REXO4	TF	True	False	True	Others			
+RFOX1	epigenetic	False	True	False		RNA modification		
+RFX1	TF	True	False	False				
+RFX2	TF	True	False	False				
+RFX3	TF	True	False	False				
+RFX4	TF	True	False	False				
+RFX5	TF	True	False	False				
+RFX6	TF	True	False	False				
+RFX7	TF	True	False	False				
+RFX8	TF	True	False	False				
+RFXAP	cofactor	False	False	True	Others			
+RGCC	cofactor	False	False	True	Others			
+RHOA	cofactor	False	False	True	Others			
+RHOXF1	TF	True	False	False				
+RHOXF2	TF	True	False	False				
+RHOXF2B	TF	True	False	False				
+RING1	epigenetic	False	True	True	Ring finger protein	Histone modification write, Polycomb group (PcG) protein	PRC1, BCOR, RING2-L3MBTL2, RING2-FBRS	
+RIPK3	cofactor	False	False	True	Others			
+RIPPLY1	cofactor	False	False	True	Others			
+RITA1	cofactor	False	False	True	Others			
+RLF	TF	True	False	False				
+RLIM	epigenetic	False	True	True	Ring finger protein	Histone modification erase cofactor		
+RMI1	epigenetic	False	True	False		DNA modification		
+RNF10	cofactor	False	False	True	Ring finger protein			
+RNF111	cofactor	False	False	True	Ring finger protein			
+RNF14	cofactor	False	False	True	Ring finger protein			
+RNF141	cofactor	False	False	True	Ring finger protein			
+RNF168	epigenetic	False	True	True	Ring finger protein	Histone modification write		
+RNF2	epigenetic	False	True	True	Ring finger protein	Histone modification write	PRC1, BCOR, RING2-L3MBTL2, RING2-FBRS, CHD8, MLL2/3, MLL4/WBP7	
+RNF20	epigenetic	False	True	True	Ring finger protein	Histone modification write		
+RNF25	cofactor	False	False	True	Ring finger protein			
+RNF4	cofactor	False	False	True	Ring finger protein			
+RNF40	epigenetic	False	True	False		Histone modification write cofactor		
+RNF6	cofactor	False	False	True	Ring finger protein			
+RNF8	epigenetic	False	True	True	Ring finger protein	Histone modification write		
+RNPS1	epigenetic	False	True	False		RNA modification		
+RORA	TF	True	False	False				
+RORB	TF	True	False	False				
+RORC	TF	True	False	False				
+RPAP2	cofactor	False	False	True	Others			
+RPRD1A	cofactor	False	False	True	Others			
+RPRD1B	cofactor	False	False	True	Others			
+RPS6KA3	epigenetic	False	True	False		Histone modification write cofactor		
+RPS6KA4	epigenetic	False	True	False		Histone modification write		
+RPS6KA5	epigenetic	False	True	False		Histone modification write		
+RPTOR	cofactor	False	False	True	Others			
+RPUSD3	epigenetic	False	True	False		RNA modification		
+RREB1	TF	True	False	False				
+RRN3	cofactor	False	False	True	Others			
+RRP8	epigenetic	False	True	False		Histone modification cofactor	eNoSc	
+RSF1	epigenetic	False	True	True	Others	Histone modification read	RSF	
+RSRC1	epigenetic	False	True	False		RNA modification		
+RTF1	cofactor	False	False	True	Others			
+RUNX1	TF	True	False	False				
+RUNX1T1	cofactor	False	False	True	Others			
+RUNX2	TF	True	False	False				
+RUNX3	TF	True	False	False				
+RUVBL1	epigenetic	False	True	True	Other_CRF	Chromatin remodeling, Histone modification write	Ino80, SWR, NuA4, NuA4-related complex, CHD8, MLL2/3, MLL4/WBP7, SRCAP	
+RUVBL2	epigenetic	False	True	True	Other_CRF	Chromatin remodeling cofactor	Ino80, SWR, NuA4, NuA4-related complex, CHD8, MLL2/3, MLL4/WBP7, SRCAP	
+RWDD3	cofactor	False	False	True	Others			
+RXRA	TF	True	False	False				
+RXRB	TF	True	False	False				
+RXRG	TF	True	False	False				
+RYBP	epigenetic	False	True	True	Others	Polycomb group (PcG) protein	BCOR, RING2-L3MBTL2, RING2-FBRS	
+S100A8	cofactor	False	False	True	Others			
+S100A9	cofactor	False	False	True	Others			
+SAFB	TF	True	True	True	Others	Chromatin remodeling		
+SAFB2	TF	True	False	True	Others			
+SALL1	TF	True	False	False				
+SALL2	TF	True	False	False				
+SALL3	TF	True	False	False				
+SALL4	TF	True	False	False				
+SAMD4B	cofactor	False	False	True	Others			
+SAP130	epigenetic	False	True	True	SAP	Histone modification erase cofactor		
+SAP18	epigenetic	False	True	True	SAP	Histone modification erase cofactor	mSin3A	
+SAP25	epigenetic	False	True	False		Histone modification erase cofactor		
+SAP30	epigenetic	False	True	True	SAP	Histone modification erase cofactor	mSin3A, mSin3A-like complex	
+SAP30BP	cofactor	False	False	True	SAP			
+SAP30L	epigenetic	False	True	True	SAP	Histone modification erase cofactor		
+SATB1	TF	True	True	False		Chromatin remodeling cofactor		
+SATB2	TF	True	True	False		Chromatin remodeling cofactor		
+SAV1	cofactor	False	False	True	Others			
+SCAI	cofactor	False	False	True	Others			
+SCAND1	cofactor	False	False	True	Others			
+SCMH1	TF	True	True	True	Others	Polycomb group (PcG) protein	PRC1	
+SCML2	epigenetic	False	True	False		Polycomb group (PcG) protein	PRC1	
+SCML4	TF	True	True	False		Polycomb group (PcG) protein		
+SCRT1	TF	True	False	False				
+SCRT2	TF	True	False	False				
+SCX	TF	True	False	False				
+SDR16C5	cofactor	False	False	True	Others			
+SEBOX	TF	True	False	False				
+SENP1	epigenetic	False	True	True	Others	Histone modification erase cofactor		
+SENP3	epigenetic	False	True	False		Histone modification erase, Histone modification write cofactor	CHD8, MLL2/3, MLL4/WBP7	
+SERTAD2	cofactor	False	False	True	Others			
+SERTAD3	cofactor	False	False	True	Others			
+SET	epigenetic	False	True	False		Histone modification		
+SETBP1	TF	True	False	False				
+SETD1A	epigenetic	False	True	True	SET	Histone modification write	COMPASS	
+SETD1B	epigenetic	False	True	True	SET	Histone modification write	COMPASS	
+SETD2	epigenetic	False	True	True	SET	Histone modification write		
+SETD3	epigenetic	False	True	True	SET	Histone modification write		
+SETD5	epigenetic	False	True	False		Histone modification write		
+SETD6	epigenetic	False	True	True	SET	Chromatin remodeling, Histone modification write		
+SETD7	epigenetic	False	True	True	SET	Histone modification write		
+SETD8	epigenetic	False	True	False		Histone modification write		
+SETDB1	TF	True	True	False		Histone modification write		
+SETDB2	TF	True	True	False		Histone modification write		
+SETMAR	epigenetic	False	True	False		Histone modification write		
+SETSIP	cofactor	False	False	True	SET			
+SF1	cofactor	False	False	True	Others			
+SF3B1	epigenetic	False	True	False		RNA modification	B-WICH	
+SF3B3	epigenetic	False	True	False		RNA modification		
+SFMBT1	epigenetic	False	True	True	Others	Polycomb group (PcG) protein	SCL	
+SFMBT2	epigenetic	False	True	True	Others	Histone modification read, Polycomb group (PcG) protein, TF		
+SFPQ	epigenetic	False	True	False		Chromatin remodeling cofactor, RNA modification, TF		
+SFR1	cofactor	False	False	True	Others			
+SFRP4	cofactor	False	False	True	Others			
+SFSWAP	epigenetic	False	True	True	Others	RNA modification		
+SGF29	cofactor	False	False	True	Others			
+SGK1	cofactor	False	False	True	Others			
+SGSM2	TF	True	False	False				
+SHOX	TF	True	False	False				
+SHOX2	TF	True	False	False				
+SHPRH	epigenetic	False	True	False		Histone modification write cofactor		
+SIAH2	cofactor	False	False	True	Others			
+SIM1	TF	True	False	False				
+SIM2	TF	True	False	False				
+SIN3A	epigenetic	False	True	True	Other_CRF	Histone modification erase cofactor, TF	SWI/SNF_Brg1(I), SWI/SNF_Brm, mSin3A, mSin3A-like complex	
+SIN3B	epigenetic	False	True	True	Others	Histone modification erase cofactor, TF	mSin3A	
+SIRT1	epigenetic	False	True	True	Sirtuin	Histone modification erase, Histone modification write cofactor	eNoSc	
+SIRT2	epigenetic	False	True	True	Sirtuin	Histone modification erase, Histone modification write cofactor		
+SIRT3	cofactor	False	False	True	Sirtuin			
+SIRT5	cofactor	False	False	True	Sirtuin			
+SIRT6	epigenetic	False	True	True	Sirtuin	Histone modification erase		
+SIRT7	epigenetic	False	True	True	Sirtuin	Histone modification erase	B-WICH	
+SIVA1	cofactor	False	False	True	Others			
+SIX1	TF	True	False	False				
+SIX2	TF	True	False	False				
+SIX3	TF	True	False	False				
+SIX4	TF	True	False	False				
+SIX5	TF	True	False	False				
+SIX6	TF	True	False	False				
+SKAP1	cofactor	False	False	True	Others			
+SKI	TF	True	False	True	SKI			
+SKIL	TF	True	False	True	SKI			
+SKOR1	TF	True	False	True	SKI			
+SKOR2	TF	True	False	True	SKI			
+SKP1	epigenetic	False	True	False		Histone modification write cofactor	BCOR	
+SLC19A1	cofactor	False	False	True	SLC			
+SLC25A2	cofactor	False	False	True	SLC			
+SLC26A3	cofactor	False	False	True	SLC			
+SLC2A4RG	TF	True	False	False				
+SLC30A9	cofactor	False	False	True	SLC			
+SLTM	cofactor	False	False	True	Others			
+SLU7	epigenetic	False	True	False		RNA modification		
+SMAD1	TF	True	False	False				
+SMAD3	TF	True	False	False				
+SMAD4	TF	True	False	False				
+SMAD5	TF	True	False	False				
+SMAD9	TF	True	False	False				
+SMARCA1	epigenetic	False	True	False		Chromatin remodeling, Histone modification erase	NuRF, CERF, CERF	
+SMARCA2	epigenetic	False	True	True	SWI/SNF	Histone modification read, TF	BAF, nBAF, npBAF, WINAC, bBAF, SWI/SNF BRM-BRG1	
+SMARCA4	epigenetic	False	True	True	SWI/SNF	Histone modification read, TF	BAF, nBAF, npBAF, PBAF, SWI/SNF_Brg1(I), SWI/SNF_Brg1(II), SWI/SNF_Brm, SWI/SNF-like_EPAFa, WINAC, SWI/SNF-like EPAFB, bBAF, SWI/SNF BRM-BRG1, CREST-BRG1	
+SMARCA5	epigenetic	False	True	True	SWI/SNF	Chromatin remodeling	ACF, B-WICH, RSF, CHRAC, NoRC	
+SMARCAD1	epigenetic	False	True	True	SWI/SNF	Chromatin remodeling		
+SMARCAL1	epigenetic	False	True	False		Chromatin remodeling		
+SMARCB1	epigenetic	False	True	True	SWI/SNF	Histone modification read	BAF, nBAF, npBAF, PBAF, SWI/SNF_Brg1(I), SWI/SNF_Brg1(II), SWI/SNF_Brm, SWI/SNF-like_EPAFa, WINAC, SWI/SNF-like EPAFB, bBAF, SWI/SNF BRM-BRG1	
+SMARCC1	epigenetic	False	True	False		Chromatin remodeling cofactor	BAF, nBAF, npBAF, PBAF, SWI/SNF_Brg1(I), SWI/SNF_Brg1(II), SWI/SNF_Brm, SWI/SNF-like_EPAFa, WINAC, SWI/SNF-like EPAFB, bBAF, SWI/SNF BRM-BRG1	
+SMARCC2	epigenetic	False	True	False		Chromatin remodeling cofactor	BAF, nBAF, npBAF, PBAF, SWI/SNF_Brg1(I), SWI/SNF_Brg1(II), SWI/SNF_Brm, SWI/SNF-like_EPAFa, WINAC, SWI/SNF-like EPAFB, bBAF, SWI/SNF BRM-BRG1	
+SMARCD1	epigenetic	False	True	True	SWI/SNF	Chromatin remodeling	BAF, nBAF, npBAF, PBAF, SWI/SNF_Brg1(I), SWI/SNF_Brm, SWI/SNF-like_EPAFa, WINAC, SWI/SNF-like EPAFB, SWI/SNF BRM-BRG1	
+SMARCD2	epigenetic	False	True	True	SWI/SNF	Chromatin remodeling cofactor	BAF, PBAF, SWI/SNF_Brg1(I), SWI/SNF_Brm, SWI/SNF-like EPAFB, bBAF, SWI/SNF BRM-BRG1	
+SMARCD3	epigenetic	False	True	True	SWI/SNF	Chromatin remodeling cofactor	BAF, nBAF, npBAF, PBAF, SWI/SNF_Brg1(I), SWI/SNF_Brm, SWI/SNF BRM-BRG1	
+SMARCE1	epigenetic	False	True	False		Chromatin remodeling cofactor	BAF, nBAF, npBAF, PBAF, SWI/SNF_Brg1(I), SWI/SNF_Brg1(II), SWI/SNF_Brm, SWI/SNF-like_EPAFa, WINAC, SWI/SNF-like EPAFB, bBAF	
+SMEK1	epigenetic	False	True	False		Histone modification erase cofactor	PPP4C-PPP4R2-PPP4R3A	
+SMEK2	epigenetic	False	True	False		Histone modification erase cofactor		
+SMURF1	cofactor	False	False	True	Others			
+SMURF2	cofactor	False	False	True	Others			
+SMYD1	epigenetic	False	True	True	SMYD	Histone modification write		
+SMYD2	epigenetic	False	True	True	SMYD	Histone modification write		
+SMYD3	TF	True	True	True	SMYD	Histone modification write		
+SMYD4	epigenetic	False	True	False		Histone modification erase cofactor		
+SNAI1	TF	True	False	False				
+SNAI2	TF	True	True	False		Histone modification erase cofactor		
+SNAI3	TF	True	False	False				
+SNAPC2	TF	True	False	True	Others			
+SNAPC4	TF	True	False	False				
+SNAPC5	TF	True	False	True	Others			
+SND1	cofactor	False	False	True	Others			
+SNIP1	cofactor	False	False	True	Others			
+SNW1	cofactor	False	False	True	Others			
+SNX6	cofactor	False	False	True	Others			
+SOHLH1	TF	True	False	False				
+SOHLH2	TF	True	False	False				
+SON	TF	True	False	False				
+SOX1	TF	True	False	False				
+SOX10	TF	True	False	False				
+SOX11	TF	True	False	False				
+SOX12	TF	True	False	False				
+SOX13	TF	True	False	False				
+SOX14	TF	True	False	False				
+SOX15	TF	True	False	False				
+SOX17	TF	True	False	False				
+SOX18	TF	True	False	False				
+SOX2	TF	True	False	False				
+SOX21	TF	True	False	False				
+SOX3	TF	True	False	False				
+SOX30	TF	True	False	False				
+SOX4	TF	True	False	False				
+SOX5	TF	True	False	False				
+SOX6	TF	True	False	False				
+SOX7	TF	True	False	False				
+SOX8	TF	True	False	False				
+SOX9	TF	True	False	False				
+SP1	TF	True	True	False		Chromatin remodeling, TF	CREST-BRG1	
+SP100	TF	True	True	False		Chromatin remodeling cofactor		
+SP110	TF	True	False	False				
+SP140	TF	True	True	False		Histone modification read, TF		
+SP140L	TF	True	False	False				
+SP2	TF	True	False	False				
+SP3	TF	True	False	False				
+SP4	TF	True	False	False				
+SP5	TF	True	False	False				
+SP6	TF	True	False	False				
+SP7	TF	True	False	False				
+SP8	TF	True	False	False				
+SP9	TF	True	False	False				
+SPAG8	cofactor	False	False	True	Others			
+SPDEF	TF	True	False	False				
+SPEN	TF	True	True	True	Others	Histone modification erase cofactor, TF		
+SPI1	TF	True	False	False				
+SPIB	TF	True	False	False				
+SPIC	TF	True	False	False				
+SPOP	epigenetic	False	True	False		Histone modification write		
+SPZ1	TF	True	False	False				
+SQSTM1	cofactor	False	False	True	Others			
+SRA1	cofactor	False	False	True	Others			
+SRC	cofactor	False	False	True	Others			
+SRCAP	TF	True	True	True	Others	Chromatin remodeling, Histone modification erase	NuA4-related complex, SRCAP	
+SREBF1	TF	True	False	False				
+SREBF2	TF	True	False	False				
+SRF	TF	True	False	False				
+SRFBP1	cofactor	False	False	True	Others			
+SRRM4	epigenetic	False	True	False		RNA modification		
+SRSF1	epigenetic	False	True	False		RNA modification		
+SRSF10	epigenetic	False	True	False		RNA modification		
+SRSF12	epigenetic	False	True	False		RNA modification		
+SRSF2	cofactor	False	False	True	Others			
+SRSF3	epigenetic	False	True	False		RNA modification		
+SRSF6	epigenetic	False	True	False		RNA modification		
+SRY	TF	True	False	False				
+SS18	cofactor	False	False	True	SS18			
+SS18L1	epigenetic	False	True	True	SS18	Chromatin remodeling	CREST-BRG1	
+SS18L2	epigenetic	False	True	True	SS18	Chromatin remodeling		
+SSBP2	cofactor	False	False	True	Others			
+SSBP3	cofactor	False	False	True	Others			
+SSRP1	epigenetic	False	True	False		Chromatin remodeling	FACT	
+SSU72	cofactor	False	False	True	Others			
+SSX1	cofactor	False	False	True	SSX			
+SSX2	cofactor	False	False	True	SSX			
+SSX3	cofactor	False	False	True	SSX			
+SSX4	cofactor	False	False	True	SSX			
+SSX4B	cofactor	False	False	True	SSX			
+SSX5	cofactor	False	False	True	SSX			
+SSX7	cofactor	False	False	True	SSX			
+ST18	TF	True	False	False				
+STAT1	TF	True	False	False				
+STAT2	TF	True	False	False				
+STAT3	TF	True	False	False				
+STAT4	TF	True	False	False				
+STAT5A	TF	True	False	False				
+STAT5B	TF	True	False	False				
+STAT6	TF	True	False	False				
+STK3	cofactor	False	False	True	Others			
+STK36	cofactor	False	False	True	Others			
+STK4	epigenetic	False	True	False		Histone modification write		
+STRAP	cofactor	False	False	True	Others			
+STRN3	cofactor	False	False	True	Others			
+SUDS3	epigenetic	False	True	True	Other_Co-activator/repressors	Histone modification erase cofactor	mSin3A	
+SUFU	cofactor	False	False	True	Others			
+SUMO1	cofactor	False	False	True	Others			
+SUPT16H	epigenetic	False	True	True	SUPT	Histone modification read	WINAC, FACT	
+SUPT20H	cofactor	False	False	True	SUPT			
+SUPT3H	epigenetic	False	True	True	SUPT	Histone modification write cofactor	PCAF, SAGA, STAGA	
+SUPT4H1	cofactor	False	False	True	SUPT			
+SUPT5H	cofactor	False	False	True	SUPT			
+SUPT6H	epigenetic	False	True	True	SUPT	Histone modification erase cofactor		
+SUPT7L	epigenetic	False	True	True	SUPT	Histone chaperone	TFTC-HAT, STAGA	
+SUV39H1	epigenetic	False	True	True	Others	Histone modification write, Histone modification write	eNoSc	
+SUV39H2	epigenetic	False	True	True	Others	Histone modification write		
+SUV420H1	epigenetic	False	True	False		Histone modification write		
+SUV420H2	epigenetic	False	True	False		Histone modification write		
+SUZ12	epigenetic	False	True	True	Others	Histone modification write cofactor, Histone modification write cofactor, Polycomb group (PcG) protein, TF	PRC2	
+SYK	cofactor	False	False	True	Others			
+SYNCRIP	epigenetic	False	True	False		RNA modification	APOB_mRNA_editosome	
+T	TF	True	False	False				
+TAB1	cofactor	False	False	True	Others			
+TAB3	cofactor	False	False	True	Others			
+TADA1	epigenetic	False	True	True	Transcriptional adaptor	Histone chaperone	STAGA	
+TADA2A	epigenetic	False	True	False		Histone modification read, TF	PCAF, ATAC	
+TADA2B	epigenetic	False	True	False		Histone modification write cofactor	TFTC-HAT	
+TADA3	epigenetic	False	True	True	Transcriptional adaptor	Histone modification write cofactor	PCAF, TFTC-HAT, ATAC, STAGA	
+TAF1	epigenetic	False	True	True	TATA-box	Histone modification write	CHD8, MLL2/3, MLL4/WBP7	
+TAF10	epigenetic	False	True	True	TATA-box	Histone chaperone, Histone modification write	PCAF, TFTC-HAT, SAGA, STAGA	
+TAF11	cofactor	False	False	True	TATA-box			
+TAF12	epigenetic	False	True	True	TATA-box	Histone chaperone, Histone modification write	PCAF, STAGA	
+TAF13	cofactor	False	False	True	TATA-box			
+TAF15	cofactor	False	False	True	TATA-box			
+TAF1A	cofactor	False	False	True	TATA-box			
+TAF1B	cofactor	False	False	True	TATA-box			
+TAF1C	cofactor	False	False	True	TATA-box			
+TAF1D	cofactor	False	False	True	TATA-box			
+TAF1L	epigenetic	False	True	True	TATA-box	Histone modification read		
+TAF2	epigenetic	False	True	True	TATA-box	TF	TFTC-HAT	
+TAF3	epigenetic	False	True	True	TATA-box	Histone modification read		
+TAF4	epigenetic	False	True	True	TATA-box	Histone chaperone	TFTC-HAT, CHD8, MLL2/3, MLL4/WBP7	
+TAF4B	cofactor	False	False	True	TATA-box			
+TAF5	epigenetic	False	True	True	TATA-box	Histone modification write cofactor	TFTC-HAT	
+TAF5L	epigenetic	False	True	True	TATA-box	Histone modification write cofactor	PCAF, TFTC-HAT, STAGA	
+TAF6	epigenetic	False	True	True	TATA-box	Histone chaperone	TFTC-HAT, CHD8, MLL2/3, MLL4/WBP7	
+TAF6L	epigenetic	False	True	True	TATA-box	Histone chaperone	PCAF, TFTC-HAT, STAGA	
+TAF7	epigenetic	False	True	True	TATA-box	Histone modification write cofactor, Histone modification write cofactor	CHD8, MLL2/3, MLL4/WBP7	
+TAF7L	cofactor	False	False	True	TATA-box			
+TAF8	epigenetic	False	True	True	TATA-box	Histone chaperone		
+TAF9	epigenetic	False	True	True	TATA-box	Histone chaperone	PCAF, STAGA, CHD8, MLL2/3, MLL4/WBP7	
+TAF9B	epigenetic	False	True	True	TATA-box	Histone chaperone	TFTC-HAT	
+TAL1	TF	True	False	False				
+TAL2	TF	True	False	False				
+TARBP1	cofactor	False	False	True	Others			
+TASOR	cofactor	False	False	True	FAM			
+TBL1X	cofactor	False	False	True	Transducin			
+TBL1XR1	epigenetic	False	True	True	Transducin	#		
+TBL1Y	cofactor	False	False	True	Transducin			
+TBP	TF	True	False	True	TATA-box			
+TBPL1	TF	True	False	True	TATA-box			
+TBPL2	TF	True	False	True	TATA-box			
+TBR1	TF	True	False	False				
+TBX1	TF	True	False	False				
+TBX10	TF	True	False	False				
+TBX15	TF	True	False	False				
+TBX18	TF	True	False	False				
+TBX19	TF	True	False	False				
+TBX2	TF	True	False	False				
+TBX20	TF	True	False	False				
+TBX21	TF	True	False	False				
+TBX22	TF	True	False	False				
+TBX3	TF	True	False	False				
+TBX4	TF	True	False	False				
+TBX5	TF	True	False	False				
+TBX6	TF	True	False	False				
+TCEA1	cofactor	False	False	True	TEF			
+TCEA2	cofactor	False	False	True	TEF			
+TCEAL1	cofactor	False	False	True	TEF			
+TCEAL2	cofactor	False	False	True	TEF			
+TCEAL3	cofactor	False	False	True	TEF			
+TCEAL4	cofactor	False	False	True	TEF			
+TCEAL5	cofactor	False	False	True	TEF			
+TCERG1	cofactor	False	False	True	TEF			
+TCERG1L	cofactor	False	False	True	TEF			
+TCF12	TF	True	False	False				
+TCF15	TF	True	False	False				
+TCF20	TF	True	False	True	Others			
+TCF21	TF	True	False	False				
+TCF23	TF	True	False	False				
+TCF24	TF	True	False	False				
+TCF3	TF	True	False	False				
+TCF4	TF	True	False	False				
+TCF7	TF	True	False	False				
+TCF7L1	TF	True	False	False				
+TCF7L2	TF	True	False	False				
+TCFL5	TF	True	False	False				
+TCP10L	cofactor	False	False	True	Others			
+TDG	epigenetic	False	True	True	Others	DNA modification		
+TDP2	cofactor	False	False	True	Others			
+TDRD3	epigenetic	False	True	True	Others	Histone modification read		
+TDRD7	epigenetic	False	True	False		Histone modification read		
+TDRKH	epigenetic	False	True	False		RNA modification		
+TEAD1	TF	True	False	False				
+TEAD2	TF	True	False	False				
+TEAD3	TF	True	False	False				
+TEAD4	TF	True	False	False				
+TEF	TF	True	False	False				
+TENM1	cofactor	False	False	True	Others			
+TENM2	cofactor	False	False	True	Others			
+TERB1	TF	True	False	False				
+TERF1	TF	True	False	False				
+TERF2	TF	True	False	False				
+TERF2IP	cofactor	False	False	True	Others			
+TESC	cofactor	False	False	True	Others			
+TET1	TF	True	True	False		DNA modification		
+TET2	TF	True	True	False		DNA modification		
+TET3	TF	True	True	False		DNA modification		
+TEX10	epigenetic	False	True	False		Histone modification write cofactor, Histone modification write cofactor	CHD8, MLL2/3, MLL4/WBP7	
+TFAP2A	TF	True	False	False				
+TFAP2B	TF	True	False	False				
+TFAP2C	TF	True	False	False				
+TFAP2D	TF	True	False	False				
+TFAP2E	TF	True	False	False				
+TFAP4	TF	True	False	False				
+TFB2M	cofactor	False	False	True	Others			
+TFCP2	TF	True	False	False				
+TFCP2L1	TF	True	False	False				
+TFDP1	TF	True	True	False		Histone modification	RING2-L3MBTL2	
+TFDP2	TF	True	False	False				
+TFDP3	TF	True	False	False				
+TFE3	TF	True	False	False				
+TFEB	TF	True	False	False				
+TFEC	TF	True	False	False				
+TFPT	epigenetic	False	True	False		Chromatin remodeling cofactor, DNA modification	Ino80	
+TGFB1	cofactor	False	False	True	Others			
+TGFB1I1	cofactor	False	False	True	Others			
+TGIF1	TF	True	False	False				
+TGIF2	TF	True	False	False				
+TGIF2LX	TF	True	False	False				
+TGIF2LY	TF	True	False	False				
+TGS1	cofactor	False	False	True	Others			
+THAP1	TF	True	False	False				
+THAP10	TF	True	False	False				
+THAP11	TF	True	False	False				
+THAP12	TF	True	False	False				
+THAP2	TF	True	False	False				
+THAP3	TF	True	False	False				
+THAP4	TF	True	False	False				
+THAP5	TF	True	False	False				
+THAP6	TF	True	False	False				
+THAP7	TF	True	False	False				
+THAP8	TF	True	False	False				
+THAP9	TF	True	False	False				
+THOC5	cofactor	False	False	True	Others			
+THRA	TF	True	False	False				
+THRAP3	epigenetic	False	True	True	Thyroid hormone receptor	RNA modification		
+THRB	TF	True	False	False				
+THRSP	cofactor	False	False	True	Others			
+THYN1	TF	True	False	False				
+TIGD1	TF	True	False	False				
+TIGD2	TF	True	False	False				
+TIGD3	TF	True	False	False				
+TIGD4	TF	True	False	False				
+TIGD5	TF	True	False	False				
+TIGD6	TF	True	False	False				
+TIGD7	TF	True	False	False				
+TIMELESS	cofactor	False	False	True	Others			
+TIRAP	cofactor	False	False	True	Others			
+TLE1	epigenetic	False	True	True	Transducin	Chromatin remodeling, Histone modification cofactor		
+TLE2	epigenetic	False	True	True	Transducin	Histone modification cofactor		
+TLE3	cofactor	False	False	True	Transducin			
+TLE4	epigenetic	False	True	True	Transducin	Histone modification erase cofactor, TF		
+TLE5	cofactor	False	False	True	Others			
+TLK1	epigenetic	False	True	False		Histone modification write		
+TLK2	epigenetic	False	True	False		Histone modification write		
+TLX1	TF	True	False	False				
+TLX2	TF	True	False	False				
+TLX3	TF	True	False	False				
+TMF1	TF	True	False	False				
+TNIP1	cofactor	False	False	True	Others			
+TNIP2	cofactor	False	False	True	Others			
+TNKS	cofactor	False	False	True	Others			
+TNNI2	cofactor	False	False	True	Others			
+TNP1	epigenetic	False	True	True	Other_CRF	Chromatin remodeling		
+TNP2	epigenetic	False	True	False		Chromatin remodeling		
+TOB1	cofactor	False	False	True	Others			
+TOB2	cofactor	False	False	True	Others			
+TONSL	epigenetic	False	True	True	Others	Chromatin remodeling		
+TOP1	cofactor	False	False	True	Other_CRF			
+TOP1MT	cofactor	False	False	True	Other_CRF			
+TOP2A	epigenetic	False	True	False		Chromatin remodeling		
+TOP2B	epigenetic	False	True	False		Chromatin remodeling	WINAC	
+TOPORS	TF	True	False	True	Others			
+TP53	TF	True	True	False		Histone modification write cofactor, TF		
+TP53BP1	epigenetic	False	True	True	Others	Histone modification read		
+TP63	TF	True	False	False				
+TP73	TF	True	False	False				
+TPR	cofactor	False	False	True	Others			
+TPRX1	TF	True	False	False				
+TRA2B	epigenetic	False	True	False		RNA modification		
+TRADD	cofactor	False	False	True	Others			
+TRAF6	cofactor	False	False	True	Others			
+TRAFD1	TF	True	False	False				
+TRAK1	cofactor	False	False	True	Others			
+TRAK2	cofactor	False	False	True	Others			
+TRAPPC2	cofactor	False	False	True	Others			
+TRERF1	TF	True	False	False				
+TRIB1	cofactor	False	False	True	Others			
+TRIB3	cofactor	False	False	True	Others			
+TRIM11	cofactor	False	False	True	Tripartite motif			
+TRIM16	epigenetic	False	True	True	Tripartite motif	Histone modification write		
+TRIM22	cofactor	False	False	True	Tripartite motif			
+TRIM24	epigenetic	False	True	True	Tripartite motif	Histone modification read		
+TRIM25	cofactor	False	False	True	Tripartite motif			
+TRIM27	epigenetic	False	True	True	Tripartite motif	Histone modification erase cofactor		
+TRIM28	epigenetic	False	True	True	Tripartite motif	Histone modification read		
+TRIM29	cofactor	False	False	True	Tripartite motif			
+TRIM32	cofactor	False	False	True	Tripartite motif			
+TRIM33	epigenetic	False	True	True	Tripartite motif	Histone modification read		
+TRIM37	cofactor	False	False	True	Tripartite motif			
+TRIM5	cofactor	False	False	True	Tripartite motif			
+TRIM6	cofactor	False	False	True	Tripartite motif			
+TRIM8	cofactor	False	False	True	Tripartite motif			
+TRIP11	cofactor	False	False	True	Thyroid hormone receptor			
+TRIP13	cofactor	False	False	True	Thyroid hormone receptor			
+TRIP4	cofactor	False	False	True	Thyroid hormone receptor			
+TRIP6	cofactor	False	False	True	Thyroid hormone receptor			
+TRPS1	TF	True	False	False				
+TRRAP	epigenetic	False	True	True	Others	Histone modification write cofactor	SWR, PCAF, TFTC-HAT, NuA4, SAGA, NuA4-related complex, STAGA	
+TRUB2	epigenetic	False	True	False		RNA modification		
+TSC22D1	TF	True	False	False				
+TSG101	cofactor	False	False	True	Others			
+TSHZ1	TF	True	False	False				
+TSHZ2	TF	True	False	False				
+TSHZ3	TF	True	False	False				
+TSPYL2	cofactor	False	False	True	Others			
+TSSK6	epigenetic	False	True	False		Histone modification write		
+TTF1	TF	True	False	False				
+TTF2	cofactor	False	False	True	Others			
+TTK	epigenetic	False	True	False		Histone modification write cofactor		
+TWIST1	TF	True	False	False				
+TWIST2	TF	True	False	False				
+TXLNG	cofactor	False	False	True	Others			
+TXN	cofactor	False	False	True	Others			
+TXNIP	cofactor	False	False	True	Others			
+TYW5	epigenetic	False	True	False		RNA modification		
+U2AF2	epigenetic	False	True	False		RNA modification		
+UBE2A	epigenetic	False	True	False		Histone modification write		
+UBE2B	epigenetic	False	True	False		Histone modification write		
+UBE2D1	epigenetic	False	True	False		Histone modification write		
+UBE2D3	epigenetic	False	True	False		Histone modification write		
+UBE2E1	epigenetic	False	True	False		Histone modification write		
+UBE2H	epigenetic	False	True	False		Histone modification write		
+UBE2N	epigenetic	False	True	False		Histone modification write		
+UBE2T	epigenetic	False	True	False		Histone modification write		
+UBN1	epigenetic	False	True	False		Histone modification write cofactor		
+UBP1	TF	True	False	False				
+UBR2	epigenetic	False	True	False		Histone modification write		
+UBR5	epigenetic	False	True	False		Chromatin remodeling, Histone modification write cofactor		
+UBR7	epigenetic	False	True	False		DNA modification cofactor		
+UCHL5	epigenetic	False	True	False		Histone modification erase cofactor	Ino80	
+UFL1	cofactor	False	False	True	Others			
+UHRF1	epigenetic	False	True	False		Histone modification read, Histone modification write cofactor		
+UHRF2	epigenetic	False	True	False		Histone modification read		
+UIMC1	epigenetic	False	True	False		Histone modification read	BRCA1-A	
+UNCX	TF	True	False	False				
+URI1	cofactor	False	False	True	Others			
+USF1	TF	True	False	False				
+USF2	TF	True	False	False				
+USF3	TF	True	False	False				
+USP11	epigenetic	False	True	False		Histone modification erase cofactor		
+USP12	epigenetic	False	True	False		Histone modification erase		
+USP15	epigenetic	False	True	False		Histone modification erase		
+USP16	epigenetic	False	True	False		Histone modification erase		
+USP17L2	epigenetic	False	True	False		Histone modification erase cofactor		
+USP21	epigenetic	False	True	False		Histone modification erase		
+USP22	epigenetic	False	True	False		Histone modification write cofactor	SAGA	
+USP3	epigenetic	False	True	False		Histone modification write		
+USP36	epigenetic	False	True	False		Histone modification write cofactor		
+USP44	epigenetic	False	True	False		Histone modification erase		
+USP46	epigenetic	False	True	False		Histone modification erase		
+USP49	epigenetic	False	True	False		Histone modification erase		
+USP7	epigenetic	False	True	False		Histone modification erase, DNA modification cofactor	BCOR	
+UTF1	cofactor	False	False	True	Others			
+UTP4	cofactor	False	False	True	Others			
+UTY	epigenetic	False	True	True	Other_CRF	Histone modification erase		
+UXT	cofactor	False	False	True	Others			
+VAX1	TF	True	False	False				
+VAX2	TF	True	False	False				
+VDR	TF	True	True	False		Chromatin remodeling cofactor, TF		
+VEGFA	cofactor	False	False	True	Other_CRF			
+VENTX	TF	True	False	False				
+VEZF1	TF	True	False	False				
+VGLL1	cofactor	False	False	True	Vestigial like			
+VGLL2	cofactor	False	False	True	Vestigial like			
+VGLL3	cofactor	False	False	True	Vestigial like			
+VGLL4	cofactor	False	False	True	Vestigial like			
+VHL	cofactor	False	False	True	Others			
+VIRMA	epigenetic	False	True	False		RNA modification	WMM	
+VPS72	epigenetic	False	True	False		Histone modification write cofactor	NuA4, NuA4-related complex	
+VRK1	epigenetic	False	True	False		Histone modification write		
+VSX1	TF	True	False	False				
+VSX2	TF	True	False	False				
+WAC	epigenetic	False	True	True	WW	Histone modification write cofactor		
+WBP2	cofactor	False	False	True	WW			
+WBP2NL	cofactor	False	False	True	Others			
+WDR5	epigenetic	False	True	True	WD	Histone modification read	ATAC, NSL, RING2-L3MBTL2, COMPASS, Menin-associated_HMT, MLL-HCF, CHD8, MLL2/3, COMPASS-like MLL1,2, MLL4/WBP7, COMPASS-like MLL3,4	
+WDR61	cofactor	False	False	True	WD			
+WDR77	epigenetic	False	True	True	WD	Histone modification write	methylosome	
+WDR82	epigenetic	False	True	False		Histone modification write cofactor	COMPASS	
+WDTC1	cofactor	False	False	True	WD			
+WHSC1	epigenetic	False	True	False		Histone modification write		
+WHSC1L1	epigenetic	False	True	False		Chromatin remodeling cofactor, TF		
+WIZ	TF	True	False	False				
+WNT3A	cofactor	False	False	True	Others			
+WNT4	cofactor	False	False	True	Others			
+WSB2	epigenetic	False	True	False		Histone modification write		
+WT1	TF	True	False	False				
+WTAP	epigenetic	False	True	False		RNA modification	WMM	
+WTIP	cofactor	False	False	True	Others			
+WWC1	cofactor	False	False	True	WW			
+WWOX	cofactor	False	False	True	WW			
+WWP1	cofactor	False	False	True	WW			
+WWP2	cofactor	False	False	True	WW			
+WWTR1	cofactor	False	False	True	WW			
+XBP1	TF	True	False	False				
+XIAP	cofactor	False	False	True	Others			
+XPA	TF	True	False	False				
+XRCC6	cofactor	False	False	True	Others			
+XRN2	cofactor	False	False	True	Others			
+YAF2	epigenetic	False	True	True	Others	Chromatin remodeling cofactor	BCOR, RING2-L3MBTL2, RING2-FBRS	
+YAP1	cofactor	False	False	True	Others			
+YBX1	TF	True	False	False				
+YBX2	TF	True	False	False				
+YBX3	TF	True	False	False				
+YEATS2	epigenetic	False	True	True	Others	Histone chaperone	ATAC	
+YEATS4	epigenetic	False	True	False		Histone modification write cofactor	NuA4, NuA4-related complex, SRCAP	
+YTHDC1	epigenetic	False	True	False		RNA modification		
+YWHAB	epigenetic	False	True	True	Others	Histone modification erase cofactor		
+YWHAE	epigenetic	False	True	False		Histone modification erase cofactor		
+YWHAZ	epigenetic	False	True	False		Histone modification read		
+YY1	TF	True	True	False		Chromatin remodeling cofactor, TF	Ino80	
+YY1AP1	cofactor	False	False	True	Others			
+YY2	TF	True	False	False				
+ZBED1	TF	True	False	False				
+ZBED2	TF	True	False	False				
+ZBED3	TF	True	False	False				
+ZBED4	TF	True	False	False				
+ZBED5	TF	True	False	False				
+ZBED6	TF	True	False	False				
+ZBED9	TF	True	False	False				
+ZBTB1	TF	True	False	False				
+ZBTB10	TF	True	False	False				
+ZBTB11	TF	True	False	False				
+ZBTB12	TF	True	False	False				
+ZBTB14	TF	True	False	False				
+ZBTB16	TF	True	True	False		Histone modification erase cofactor		
+ZBTB17	TF	True	False	False				
+ZBTB18	TF	True	False	False				
+ZBTB2	TF	True	False	False				
+ZBTB20	TF	True	False	False				
+ZBTB21	TF	True	False	False				
+ZBTB22	TF	True	False	False				
+ZBTB24	TF	True	False	False				
+ZBTB25	TF	True	False	False				
+ZBTB26	TF	True	False	False				
+ZBTB3	TF	True	False	False				
+ZBTB32	TF	True	False	False				
+ZBTB33	TF	True	True	False		Histone modification write cofactor, Histone modification erase cofactor, TF		
+ZBTB34	TF	True	False	False				
+ZBTB37	TF	True	False	False				
+ZBTB38	TF	True	False	False				
+ZBTB39	TF	True	False	False				
+ZBTB4	TF	True	False	False				
+ZBTB40	TF	True	False	False				
+ZBTB41	TF	True	False	False				
+ZBTB42	TF	True	False	False				
+ZBTB43	TF	True	False	False				
+ZBTB44	TF	True	False	False				
+ZBTB45	TF	True	False	False				
+ZBTB46	TF	True	False	False				
+ZBTB47	TF	True	False	False				
+ZBTB48	TF	True	False	False				
+ZBTB49	TF	True	False	False				
+ZBTB5	TF	True	False	False				
+ZBTB6	TF	True	False	False				
+ZBTB7A	TF	True	True	False		RNA modification		
+ZBTB7B	TF	True	False	False				
+ZBTB7C	TF	True	True	False		Histone modification cofactor		
+ZBTB8A	TF	True	False	False				
+ZBTB8B	TF	True	False	False				
+ZBTB9	TF	True	False	False				
+ZC3H13	epigenetic	False	True	False		RNA modification	WMM	
+ZC3H8	TF	True	False	False				
+ZCCHC12	cofactor	False	False	True	Zinc finger			
+ZCCHC18	cofactor	False	False	True	Zinc finger			
+ZCWPW1	epigenetic	False	True	False		Histone modification read		
+ZEB1	TF	True	False	False				
+ZEB2	TF	True	False	False				
+ZFAT	TF	True	False	False				
+ZFHX2	TF	True	False	False				
+ZFHX3	TF	True	False	False				
+ZFHX4	TF	True	False	False				
+ZFP1	TF	True	False	False				
+ZFP14	TF	True	False	False				
+ZFP2	TF	True	False	False				
+ZFP28	TF	True	False	False				
+ZFP3	TF	True	False	False				
+ZFP30	TF	True	False	False				
+ZFP37	TF	True	False	False				
+ZFP41	TF	True	False	False				
+ZFP42	TF	True	False	False				
+ZFP57	TF	True	True	False		TF		
+ZFP62	TF	True	False	False				
+ZFP64	TF	True	False	False				
+ZFP69	TF	True	False	False				
+ZFP69B	TF	True	False	False				
+ZFP82	TF	True	False	False				
+ZFP90	TF	True	False	False				
+ZFP91	TF	True	False	False				
+ZFP92	TF	True	False	False				
+ZFPM1	TF	True	False	False				
+ZFPM2	TF	True	False	False				
+ZFX	TF	True	False	False				
+ZFY	TF	True	False	False				
+ZGLP1	TF	True	False	False				
+ZGPAT	TF	True	True	False		TF		
+ZHX1	TF	True	True	False		Chromatin remodeling, Histone modification write cofactor		
+ZHX2	TF	True	False	False				
+ZHX3	TF	True	False	False				
+ZIC1	TF	True	False	False				
+ZIC2	TF	True	False	False				
+ZIC3	TF	True	False	False				
+ZIC4	TF	True	False	False				
+ZIC5	TF	True	False	False				
+ZIK1	TF	True	False	False				
+ZIM2	TF	True	False	False				
+ZIM3	TF	True	False	False				
+ZKSCAN1	TF	True	False	False				
+ZKSCAN2	TF	True	False	False				
+ZKSCAN3	TF	True	False	False				
+ZKSCAN4	TF	True	False	False				
+ZKSCAN5	TF	True	False	False				
+ZKSCAN7	TF	True	False	False				
+ZKSCAN8	TF	True	False	False				
+ZMAT1	TF	True	False	False				
+ZMAT4	TF	True	False	False				
+ZMYM2	epigenetic	False	True	True	Zinc finger	Histone modification erase cofactor, TF	BHC, LSD-CoREST	
+ZMYM3	epigenetic	False	True	False		Histone modification erase cofactor	BHC	
+ZMYM5	cofactor	False	False	True	Zinc finger			
+ZMYND11	epigenetic	False	True	True	Zinc finger	Histone modification read		
+ZMYND8	epigenetic	False	True	True	Zinc finger	Histone modification erase cofactor		
+ZNF10	TF	True	False	False				
+ZNF100	TF	True	False	False				
+ZNF101	TF	True	False	False				
+ZNF107	TF	True	False	False				
+ZNF112	TF	True	False	False				
+ZNF114	TF	True	False	False				
+ZNF117	TF	True	False	False				
+ZNF12	TF	True	False	False				
+ZNF121	TF	True	False	False				
+ZNF124	TF	True	False	False				
+ZNF131	TF	True	False	False				
+ZNF132	TF	True	False	False				
+ZNF133	TF	True	False	False				
+ZNF134	TF	True	False	False				
+ZNF135	TF	True	False	False				
+ZNF136	TF	True	False	False				
+ZNF138	TF	True	False	False				
+ZNF14	TF	True	False	False				
+ZNF140	TF	True	False	False				
+ZNF141	TF	True	False	False				
+ZNF142	TF	True	False	False				
+ZNF143	TF	True	False	False				
+ZNF146	TF	True	False	False				
+ZNF148	TF	True	False	False				
+ZNF154	TF	True	False	False				
+ZNF155	TF	True	False	False				
+ZNF157	TF	True	False	False				
+ZNF16	TF	True	False	False				
+ZNF160	TF	True	False	False				
+ZNF165	TF	True	False	False				
+ZNF169	TF	True	False	False				
+ZNF17	TF	True	False	False				
+ZNF174	TF	True	False	False				
+ZNF175	TF	True	False	False				
+ZNF177	TF	True	False	False				
+ZNF18	TF	True	False	False				
+ZNF180	TF	True	False	False				
+ZNF181	TF	True	False	False				
+ZNF182	TF	True	False	False				
+ZNF184	TF	True	False	False				
+ZNF189	TF	True	False	False				
+ZNF19	TF	True	False	False				
+ZNF195	TF	True	False	False				
+ZNF197	TF	True	False	False				
+ZNF2	TF	True	False	False				
+ZNF20	TF	True	False	False				
+ZNF200	TF	True	False	False				
+ZNF202	TF	True	False	False				
+ZNF205	TF	True	False	False				
+ZNF207	TF	True	False	False				
+ZNF208	TF	True	False	False				
+ZNF211	TF	True	False	False				
+ZNF212	TF	True	False	False				
+ZNF213	TF	True	False	False				
+ZNF214	TF	True	False	False				
+ZNF215	TF	True	False	False				
+ZNF217	TF	True	True	False		Histone modification erase cofactor, TF	BHC, LSD-CoREST	
+ZNF219	TF	True	False	False				
+ZNF22	TF	True	False	False				
+ZNF221	TF	True	False	False				
+ZNF222	TF	True	False	False				
+ZNF223	TF	True	False	False				
+ZNF224	TF	True	False	False				
+ZNF225	TF	True	False	False				
+ZNF226	TF	True	False	False				
+ZNF227	TF	True	False	False				
+ZNF229	TF	True	False	False				
+ZNF23	TF	True	False	False				
+ZNF230	TF	True	False	False				
+ZNF232	TF	True	False	False				
+ZNF233	TF	True	False	False				
+ZNF234	TF	True	False	False				
+ZNF235	TF	True	False	False				
+ZNF236	TF	True	False	False				
+ZNF239	TF	True	False	False				
+ZNF24	TF	True	False	False				
+ZNF248	TF	True	False	False				
+ZNF25	TF	True	False	False				
+ZNF250	TF	True	False	False				
+ZNF251	TF	True	False	False				
+ZNF253	TF	True	False	False				
+ZNF254	TF	True	False	False				
+ZNF256	TF	True	False	False				
+ZNF257	TF	True	False	False				
+ZNF26	TF	True	False	False				
+ZNF260	TF	True	False	False				
+ZNF263	TF	True	False	False				
+ZNF264	TF	True	False	False				
+ZNF266	TF	True	False	False				
+ZNF267	TF	True	False	False				
+ZNF268	TF	True	False	False				
+ZNF273	TF	True	False	False				
+ZNF274	TF	True	False	False				
+ZNF275	TF	True	False	False				
+ZNF276	TF	True	False	False				
+ZNF277	TF	True	False	False				
+ZNF28	TF	True	False	False				
+ZNF280A	TF	True	False	False				
+ZNF280B	TF	True	False	False				
+ZNF280C	TF	True	False	False				
+ZNF280D	TF	True	False	False				
+ZNF281	TF	True	False	False				
+ZNF282	TF	True	False	False				
+ZNF283	TF	True	False	False				
+ZNF284	TF	True	False	False				
+ZNF285	TF	True	False	False				
+ZNF286A	TF	True	False	False				
+ZNF286B	TF	True	False	False				
+ZNF287	TF	True	False	False				
+ZNF292	TF	True	False	False				
+ZNF296	TF	True	False	False				
+ZNF3	TF	True	False	False				
+ZNF30	TF	True	False	False				
+ZNF300	TF	True	False	False				
+ZNF302	TF	True	False	False				
+ZNF304	TF	True	False	False				
+ZNF311	TF	True	False	False				
+ZNF316	TF	True	False	False				
+ZNF317	TF	True	False	False				
+ZNF318	TF	True	False	False				
+ZNF319	TF	True	False	False				
+ZNF32	TF	True	False	False				
+ZNF320	TF	True	False	False				
+ZNF322	TF	True	False	False				
+ZNF324	TF	True	False	False				
+ZNF324B	TF	True	False	False				
+ZNF326	TF	True	False	False				
+ZNF329	TF	True	False	False				
+ZNF331	TF	True	False	False				
+ZNF333	TF	True	False	False				
+ZNF334	TF	True	False	False				
+ZNF335	TF	True	False	False				
+ZNF337	TF	True	False	False				
+ZNF33A	TF	True	False	False				
+ZNF33B	TF	True	False	False				
+ZNF34	TF	True	False	False				
+ZNF341	TF	True	False	False				
+ZNF343	TF	True	False	False				
+ZNF345	TF	True	False	False				
+ZNF346	TF	True	False	False				
+ZNF347	TF	True	False	False				
+ZNF35	TF	True	False	False				
+ZNF350	TF	True	False	False				
+ZNF354A	TF	True	False	False				
+ZNF354B	TF	True	False	False				
+ZNF354C	TF	True	False	False				
+ZNF358	TF	True	False	False				
+ZNF362	TF	True	False	False				
+ZNF365	TF	True	False	False				
+ZNF366	TF	True	False	False				
+ZNF367	TF	True	False	False				
+ZNF37A	TF	True	False	False				
+ZNF382	TF	True	False	False				
+ZNF383	TF	True	False	False				
+ZNF384	TF	True	False	False				
+ZNF385A	TF	True	False	False				
+ZNF385B	TF	True	False	False				
+ZNF385C	TF	True	False	False				
+ZNF385D	TF	True	False	False				
+ZNF391	TF	True	False	False				
+ZNF394	TF	True	False	False				
+ZNF395	TF	True	False	False				
+ZNF396	TF	True	False	False				
+ZNF397	TF	True	False	False				
+ZNF398	TF	True	False	False				
+ZNF404	TF	True	False	False				
+ZNF407	TF	True	False	False				
+ZNF408	TF	True	False	False				
+ZNF41	TF	True	False	False				
+ZNF410	TF	True	False	False				
+ZNF414	TF	True	False	False				
+ZNF415	TF	True	False	False				
+ZNF416	TF	True	False	False				
+ZNF417	TF	True	False	False				
+ZNF418	TF	True	False	False				
+ZNF419	TF	True	False	False				
+ZNF420	TF	True	False	False				
+ZNF423	TF	True	False	False				
+ZNF425	TF	True	False	False				
+ZNF426	TF	True	False	False				
+ZNF428	TF	True	False	False				
+ZNF429	TF	True	False	False				
+ZNF43	TF	True	False	False				
+ZNF430	TF	True	False	False				
+ZNF431	TF	True	False	False				
+ZNF432	TF	True	False	False				
+ZNF433	TF	True	False	False				
+ZNF436	TF	True	False	False				
+ZNF438	TF	True	False	False				
+ZNF439	TF	True	False	False				
+ZNF44	TF	True	False	False				
+ZNF440	TF	True	False	False				
+ZNF441	TF	True	False	False				
+ZNF442	TF	True	False	False				
+ZNF443	TF	True	False	False				
+ZNF444	TF	True	False	False				
+ZNF445	TF	True	False	False				
+ZNF446	TF	True	False	False				
+ZNF449	TF	True	False	False				
+ZNF45	TF	True	False	False				
+ZNF451	TF	True	False	True	Zinc finger			
+ZNF454	TF	True	False	False				
+ZNF460	TF	True	False	False				
+ZNF461	TF	True	False	False				
+ZNF462	TF	True	False	False				
+ZNF467	TF	True	False	False				
+ZNF468	TF	True	False	False				
+ZNF469	TF	True	False	False				
+ZNF470	TF	True	False	False				
+ZNF471	TF	True	False	False				
+ZNF473	TF	True	False	False				
+ZNF474	TF	True	False	False				
+ZNF479	TF	True	False	False				
+ZNF48	TF	True	False	False				
+ZNF480	TF	True	False	False				
+ZNF483	TF	True	False	False				
+ZNF484	TF	True	False	False				
+ZNF485	TF	True	False	False				
+ZNF486	TF	True	False	False				
+ZNF487	TF	True	False	False				
+ZNF488	TF	True	False	False				
+ZNF490	TF	True	False	False				
+ZNF491	TF	True	False	False				
+ZNF492	TF	True	False	False				
+ZNF493	TF	True	False	False				
+ZNF496	TF	True	False	False				
+ZNF497	TF	True	False	False				
+ZNF500	TF	True	False	False				
+ZNF501	TF	True	False	False				
+ZNF502	TF	True	False	False				
+ZNF503	TF	True	False	False				
+ZNF506	TF	True	False	False				
+ZNF507	TF	True	False	False				
+ZNF510	TF	True	False	False				
+ZNF511	TF	True	False	False				
+ZNF512	TF	True	False	False				
+ZNF512B	TF	True	False	False				
+ZNF513	TF	True	False	False				
+ZNF514	TF	True	False	False				
+ZNF516	TF	True	True	False		Histone modification erase cofactor, TF	LSD-CoREST	
+ZNF517	TF	True	False	False				
+ZNF518A	TF	True	False	False				
+ZNF518B	TF	True	False	False				
+ZNF519	TF	True	False	False				
+ZNF521	TF	True	False	False				
+ZNF524	TF	True	False	False				
+ZNF525	TF	True	False	False				
+ZNF526	TF	True	False	False				
+ZNF527	TF	True	False	False				
+ZNF528	TF	True	False	False				
+ZNF529	TF	True	False	False				
+ZNF530	TF	True	False	False				
+ZNF532	TF	True	True	False		Histone modification erase cofactor		
+ZNF534	TF	True	False	False				
+ZNF536	TF	True	False	False				
+ZNF540	TF	True	False	False				
+ZNF541	TF	True	True	False		Chromatin remodeling		
+ZNF543	TF	True	False	False				
+ZNF544	TF	True	False	False				
+ZNF546	TF	True	False	False				
+ZNF547	TF	True	False	False				
+ZNF548	TF	True	False	False				
+ZNF549	TF	True	False	False				
+ZNF550	TF	True	False	False				
+ZNF551	TF	True	False	False				
+ZNF552	TF	True	False	False				
+ZNF554	TF	True	False	False				
+ZNF555	TF	True	False	False				
+ZNF556	TF	True	False	False				
+ZNF557	TF	True	False	False				
+ZNF558	TF	True	False	False				
+ZNF559	TF	True	False	False				
+ZNF560	TF	True	False	False				
+ZNF561	TF	True	False	False				
+ZNF562	TF	True	False	False				
+ZNF563	TF	True	False	False				
+ZNF564	TF	True	False	False				
+ZNF565	TF	True	False	False				
+ZNF566	TF	True	False	False				
+ZNF567	TF	True	False	False				
+ZNF568	TF	True	False	False				
+ZNF569	TF	True	False	False				
+ZNF57	TF	True	False	False				
+ZNF570	TF	True	False	False				
+ZNF571	TF	True	False	False				
+ZNF572	TF	True	False	False				
+ZNF573	TF	True	False	False				
+ZNF574	TF	True	False	False				
+ZNF575	TF	True	False	False				
+ZNF576	TF	True	False	False				
+ZNF577	TF	True	False	False				
+ZNF578	TF	True	False	False				
+ZNF579	TF	True	False	False				
+ZNF580	TF	True	False	False				
+ZNF581	TF	True	False	False				
+ZNF582	TF	True	False	False				
+ZNF583	TF	True	False	False				
+ZNF584	TF	True	False	False				
+ZNF585A	TF	True	False	False				
+ZNF585B	TF	True	False	False				
+ZNF586	TF	True	False	False				
+ZNF587	TF	True	False	False				
+ZNF587B	TF	True	False	False				
+ZNF589	TF	True	False	False				
+ZNF592	TF	True	True	False		Histone modification erase cofactor		
+ZNF593	cofactor	False	False	True	Zinc finger			
+ZNF594	TF	True	False	False				
+ZNF595	TF	True	False	False				
+ZNF596	TF	True	False	False				
+ZNF597	TF	True	False	False				
+ZNF598	TF	True	False	False				
+ZNF599	TF	True	False	False				
+ZNF600	TF	True	False	False				
+ZNF605	TF	True	False	False				
+ZNF606	TF	True	False	False				
+ZNF607	TF	True	False	False				
+ZNF608	TF	True	False	False				
+ZNF609	TF	True	False	False				
+ZNF610	TF	True	False	False				
+ZNF611	TF	True	False	False				
+ZNF613	TF	True	False	False				
+ZNF614	TF	True	False	False				
+ZNF615	TF	True	False	False				
+ZNF616	TF	True	False	False				
+ZNF618	TF	True	False	False				
+ZNF619	TF	True	False	False				
+ZNF620	TF	True	False	False				
+ZNF621	TF	True	False	False				
+ZNF623	TF	True	False	False				
+ZNF624	TF	True	False	False				
+ZNF625	TF	True	False	False				
+ZNF626	TF	True	False	False				
+ZNF627	TF	True	False	False				
+ZNF628	TF	True	False	False				
+ZNF629	TF	True	False	False				
+ZNF630	TF	True	False	False				
+ZNF638	cofactor	False	False	True	Zinc finger			
+ZNF639	TF	True	False	False				
+ZNF641	TF	True	False	False				
+ZNF644	TF	True	False	False				
+ZNF645	TF	True	False	False				
+ZNF646	TF	True	False	False				
+ZNF648	TF	True	False	False				
+ZNF649	TF	True	False	False				
+ZNF652	TF	True	False	False				
+ZNF653	TF	True	False	False				
+ZNF654	TF	True	False	False				
+ZNF655	TF	True	False	False				
+ZNF658	TF	True	False	False				
+ZNF66	TF	True	False	False				
+ZNF660	TF	True	False	False				
+ZNF662	TF	True	False	False				
+ZNF664	TF	True	False	False				
+ZNF665	TF	True	False	False				
+ZNF667	TF	True	False	False				
+ZNF668	TF	True	False	False				
+ZNF669	TF	True	False	False				
+ZNF670	TF	True	False	False				
+ZNF671	TF	True	False	False				
+ZNF672	TF	True	False	False				
+ZNF674	TF	True	False	False				
+ZNF675	TF	True	False	False				
+ZNF676	TF	True	False	False				
+ZNF677	TF	True	False	False				
+ZNF678	TF	True	False	False				
+ZNF679	TF	True	False	False				
+ZNF680	TF	True	False	False				
+ZNF681	TF	True	False	False				
+ZNF682	TF	True	False	False				
+ZNF683	TF	True	False	False				
+ZNF684	TF	True	False	False				
+ZNF687	TF	True	True	False		Histone modification erase cofactor		
+ZNF688	TF	True	False	False				
+ZNF689	TF	True	False	False				
+ZNF69	TF	True	False	False				
+ZNF691	TF	True	False	False				
+ZNF692	TF	True	False	False				
+ZNF695	TF	True	False	False				
+ZNF696	TF	True	False	False				
+ZNF697	TF	True	False	False				
+ZNF699	TF	True	False	False				
+ZNF7	TF	True	False	False				
+ZNF70	TF	True	False	False				
+ZNF700	TF	True	False	False				
+ZNF701	TF	True	False	False				
+ZNF703	TF	True	False	True	Zinc finger			
+ZNF704	TF	True	False	False				
+ZNF705A	TF	True	False	False				
+ZNF705B	TF	True	False	False				
+ZNF705D	TF	True	False	False				
+ZNF705E	TF	True	False	False				
+ZNF705G	TF	True	False	False				
+ZNF706	TF	True	False	False				
+ZNF707	TF	True	False	False				
+ZNF708	TF	True	False	False				
+ZNF709	TF	True	False	False				
+ZNF71	TF	True	False	False				
+ZNF710	TF	True	False	False				
+ZNF711	TF	True	True	False		Histone modification erase cofactor		
+ZNF713	TF	True	False	False				
+ZNF714	TF	True	False	False				
+ZNF716	TF	True	False	False				
+ZNF717	TF	True	False	False				
+ZNF718	TF	True	False	False				
+ZNF721	TF	True	False	False				
+ZNF724	TF	True	False	False				
+ZNF726	TF	True	False	False				
+ZNF727	TF	True	False	False				
+ZNF728	TF	True	False	False				
+ZNF729	TF	True	False	False				
+ZNF730	TF	True	False	False				
+ZNF732	TF	True	False	False				
+ZNF735	TF	True	False	False				
+ZNF736	TF	True	False	False				
+ZNF737	TF	True	False	False				
+ZNF74	TF	True	False	False				
+ZNF740	TF	True	False	False				
+ZNF746	TF	True	False	False				
+ZNF747	TF	True	False	False				
+ZNF749	TF	True	False	False				
+ZNF750	TF	True	False	False				
+ZNF75A	TF	True	False	False				
+ZNF75D	TF	True	False	False				
+ZNF76	TF	True	False	False				
+ZNF761	TF	True	False	False				
+ZNF763	TF	True	False	False				
+ZNF764	TF	True	False	False				
+ZNF765	TF	True	False	False				
+ZNF766	TF	True	False	False				
+ZNF768	TF	True	False	False				
+ZNF77	TF	True	False	False				
+ZNF770	TF	True	False	False				
+ZNF771	TF	True	False	False				
+ZNF772	TF	True	False	False				
+ZNF773	TF	True	False	False				
+ZNF774	TF	True	False	False				
+ZNF775	TF	True	False	False				
+ZNF776	TF	True	False	False				
+ZNF777	TF	True	False	False				
+ZNF778	TF	True	False	False				
+ZNF780A	TF	True	False	False				
+ZNF780B	TF	True	False	False				
+ZNF781	TF	True	False	False				
+ZNF782	TF	True	False	False				
+ZNF783	TF	True	False	False				
+ZNF784	TF	True	False	False				
+ZNF785	TF	True	False	False				
+ZNF786	TF	True	False	False				
+ZNF787	TF	True	False	False				
+ZNF788	TF	True	False	False				
+ZNF789	TF	True	False	False				
+ZNF79	TF	True	False	False				
+ZNF790	TF	True	False	False				
+ZNF791	TF	True	False	False				
+ZNF792	TF	True	False	False				
+ZNF793	TF	True	False	False				
+ZNF799	TF	True	False	False				
+ZNF8	TF	True	False	False				
+ZNF80	TF	True	False	False				
+ZNF800	TF	True	False	False				
+ZNF804A	TF	True	False	False				
+ZNF804B	TF	True	False	False				
+ZNF805	TF	True	False	False				
+ZNF808	TF	True	False	False				
+ZNF81	TF	True	False	False				
+ZNF813	TF	True	False	False				
+ZNF814	TF	True	False	False				
+ZNF816	TF	True	False	False				
+ZNF821	TF	True	False	False				
+ZNF823	TF	True	False	False				
+ZNF827	TF	True	False	False				
+ZNF829	TF	True	False	False				
+ZNF83	TF	True	False	False				
+ZNF830	TF	True	False	False				
+ZNF831	TF	True	False	False				
+ZNF835	TF	True	False	False				
+ZNF836	TF	True	False	False				
+ZNF837	TF	True	False	False				
+ZNF84	TF	True	False	False				
+ZNF841	TF	True	False	False				
+ZNF843	TF	True	False	False				
+ZNF844	TF	True	False	False				
+ZNF845	TF	True	False	False				
+ZNF846	TF	True	False	False				
+ZNF85	TF	True	False	False				
+ZNF850	TF	True	False	False				
+ZNF852	TF	True	False	False				
+ZNF853	TF	True	False	False				
+ZNF860	TF	True	False	False				
+ZNF865	TF	True	False	False				
+ZNF878	TF	True	False	False				
+ZNF879	TF	True	False	False				
+ZNF880	TF	True	False	False				
+ZNF883	TF	True	False	False				
+ZNF888	TF	True	False	False				
+ZNF891	TF	True	False	False				
+ZNF90	TF	True	False	False				
+ZNF91	TF	True	False	False				
+ZNF92	TF	True	False	False				
+ZNF93	TF	True	False	False				
+ZNF98	TF	True	False	False				
+ZNF99	TF	True	False	False				
+ZNHIT1	epigenetic	False	True	False		Chromatin remodeling cofactor, Histone modification erase cofactor	SRCAP	
+ZRANB3	epigenetic	False	True	False		Chromatin remodeling, Histone modification read cofactor		
+ZSCAN1	TF	True	False	False				
+ZSCAN10	TF	True	False	False				
+ZSCAN12	TF	True	False	False				
+ZSCAN16	TF	True	False	False				
+ZSCAN18	TF	True	False	False				
+ZSCAN2	TF	True	False	False				
+ZSCAN20	TF	True	False	False				
+ZSCAN21	TF	True	False	False				
+ZSCAN22	TF	True	False	False				
+ZSCAN23	TF	True	False	False				
+ZSCAN25	TF	True	False	False				
+ZSCAN26	TF	True	False	False				
+ZSCAN29	TF	True	False	False				
+ZSCAN30	TF	True	False	False				
+ZSCAN31	TF	True	False	False				
+ZSCAN32	TF	True	False	False				
+ZSCAN4	TF	True	False	False				
+ZSCAN5A	TF	True	False	False				
+ZSCAN5B	TF	True	False	False				
+ZSCAN5C	TF	True	False	False				
+ZSCAN9	TF	True	False	False				
+ZUFSP	TF	True	False	False				
+ZXDA	TF	True	False	False				
+ZXDB	TF	True	False	False				
+ZXDC	TF	True	False	False				
+ZZZ3	TF	True	True	False		Histone modification read	ATAC	
