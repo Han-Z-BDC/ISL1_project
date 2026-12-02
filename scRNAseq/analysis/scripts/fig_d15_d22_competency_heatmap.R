@@ -7,8 +7,10 @@
 #   changes do not dominate); a gene is shown once (first program in the order above).
 # Columns: the 7.4k pseudobulks (>= 20 cells) of the clusters used in the within-genotype contrasts (ENP2, ENP_FEV_high,
 #   pre_EC, pre_beta1), one column per replicate, grouped by genotype and cluster; values = TMM logCPM (7.4k logcpm.csv.gz)
-#   scaled per gene (z-score over the shown columns).
-# Output: ${PLOT_DIR} (default plot/D15_D22/competency): program_heatmap.pdf, program_heatmap_genes.csv
+#   centred within each genotype x cluster block (program_heatmap.pdf; user, 2026-12-01: "within cluster") or scaled
+#   per gene over all columns (program_heatmap_overall.pdf, supplementary).
+# Output: ${PLOT_DIR} (default plot/D15_D22/competency): program_heatmap.pdf, program_heatmap_overall.pdf,
+#   program_heatmap_genes.csv
 # Usage (from the fig_regen folder): Rscript analysis/scripts/fig_d15_d22_competency_heatmap.R
 suppressPackageStartupMessages({ library(data.table); library(ggplot2) })
 CD <- Sys.getenv("CD_DIR", "/scratch/alpine/hzhu10@xsede.org/ISL1_scRNAseq/out_all/day_analysis/integration_D15_D22_endocrine_alpha_beta_EC/trajectory/competency_de")
@@ -42,18 +44,26 @@ x[, col := factor(sprintf("%s %s", c(alpha = "A", beta = "B", EC = "EC")[group],
                   levels = c("A rep1", "A rep2", "B rep1", "B rep2", "EC rep1", "EC rep2"))]
 x <- merge(x, sel[, .(gene, program, logCPM)], by = "gene")
 x[, gene := factor(gene, levels = rev(sel$gene))]
-x[, zc := pmax(pmin(z, 2.5), -2.5)]
-p <- ggplot(x, aes(col, gene, fill = zc)) + geom_tile() +
-  facet_grid(program ~ geno + cluster, scales = "free", space = "free", switch = "y") +
-  scale_fill_gradient2(low = "#2166ac", mid = "white", high = "#b2182b", limits = c(-2.5, 2.5), name = "logCPM\nz-score") +
-  labs(x = NULL, y = NULL, title = "Gene programs of the D15 progenitor groups (7.4k)",
-       subtitle = sprintf(paste0("top %d program genes per program by expression (logCPM >= %g); columns = pseudobulks ",
-                                 "(A alpha-leaning, B beta-leaning, EC EC-committed; rep1 / rep2)"), TOP_N, MIN_LOGCPM)) +
-  theme_minimal(base_size = 6) +
-  theme(panel.grid = element_blank(), axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5, size = 5),
-        axis.text.y = element_text(size = 5), strip.text.x = element_text(size = 5.5, face = "bold"),
-        strip.text.y.left = element_text(angle = 0, face = "bold", size = 6), strip.placement = "outside",
-        panel.spacing = unit(0.06, "cm"), plot.title = element_text(face = "bold", size = 7), legend.position = "right")
-ggsave(file.path(PLOT, "program_heatmap.pdf"), p, width = 7.5, height = 1.4 + 0.075 * nrow(sel), useDingbats = FALSE,
-       limitsize = FALSE)
-cat("wrote", file.path(PLOT, "program_heatmap.pdf"), "\n")
+# two scalings (user, 2026-12-01: "within cluster"): main = logCPM centred within each genotype x cluster block (log2
+# difference from the block mean), as the DE compares groups within clusters; overall = z-score over all columns
+# (supplementary view of where the genes are expressed)
+x[, wc := logcpm - mean(logcpm), by = .(gene, genotype, cluster)]
+draw <- function(v, lim, lab, f, sub2) {
+  x[, val := pmax(pmin(get(v), lim), -lim)]
+  p <- ggplot(x, aes(col, gene, fill = val)) + geom_tile() +
+    facet_grid(program ~ geno + cluster, scales = "free", space = "free", switch = "y") +
+    scale_fill_gradient2(low = "#2166ac", mid = "white", high = "#b2182b", limits = c(-lim, lim), name = lab) +
+    labs(x = NULL, y = NULL, title = "Gene programs of the D15 progenitor groups (7.4k)",
+         subtitle = sprintf(paste0("top %d program genes per program by expression (logCPM >= %g); columns = pseudobulks ",
+                                   "(A alpha-leaning, B beta-leaning, EC EC-committed; rep1 / rep2)\n%s"), TOP_N, MIN_LOGCPM, sub2)) +
+    theme_minimal(base_size = 6) +
+    theme(panel.grid = element_blank(), axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5, size = 5),
+          axis.text.y = element_text(size = 5), strip.text.x = element_text(size = 5.5, face = "bold"),
+          strip.text.y.left = element_text(angle = 0, face = "bold", size = 6), strip.placement = "outside",
+          panel.spacing = unit(0.06, "cm"), plot.title = element_text(face = "bold", size = 7), legend.position = "right")
+  ggsave(file.path(PLOT, f), p, width = 7.5, height = 1.4 + 0.075 * nrow(sel), useDingbats = FALSE, limitsize = FALSE)
+  cat("wrote", file.path(PLOT, f), "\n")
+}
+draw("wc", 1.5, "log2 vs\ncluster mean", "program_heatmap.pdf",
+     "colour = logCPM minus the mean of its genotype x cluster block")
+draw("z", 2.5, "logCPM\nz-score", "program_heatmap_overall.pdf", "colour = z-score over all columns")
