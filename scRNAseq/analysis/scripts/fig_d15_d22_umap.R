@@ -4,7 +4,7 @@
 # 2026-12-02: the D15 and D22 label panels put into one UMAP, every cell in its own day's label colour, random order).
 # Style as fig_umap_labels.R: no labels on the UMAP (legend only, with cell numbers), every plotting region a square of
 # PANEL_CM, equal x / y scales (the data range centred in the square), cells drawn in a fixed random order (seed 1234).
-# Colours: stage and genotype as the 7.2d report (D15 #e08214, D22 #5e3c99; control #4393c3, KO #d6604d); labels from
+# Colours: stage and genotype as the 7.2d report (D15 #e08214, D22 #5e3c99); genotype control #1b7837, KO #762a83 (as panel D); labels from
 # study_config/annotation/label_colours.tsv (the finalized D15 endocrine and D22 colours), legend in lineage order.
 # Inputs: ${INT_DIR}/umap_scvi.csv and cells.tsv (default out_all/day_analysis/integration_D15_D22_endocrine_alpha_beta_EC).
 # Outputs in ${PLOT_DIR} (default plot/D15_D22; git-ignored):
@@ -16,7 +16,7 @@ INT <- Sys.getenv("INT_DIR", "/scratch/alpine/hzhu10@xsede.org/ISL1_scRNAseq/out
 PLOT <- Sys.getenv("PLOT_DIR", "plot/D15_D22"); dir.create(file.path(PLOT, "umap_core"), showWarnings = FALSE, recursive = TRUE)
 PANEL_CM <- 6; POINT_SIZE <- 0.6; GREY <- "#e3e3e3"; SEED <- 1234; PNG_DPI <- 600
 STAGE_COL <- c(D15 = "#e08214", D22 = "#5e3c99")
-GENO_COL <- c(Control = "#4393c3", `ISL1 KO` = "#d6604d")
+GENO_COL <- c(Control = "#1b7837", `ISL1 KO` = "#762a83")   # control green, KO purple, as panel D (user, 2026-12-02)
 D15_ORDER <- c("ENP1", "ENP2", "ENP_FEV_high", "pre_EC", "pre_beta1", "pre_beta2", "pre_alpha_KO", "pre_alpha")
 D22_ORDER <- c("SC_beta", "SC_alpha", "SC_EC1", "SC_EC2")
 pal <- fread("study_config/annotation/label_colours.tsv"); pal <- setNames(pal$colour, pal$label)
