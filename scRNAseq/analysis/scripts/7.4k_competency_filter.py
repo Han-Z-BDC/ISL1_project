@@ -7,7 +7,7 @@ the heatmap").
                    of PP-hepatic cells and in >= 3 x the endocrine fraction (control samples carry more hepatic cells,
                    so these genes read as "lower in KO")
 Each de_<contrast>.csv gets the two flags and program_filtered. Filtering applies to the KO vs control contrasts only
-(KO_vs_ctr_*: program_filtered = "-" for flagged genes): within a genotype both groups come from the same samples, so
+(de_KO_vs_ctr_* and de_pooled_KO_vs_ctr_*: program_filtered = "-" for flagged genes): within a genotype both groups come from the same samples, so
 line-wide and ambient differences cancel, and the hepatic rule also catches progenitor genes (THRB, VIM, HES1, CCND1);
 in the other contrasts program_filtered = program and the flags are columns only. hepatic_ambient.csv lists the hepatic
 genes. Written in place (reruns overwrite).
@@ -58,7 +58,7 @@ for f in sorted(OD.glob("de_*.csv")):
     d = pd.read_csv(f, keep_default_na=False)
     d["line_wide"] = d.gene.isin(lw)
     d["hepatic_ambient"] = d.gene.isin(hs)
-    flt = f.stem.startswith("de_KO_vs_ctr")
+    flt = "KO_vs_ctr" in f.stem   # de_KO_vs_ctr_* and de_pooled_KO_vs_ctr_*
     d["program_filtered"] = np.where(flt & (d.line_wide | d.hepatic_ambient), "-", d.program)
     d.to_csv(f, index=False)
     n0 = (d.program != "-").sum(); n1 = (d.program_filtered != "-").sum()
