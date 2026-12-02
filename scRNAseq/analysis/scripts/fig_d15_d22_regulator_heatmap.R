@@ -13,7 +13,8 @@
 #   log2FC, FDR, program call; alpha_beta_KO_specific = the interaction (KO alpha - KO beta) - (ctr alpha - ctr beta)
 #   (user, 2026-12-02: "add the interaction contrast"): FDR < 0.05 there = the alpha / beta difference changes in the KO; expr_logCPM / expr_pct = the higher group's mean logCPM and detected fraction in the
 #   contrast that defined the row (control when called there, otherwise KO).
-# Heatmap regulator_heatmap<TAG>.pdf: all those regulators; rows grouped by program, then called in (both, control, KO),
+# Heatmap regulator_heatmap<TAG>.pdf: the top TOP_N regulators per program x called-in block by |log2FC| plus the "*"
+#   genes (user, 2026-12-02: "Top 5 + always keep the * genes"); rows grouped by program, then called in (both, control, KO),
 #   |log2FC|; left = gene names and one "called in" column (user, 2026-12-02: "I just need TF names, wether they are
 #   called in Ctr, KO or both"); "*" after it (alpha / beta rows) = alpha_beta_KO_specific FDR < 0.05, the alpha - beta
 #   difference changes in the KO (user, 2026-12-02: "mark the interaction-significant genes in the heatmap"); columns = 7.4k pseudobulks (>= 20 cells) of the
@@ -28,6 +29,7 @@ suppressPackageStartupMessages({ library(data.table); library(ggplot2) })
 CD <- Sys.getenv("CD_DIR", "/scratch/alpine/hzhu10@xsede.org/ISL1_scRNAseq/out_all/day_analysis/integration_D15_D22_endocrine_alpha_beta_EC/trajectory/competency_de")
 PLOT <- Sys.getenv("PLOT_DIR", "plot/D15_D22/competency"); dir.create(PLOT, showWarnings = FALSE, recursive = TRUE)
 GRP <- c(alpha = "A", beta = "B", EC = "EC")
+TOP_N <- 5
 reg <- fread("study_config/annotation/regulators.tsv")
 reg[, family_complex := fifelse(class == "epigenetic" & epi_complex != "", epi_complex, cofactor_family)]
 reg[, family_complex := fifelse(nchar(family_complex) > 22, paste0(substr(family_complex, 1, 21), "…"), family_complex)]
@@ -70,6 +72,12 @@ reg_set <- function(PFX, CLS, TAG, TITLE) {
   setcolorder(out, c("gene", "class", "family_complex", "program", "called_in", "expr_logCPM", "expr_pct"))
   fwrite(out, file.path(PLOT, sprintf("regulator_programs%s.csv", TAG)))
   print(dcast(rows, program + called_in ~ class, fun.aggregate = length, value.var = "gene"))
+  # heatmap rows (user, 2026-12-02: "Top 5 + always keep the * genes"): per program x called-in block the TOP_N genes by
+  # |log2FC| in the contrast that defines the block (rows are already ordered strongest first), plus every gene with
+  # alpha_beta_KO_specific FDR < 0.05; the table above keeps all regulators
+  rows[, star := program != "EC" & !is.na(FDR_alpha_beta_KO_specific) & FDR_alpha_beta_KO_specific < 0.05]
+  rows <- rows[rows[, .I[seq_len(.N) <= TOP_N | star], by = .(program, called_in)]$V1]
+  cat("heatmap rows:", nrow(rows), "\n")
 
   lc <- fread(file.path(CD, "logcpm.csv.gz")); s <- fread(file.path(CD, "pb_used.csv"))[cluster %in% CLS]
   x <- melt(lc[gene %in% rows$gene, c("gene", s$pb), with = FALSE], id.vars = "gene", variable.name = "pb", value.name = "logcpm")
