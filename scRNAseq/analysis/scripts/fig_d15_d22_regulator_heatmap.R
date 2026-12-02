@@ -14,7 +14,9 @@
 #   (user, 2026-12-02: "add the interaction contrast"): FDR < 0.05 there = the alpha / beta difference changes in the KO; expr_logCPM / expr_pct = the higher group's mean logCPM and detected fraction in the
 #   contrast that defined the row (control for alpha / beta when called there, otherwise KO; EC_vs_beta_both for EC).
 # Heatmap regulator_heatmap<TAG>.pdf: all those regulators; rows grouped by program, then called in (both, control, KO),
-#   class, |log2FC|; left columns = class, called in, family / complex; columns = 7.4k pseudobulks (>= 20 cells) of the
+#   class, |log2FC|; left columns = class, called in, KO change (alpha / beta rows: "*" = alpha_beta_KO_specific FDR <
+#   0.05, the alpha - beta difference changes in the KO; user, 2026-12-02: "mark the interaction-significant genes in the
+#   heatmap"), family / complex; columns = 7.4k pseudobulks (>= 20 cells) of the
 #   clusters, grouped by genotype and cluster; colour = TMM logCPM centred within each genotype x cluster block (as
 #   program_heatmap.pdf).
 # Sets: "_enp" = ENP2 + ENP_FEV_high (de_enp_*), "" = ENP2, ENP_FEV_high, pre_EC, pre_beta1 (de_*).
@@ -73,23 +75,26 @@ reg_set <- function(PFX, CLS, TAG, TITLE) {
            col = sprintf("%s %s", GRP[group], rep))]
   ann <- rbind(rows[, .(gene, geno = "", panel = "gene", col = "class", lab = as.character(class))],
                rows[, .(gene, geno = "", panel = "gene", col = "called in", lab = as.character(called_in))],
+               rows[program != "EC" & FDR_alpha_beta_KO_specific < 0.05, .(gene, geno = "", panel = "gene", col = "KO change", lab = "*")],
                rows[, .(gene, geno = "", panel = "gene", col = "family / complex", lab = family_complex)])
   pr <- rows[, .(gene, program)]
   x <- merge(x, pr, by = "gene"); ann <- merge(ann, pr, by = "gene")
   lev <- function(d) {
     d[, `:=`(gene = factor(gene, levels = rev(rows$gene)), geno = factor(geno, levels = c("", "Control", "ISL1 KO")),
              panel = factor(panel, levels = c("gene", CLS)),
-             col = factor(col, levels = c("class", "called in", "family / complex", "A rep1", "A rep2", "B rep1", "B rep2", "EC rep1", "EC rep2")))]
+             col = factor(col, levels = c("class", "called in", "KO change", "family / complex", "A rep1", "A rep2", "B rep1", "B rep2", "EC rep1", "EC rep2")))]
   }
   lev(x); lev(ann)
   x[, val := pmax(pmin(wc, 1.5), -1.5)]
   p <- ggplot() + geom_tile(data = x, aes(col, gene, fill = val)) +
-    geom_text(data = ann, aes(col, gene, label = lab), size = 1.6, hjust = 0.5) +
+    geom_text(data = ann[col != "KO change"], aes(col, gene, label = lab), size = 1.6, hjust = 0.5) +
+    geom_text(data = ann[col == "KO change"], aes(col, gene, label = lab), size = 3, vjust = 0.75, fontface = "bold") +
     facet_grid(program ~ geno + panel, scales = "free", space = "free", switch = "y") +
     scale_fill_gradient2(low = "#2166ac", mid = "white", high = "#b2182b", limits = c(-1.5, 1.5), name = "log2 vs\ncluster mean") +
     labs(x = NULL, y = NULL, title = sprintf("Transcriptional regulators in the competency programs (7.4k%s)", TITLE),
          subtitle = paste0("TFs (Lambert 2018), cofactors (AnimalTFDB 4 + LMO3 / LMO4), epigenetic (EpiFactors v2.0); ",
                            "alpha / beta: alpha vs beta program in control, KO or both; EC: EC vs beta, genotypes pooled\n",
+                           "KO change * = alpha - beta difference changes in the KO (interaction FDR < 0.05)\n",
                            "columns = pseudobulks (A alpha-leaning, B beta-leaning, EC EC-committed; rep1 / rep2); ",
                            "colour = logCPM minus the mean of its genotype x cluster block")) +
     theme_minimal(base_size = 6) +
