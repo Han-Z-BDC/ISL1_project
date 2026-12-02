@@ -1,0 +1,59 @@
+# Figure: heatmap of the gene-level competency programs (7.4k) across the D15 progenitor pseudobulks (user, 2026-12-01:
+# "filter those genes and make the heatmap").
+# Programs (7.4k de_*.csv, program_filtered: FDR < 0.05, |log2FC| >= 0.5, same sign in every contributing cluster):
+#   alpha      alpha_vs_beta_ctr up          beta       alpha_vs_beta_ctr down
+#   EC         EC_vs_beta_ctr up             EC (KO)    EC_vs_beta_KO up and not in the control EC program
+# Rows: the TOP_N program genes with the highest mean logCPM (expression-ranked, so lowly expressed genes with large fold
+#   changes do not dominate); a gene is shown once (first program in the order above).
+# Columns: the 7.4k pseudobulks (>= 20 cells) of the clusters used in the within-genotype contrasts (ENP2, ENP_FEV_high,
+#   pre_EC, pre_beta1), one column per replicate, grouped by genotype and cluster; values = TMM logCPM (7.4k logcpm.csv.gz)
+#   scaled per gene (z-score over the shown columns).
+# Output: ${PLOT_DIR} (default plot/D15_D22/competency): program_heatmap.pdf, program_heatmap_genes.csv
+# Usage (from the fig_regen folder): Rscript analysis/scripts/fig_d15_d22_competency_heatmap.R
+suppressPackageStartupMessages({ library(data.table); library(ggplot2) })
+CD <- Sys.getenv("CD_DIR", "/scratch/alpine/hzhu10@xsede.org/ISL1_scRNAseq/out_all/day_analysis/integration_D15_D22_endocrine_alpha_beta_EC/trajectory/competency_de")
+PLOT <- Sys.getenv("PLOT_DIR", "plot/D15_D22/competency"); dir.create(PLOT, showWarnings = FALSE, recursive = TRUE)
+TOP_N <- 20; MIN_LOGCPM <- 2
+CLS <- c("ENP2", "ENP_FEV_high", "pre_EC", "pre_beta1")
+GRP <- c(alpha = "alpha-leaning", beta = "beta-leaning", EC = "EC-committed")
+pal <- fread("study_config/annotation/label_colours.tsv"); pal <- setNames(pal$colour, pal$label)
+GCOL3 <- c(`alpha-leaning` = pal[["SC_alpha"]], `beta-leaning` = pal[["SC_beta"]], `EC-committed` = "#3d3d3d")
+
+rd <- function(n) fread(file.path(CD, sprintf("de_%s.csv", n)))
+ab <- rd("alpha_vs_beta_ctr"); ec <- rd("EC_vs_beta_ctr"); eck <- rd("EC_vs_beta_KO")
+prog <- rbind(ab[program_filtered == "up", .(gene, program = "alpha", logCPM, log2FC)],
+              ab[program_filtered == "down", .(gene, program = "beta", logCPM, log2FC)],
+              ec[program_filtered == "up", .(gene, program = "EC", logCPM, log2FC)],
+              eck[program_filtered == "up" & !gene %in% ec[program_filtered == "up", gene], .(gene, program = "EC (KO)", logCPM, log2FC)])
+prog <- prog[!duplicated(gene)]
+print(prog[, .N, by = program])
+sel <- prog[logCPM >= MIN_LOGCPM][order(program, -logCPM)][, head(.SD, TOP_N), by = program]
+sel[, program := factor(program, levels = c("alpha", "beta", "EC", "EC (KO)"))]
+fwrite(sel, file.path(PLOT, "program_heatmap_genes.csv"))
+
+lc <- fread(file.path(CD, "logcpm.csv.gz")); s <- fread(file.path(CD, "pb_used.csv"))
+s <- s[cluster %in% CLS]
+x <- melt(lc[gene %in% sel$gene, c("gene", s$pb), with = FALSE], id.vars = "gene", variable.name = "pb", value.name = "logcpm")
+x[, z := (logcpm - mean(logcpm)) / sd(logcpm), by = gene]
+x <- merge(x, s[, .(pb, genotype, cluster, group, rep)], by = "pb")
+x[, `:=`(geno = factor(fifelse(genotype == "ctr", "Control", "ISL1 KO"), levels = c("Control", "ISL1 KO")),
+         cluster = factor(cluster, levels = CLS), grpl = factor(GRP[group], levels = GRP))]
+x[, col := factor(sprintf("%s %s", c(alpha = "A", beta = "B", EC = "EC")[group], rep),
+                  levels = c("A rep1", "A rep2", "B rep1", "B rep2", "EC rep1", "EC rep2"))]
+x <- merge(x, sel[, .(gene, program, logCPM)], by = "gene")
+x[, gene := factor(gene, levels = rev(sel$gene))]
+x[, zc := pmax(pmin(z, 2.5), -2.5)]
+p <- ggplot(x, aes(col, gene, fill = zc)) + geom_tile() +
+  facet_grid(program ~ geno + cluster, scales = "free", space = "free", switch = "y") +
+  scale_fill_gradient2(low = "#2166ac", mid = "white", high = "#b2182b", limits = c(-2.5, 2.5), name = "logCPM\nz-score") +
+  labs(x = NULL, y = NULL, title = "Gene programs of the D15 progenitor groups (7.4k)",
+       subtitle = sprintf(paste0("top %d program genes per program by expression (logCPM >= %g); columns = pseudobulks ",
+                                 "(A alpha-leaning, B beta-leaning, EC EC-committed; rep1 / rep2)"), TOP_N, MIN_LOGCPM)) +
+  theme_minimal(base_size = 6) +
+  theme(panel.grid = element_blank(), axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5, size = 5),
+        axis.text.y = element_text(size = 5), strip.text.x = element_text(size = 5.5, face = "bold"),
+        strip.text.y.left = element_text(angle = 0, face = "bold", size = 6), strip.placement = "outside",
+        panel.spacing = unit(0.06, "cm"), plot.title = element_text(face = "bold", size = 7), legend.position = "right")
+ggsave(file.path(PLOT, "program_heatmap.pdf"), p, width = 7.5, height = 1.4 + 0.075 * nrow(sel), useDingbats = FALSE,
+       limitsize = FALSE)
+cat("wrote", file.path(PLOT, "program_heatmap.pdf"), "\n")
