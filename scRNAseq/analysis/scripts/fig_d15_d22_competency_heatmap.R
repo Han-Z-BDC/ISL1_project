@@ -3,8 +3,10 @@
 # Programs (7.4k de_*.csv, program_filtered: FDR < 0.05, |log2FC| >= 0.5, same sign in every contributing cluster):
 #   alpha      alpha_vs_beta_ctr up          beta       alpha_vs_beta_ctr down
 #   EC         EC_vs_beta_ctr up             EC (KO)    EC_vs_beta_KO up and not in the control EC program
-# Rows: the TOP_N program genes with the highest mean logCPM (expression-ranked, so lowly expressed genes with large fold
-#   changes do not dominate); a gene is shown once (first program in the order above).
+# Rows (user, 2026-12-01: "redraw with that selection"): per program the TOP_N genes with the largest |log2FC| among genes
+#   with logCPM >= MIN_LOGCPM, plus the fixed markers MARKERS when they are program genes (ARX ranked 30th by expression
+#   and was missed by the earlier expression-ranked selection); rows ordered by |log2FC|; a gene is shown once (first
+#   program in the order above); program_heatmap_genes.csv gives the reason (top |log2FC| / marker).
 # Columns: the 7.4k pseudobulks (>= 20 cells) of the clusters used in the within-genotype contrasts (ENP2, ENP_FEV_high,
 #   pre_EC, pre_beta1), one column per replicate, grouped by genotype and cluster; values = TMM logCPM (7.4k logcpm.csv.gz)
 #   centred within each genotype x cluster block (program_heatmap.pdf; user, 2026-12-01: "within cluster") or scaled
@@ -15,7 +17,8 @@
 suppressPackageStartupMessages({ library(data.table); library(ggplot2) })
 CD <- Sys.getenv("CD_DIR", "/scratch/alpine/hzhu10@xsede.org/ISL1_scRNAseq/out_all/day_analysis/integration_D15_D22_endocrine_alpha_beta_EC/trajectory/competency_de")
 PLOT <- Sys.getenv("PLOT_DIR", "plot/D15_D22/competency"); dir.create(PLOT, showWarnings = FALSE, recursive = TRUE)
-TOP_N <- 20; MIN_LOGCPM <- 2
+TOP_N <- 20; MIN_LOGCPM <- 4
+MARKERS <- c("ARX", "NEUROG3", "NKX6-1")
 CLS <- c("ENP2", "ENP_FEV_high", "pre_EC", "pre_beta1")
 GRP <- c(alpha = "alpha-leaning", beta = "beta-leaning", EC = "EC-committed")
 pal <- fread("study_config/annotation/label_colours.tsv"); pal <- setNames(pal$colour, pal$label)
@@ -29,7 +32,10 @@ prog <- rbind(ab[program_filtered == "up", .(gene, program = "alpha", logCPM, lo
               eck[program_filtered == "up" & !gene %in% ec[program_filtered == "up", gene], .(gene, program = "EC (KO)", logCPM, log2FC)])
 prog <- prog[!duplicated(gene)]
 print(prog[, .N, by = program])
-sel <- prog[logCPM >= MIN_LOGCPM][order(program, -logCPM)][, head(.SD, TOP_N), by = program]
+sel <- prog[logCPM >= MIN_LOGCPM][order(program, -abs(log2FC))][, head(.SD, TOP_N), by = program][, reason := "top |log2FC|"]
+mk <- prog[gene %in% MARKERS & !gene %in% sel$gene][, reason := "marker"]
+sel <- rbind(sel, mk)[order(program, -abs(log2FC))]
+print(sel[gene %in% MARKERS])
 sel[, program := factor(program, levels = c("alpha", "beta", "EC", "EC (KO)"))]
 fwrite(sel, file.path(PLOT, "program_heatmap_genes.csv"))
 
@@ -54,7 +60,7 @@ draw <- function(v, lim, lab, f, sub2) {
     facet_grid(program ~ geno + cluster, scales = "free", space = "free", switch = "y") +
     scale_fill_gradient2(low = "#2166ac", mid = "white", high = "#b2182b", limits = c(-lim, lim), name = lab) +
     labs(x = NULL, y = NULL, title = "Gene programs of the D15 progenitor groups (7.4k)",
-         subtitle = sprintf(paste0("top %d program genes per program by expression (logCPM >= %g); columns = pseudobulks ",
+         subtitle = sprintf(paste0("top %d program genes per program by |log2FC| (logCPM >= %g) + ARX, NEUROG3, NKX6-1\ncolumns = pseudobulks ",
                                    "(A alpha-leaning, B beta-leaning, EC EC-committed; rep1 / rep2)\n%s"), TOP_N, MIN_LOGCPM, sub2)) +
     theme_minimal(base_size = 6) +
     theme(panel.grid = element_blank(), axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5, size = 5),
