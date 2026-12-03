@@ -979,6 +979,15 @@ Cells kept after 1.3: 46,477 (per-sample table from `analysis/scripts/1.4_qc_cel
   percentile of expressing cells, stored as 8-bit levels of the cap. Search, cluster and binding-pattern filters,
   several genes stacked. Expression from a separate export (`figure_data/D15_genes_targets.csv.gz`, 2,375 genes).
 
+- Fate-bias test of the D15 progenitors, step 7.4l (user, 2026-12-03: "can i do this at single cell level?"; "yes,
+  write the NEBULA script"): genes whose expression tracks alpha / beta bias (P(alpha) / (P(alpha) + P(beta)), 7.3i)
+  within ENP2 + ENP_FEV_high, cells with P(alpha) + P(beta) >= 0.05 (user, 2026-12-03: "0.05 (as 7.4k)"; 0.3 would
+  keep 45 control and 19 KO cells). NEBULA NB mixed model on SoupX counts per genotype (~ bias + pseudotime + cluster,
+  offset library size, random intercept per sample) and with genotype x bias for the KO change; per-replicate partial
+  Spearman (pseudotime + cluster removed) must agree in sign in both replicates. Thresholds as 7.4k (10% detected,
+  FDR < 0.05, |log2FC| >= 0.5 over the bias range). Scripts written, not run yet (nebula not installed; Alpine compute
+  in maintenance).
+
 ## Open items
 
 - Step 1.4 does not yet count the NF > 0.6 cells removed at the per-day merge.
