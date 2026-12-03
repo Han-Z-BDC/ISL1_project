@@ -54,7 +54,8 @@ for c in ["P_alpha", "P_beta", "P_EC", "S", "bias", "pseudotime"]:
 if FATE == "ec":
     cells["ec_score"] = (ab["P_EC"].rank(method="average").values - 1) / (len(ab) - 1)
 cells["libsize"] = np.asarray(X.sum(axis=1)).ravel()
-assert cells.notna().all().all() and (cells["libsize"] > 0).all()
+# EC axis: bias is undefined (NaN) where P(alpha) + P(beta) = 0 (2 cells) and is not used there
+assert cells.drop(columns=["bias"] if FATE == "ec" else []).notna().all().all() and (cells["libsize"] > 0).all()
 cells.to_csv(OD / "cells.csv", index=False)
 with gzip.open(OD / "counts.mtx.gz", "wb") as f:
     scipy.io.mmwrite(f, X.T.tocoo().astype(np.int64))
