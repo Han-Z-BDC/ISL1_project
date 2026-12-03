@@ -20,6 +20,17 @@
 #   difference changes in the KO (user, 2026-12-02: "mark the interaction-significant genes in the heatmap"); columns = 7.4k pseudobulks (>= 20 cells) of the
 #   clusters, grouped by genotype and cluster; colour = TMM logCPM centred within each genotype x cluster block (as
 #   program_heatmap.pdf).
+#   The rules above (top TOP_N, "*", called-in column) apply to the "" set; the "_enp" set uses the KO-effect layout below.
+# ENP set ("_enp") with the single-cell fate-bias test 7.4l (user, 2026-12-03: "1B, group rows by KO effect"; "b": program
+#   and colours from edgeR 7.4k, KO effect from NEBULA; "Rule 1"; "Keep EC block"; "22 + all 9 EC"):
+#   KO effect (alpha / beta regulators; s = +1 alpha, -1 beta; NEBULA nebula_{ctr,KO,interaction}.csv in ${NB_DIR}):
+#     changed = NEBULA KO x bias interaction FDR < 0.05; Flipped = changed and NEBULA calls the gene on the other side
+#     (alpha <-> beta) in either genotype; Lost / Gained = changed, not flipped, s x interaction log2FC < 0 / > 0;
+#     Kept = not changed and NEBULA-called on the program's side in either genotype; "none" = neither (table only).
+#   Heatmap rows: alpha / beta regulators with a KO effect other than "none" (all of them, no top-N), in blocks
+#     program x KO effect (Kept, Flipped, Lost, Gained), then the EC regulators (all) in blocks by called in (both,
+#     Ctr, KO); each block a facet row with its label on the left, strongest |log2FC| first; no "called in" column, no "*".
+#   Table: all regulators, plus nb_{ctr,KO,int}_{log2FC,FDR}, nb_{ctr,KO}_call, nb_{ctr,KO}_convergence and ko_effect.
 # Sets: "_enp" = ENP2 + ENP_FEV_high (de_enp_*), "" = ENP2, ENP_FEV_high, pre_EC, pre_beta1 (de_*).
 # Figure text: Arial (cairo_pdf, embedded), 8 pt throughout (user, 2026-12-02: "Ctr should capitalize C, and make it
 #   narrow (chaning column labels to 8pt)"), no title; 5.1 x 7.6 in for the ENP set.
@@ -27,7 +38,9 @@
 # Usage (from the fig_regen folder, after 7.4k): Rscript analysis/scripts/fig_d15_d22_regulator_heatmap.R
 suppressPackageStartupMessages({ library(data.table); library(ggplot2) })
 CD <- Sys.getenv("CD_DIR", "/scratch/alpine/hzhu10@xsede.org/ISL1_scRNAseq/out_all/day_analysis/integration_D15_D22_endocrine_alpha_beta_EC/trajectory/competency_de")
+NB <- Sys.getenv("NB_DIR", "/scratch/alpine/hzhu10@xsede.org/ISL1_scRNAseq/out_all/day_analysis/integration_D15_D22_endocrine_alpha_beta_EC/trajectory/fate_bias_nebula")
 PLOT <- Sys.getenv("PLOT_DIR", "plot/D15_D22/competency"); dir.create(PLOT, showWarnings = FALSE, recursive = TRUE)
+KO_EFFECT <- c("Kept", "Flipped", "Lost", "Gained")
 GRP <- c(alpha = "A", beta = "B", EC = "EC")
 TOP_N <- 5
 reg <- fread("study_config/annotation/regulators.tsv")
@@ -35,7 +48,7 @@ reg[, family_complex := fifelse(class == "epigenetic" & epi_complex != "", epi_c
 reg[, family_complex := fifelse(nchar(family_complex) > 22, paste0(substr(family_complex, 1, 21), "…"), family_complex)]
 CONS <- c("alpha_vs_beta_ctr", "alpha_vs_beta_KO", "EC_vs_beta_ctr", "EC_vs_beta_KO", "EC_vs_beta_both", "alpha_beta_KO_specific")
 
-reg_set <- function(PFX, CLS, TAG, TITLE) {
+reg_set <- function(PFX, CLS, TAG, TITLE, NEBULA = FALSE) {
   de <- setNames(lapply(CONS, function(n) fread(file.path(CD, sprintf("de_%s%s.csv", PFX, n)))), CONS)
   pc <- function(n, dir) de[[n]][program_filtered == dir & gene %in% reg$gene, gene]
   a_c <- pc("alpha_vs_beta_ctr", "up"); a_k <- pc("alpha_vs_beta_KO", "up")
@@ -68,6 +81,28 @@ reg_set <- function(PFX, CLS, TAG, TITLE) {
               class = factor(class, levels = c("TF", "cofactor", "epigenetic")))]
   rows[, key := fifelse(program == "beta", lfc, -lfc)]   # strongest first within each block
   setorder(rows, program, called_in, key, gene)
+  if (NEBULA) {
+    nb <- function(f, p) { d <- fread(file.path(NB, f))
+      d <- d[, .(gene, log2FC, FDR, call = if ("call" %in% names(d)) call else NA_character_, convergence)]
+      setnames(d, c("gene", paste0("nb_", p, "_", c("log2FC", "FDR", "call", "convergence")))); d }
+    rows <- merge(rows, nb("nebula_ctr.csv", "ctr"), by = "gene", all.x = TRUE)
+    rows <- merge(rows, nb("nebula_KO.csv", "KO"), by = "gene", all.x = TRUE)
+    it <- nb("nebula_interaction.csv", "int")[, .(gene, nb_int_log2FC, nb_int_FDR)]
+    rows <- merge(rows, it, by = "gene", all.x = TRUE)
+    rows[, s := fifelse(program == "alpha", 1, -1)]
+    rows[, opp := fifelse(program == "alpha", "beta", "alpha")]
+    rows[, `:=`(own = as.character(program) == nb_ctr_call | as.character(program) == nb_KO_call,
+                other = opp == nb_ctr_call | opp == nb_KO_call,
+                changed = !is.na(nb_int_FDR) & nb_int_FDR < 0.05)]
+    rows[, ko_effect := fcase(program == "EC", "",
+                              changed & other %in% TRUE, "Flipped",
+                              changed & s * nb_int_log2FC < 0, "Lost",
+                              changed & s * nb_int_log2FC > 0, "Gained",
+                              own %in% TRUE, "Kept", default = "none")]
+    rows[, c("s", "opp", "own", "other", "changed") := NULL]
+    setorder(rows, program, called_in, key, gene)
+    print(rows[program != "EC", .N, by = .(program, ko_effect)])
+  }
   out <- copy(rows)[, c("src", "lfc", "key") := NULL]
   setcolorder(out, c("gene", "class", "family_complex", "program", "called_in", "expr_logCPM", "expr_pct"))
   fwrite(out, file.path(PLOT, sprintf("regulator_programs%s.csv", TAG)))
@@ -75,8 +110,17 @@ reg_set <- function(PFX, CLS, TAG, TITLE) {
   # heatmap rows (user, 2026-12-02: "Top 5 + always keep the * genes"): per program x called-in block the TOP_N genes by
   # |log2FC| in the contrast that defines the block (rows are already ordered strongest first), plus every gene with
   # alpha_beta_KO_specific FDR < 0.05; the table above keeps all regulators
-  rows[, star := program != "EC" & !is.na(FDR_alpha_beta_KO_specific) & FDR_alpha_beta_KO_specific < 0.05]
-  rows <- rows[rows[, .I[seq_len(.N) <= TOP_N | star], by = .(program, called_in)]$V1]
+  if (NEBULA) {
+    rows <- rows[program == "EC" | ko_effect != "none"]
+    rows[, block := fifelse(program == "EC", paste0("EC: ", called_in), paste0(program, ": ", ko_effect))]
+    BL <- c(paste0("alpha: ", KO_EFFECT), paste0("beta: ", KO_EFFECT), paste0("EC: ", c("both", "Ctr", "KO")))
+    rows[, block := factor(block, levels = intersect(BL, unique(block)))]
+    setorder(rows, block, key, gene)
+  } else {
+    rows[, star := program != "EC" & !is.na(FDR_alpha_beta_KO_specific) & FDR_alpha_beta_KO_specific < 0.05]
+    rows <- rows[rows[, .I[seq_len(.N) <= TOP_N | star], by = .(program, called_in)]$V1]
+    rows[, block := program]
+  }
   cat("heatmap rows:", nrow(rows), "\n")
 
   lc <- fread(file.path(CD, "logcpm.csv.gz")); s <- fread(file.path(CD, "pb_used.csv"))[cluster %in% CLS]
@@ -85,24 +129,28 @@ reg_set <- function(PFX, CLS, TAG, TITLE) {
   x[, wc := logcpm - mean(logcpm), by = .(gene, genotype, cluster)]
   x[, `:=`(geno = fifelse(genotype == "ctr", "Control", "ISL1 KO"), panel = cluster,
            col = sprintf("%s %s", GRP[group], rep))]
-  ann <- rows[, .(gene, geno = "", panel = "gene", col = "called in",
-                  lab = paste0(called_in, fifelse(program != "EC" & FDR_alpha_beta_KO_specific < 0.05, " *", "")))]
-  pr <- rows[, .(gene, program)]
-  x <- merge(x, pr, by = "gene"); ann <- merge(ann, pr, by = "gene")
+  pr <- rows[, .(gene, block)]
+  x <- merge(x, pr, by = "gene")
   lev <- function(d) {
     d[, `:=`(gene = factor(gene, levels = rev(rows$gene)), geno = factor(geno, levels = c("", "Control", "ISL1 KO")),
              panel = factor(panel, levels = c("gene", CLS)),
              col = factor(col, levels = c(" ", "called in", "  ", "A rep1", "A rep2", "B rep1", "B rep2", "EC rep1", "EC rep2")))]
   }
-  lev(x); lev(ann)
+  lev(x)
   x[, val := pmax(pmin(wc, 1.5), -1.5)]
-  # the called-in panel spans 3 column units (blank units either side) so its labels fit next to 10 pt-wide data columns
-  pad <- ann[, .(col = factor(c(" ", "called in", "  "), levels = levels(ann$col)), gene = gene[1], geno = geno[1], panel = panel[1]), by = program]
-  p <- ggplot() + geom_tile(data = x, aes(col, gene, fill = val)) + geom_blank(data = pad, aes(col, gene)) +
-    geom_text(data = ann[, col := factor(" ", levels = levels(col))], aes(col, gene, label = lab), size = 8 / .pt, hjust = 0.2,
-              family = "Arial") +
-    coord_cartesian(clip = "off") +
-    facet_grid(program ~ geno + panel, scales = "free", space = "free", switch = "y",
+  p <- ggplot() + geom_tile(data = x, aes(col, gene, fill = val))
+  if (!NEBULA) {
+    ann <- rows[, .(gene, geno = "", panel = "gene", col = "called in",
+                    lab = paste0(called_in, fifelse(program != "EC" & FDR_alpha_beta_KO_specific < 0.05, " *", "")))]
+    ann <- merge(ann, pr, by = "gene"); lev(ann)
+    # the called-in panel spans 3 column units (blank units either side) so its labels fit next to 10 pt-wide data columns
+    pad <- ann[, .(col = factor(c(" ", "called in", "  "), levels = levels(ann$col)), gene = gene[1], geno = geno[1], panel = panel[1]), by = block]
+    p <- p + geom_blank(data = pad, aes(col, gene)) +
+      geom_text(data = ann[, col := factor(" ", levels = levels(col))], aes(col, gene, label = lab), size = 8 / .pt, hjust = 0.2,
+                family = "Arial")
+  }
+  p <- p + coord_cartesian(clip = "off") +
+    facet_grid(block ~ geno + panel, scales = "free", space = "free", switch = "y",
                labeller = labeller(panel = function(v) ifelse(v == "gene", "", as.character(v)))) +
     scale_fill_gradient2(low = "#2166ac", mid = "white", high = "#b2182b", limits = c(-1.5, 1.5), name = "log2 vs\ncluster mean") +
     labs(x = NULL, y = NULL) +
@@ -121,5 +169,5 @@ reg_set <- function(PFX, CLS, TAG, TITLE) {
   ggsave(f, p, width = W, height = H, device = cairo_pdf, family = "Arial")
   cat("wrote", f, "and", file.path(PLOT, sprintf("regulator_programs%s.csv", TAG)), "\n")
 }
-reg_set("enp_", c("ENP2", "ENP_FEV_high"), "_enp", ", ENP2 + ENP_FEV_high")
+reg_set("enp_", c("ENP2", "ENP_FEV_high"), "_enp", ", ENP2 + ENP_FEV_high", NEBULA = TRUE)
 reg_set("", c("ENP2", "ENP_FEV_high", "pre_EC", "pre_beta1"), "", "")

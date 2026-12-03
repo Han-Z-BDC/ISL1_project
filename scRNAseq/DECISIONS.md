@@ -984,8 +984,21 @@ Cells kept after 1.3: 46,477 (per-sample table from `analysis/scripts/1.4_qc_cel
   keep 45 control and 19 KO cells). NEBULA NB mixed model on SoupX counts per genotype (~ bias + pseudotime + cluster,
   offset library size, random intercept per sample) and with genotype x bias for the KO change; per-replicate partial
   Spearman (pseudotime + cluster removed) must agree in sign in both replicates. Thresholds as 7.4k (10% detected,
-  FDR < 0.05, |log2FC| >= 0.5 over the bias range). Scripts written, not run yet (nebula not installed; Alpine compute
-  in maintenance).
+  FDR < 0.05, |log2FC| >= 0.5 over the bias range). nebula 1.5.9 in its own R library NEBULA_LIB (user: "Separate
+  library (A)"), run on amem (acpu full). 870 control / 873 KO cells; control 258 alpha / 244 beta genes, KO 483 / 379,
+  interaction 372; 7.4k ENP program genes confirmed 73 / 95 (up) and 74 / 117 (down) in control, none opposite.
+
+- ENP regulator heatmap with the single-cell fate-bias test (user, 2026-12-03): rows grouped by KO effect within
+  program ("1B, group rows by KO effect"); program and colours from edgeR 7.4k, KO effect from NEBULA 7.4l ("b");
+  "Rule 1": changed only if the NEBULA KO x bias interaction FDR < 0.05 (Flipped = NEBULA calls the gene on the other
+  side in either genotype; else Lost / Gained by the interaction sign), Kept = NEBULA-called on the program's side in
+  either genotype, interaction not significant. Rows: the 22 alpha / beta regulators with a KO effect + all 9 EC
+  regulators in blocks by called in ("Keep EC block"; "22 + all 9 EC"); no top-N cut, no "*". Alpha: Kept ARX, ASCL1,
+  LMO4, TLE1, ETS1, JADE1; Flipped PHOX2A; Lost KLF13, GADD45A; Gained FOXA1. Beta: Kept TLE3, POU2F2, TSHZ1, ZNF503,
+  NKX6-1, KLF7, NFKB1, MSL3, MNX1, PDX1; Flipped PAX6; Gained HES6. NEBULA shown apart from the heatmap ("D plus C"):
+  `fig_d15_d22_nebula_panels.R` -> nebula_scatter.pdf (control vs KO NEBULA log2FC; ARX not tested in control, left
+  out) and nebula_curves.pdf (binned expression along alpha bias for the 6 changed regulators, raw means, replicates
+  thin, mean thick). KO-effect colours Kept #9e9e9e, Flipped #e08214, Lost #4393c3, Gained #d6604d.
 
 ## Open items
 
