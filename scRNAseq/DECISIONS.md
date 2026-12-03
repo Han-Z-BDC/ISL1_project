@@ -988,23 +988,24 @@ Cells kept after 1.3: 46,477 (per-sample table from `analysis/scripts/1.4_qc_cel
   library (A)"), run on amem (acpu full). 870 control / 873 KO cells; control 258 alpha / 244 beta genes, KO 483 / 379,
   interaction 372; 7.4k ENP program genes confirmed 73 / 95 (up) and 74 / 117 (down) in control, none opposite.
 
-- ENP regulator heatmap with the single-cell fate-bias test (user, 2026-12-03): rows grouped by KO effect within
-  program ("1B, group rows by KO effect"); program and colours from edgeR 7.4k, KO effect from NEBULA 7.4l ("b");
-  "Rule 1": changed only if the NEBULA KO x bias interaction FDR < 0.05 (Flipped = NEBULA calls the gene on the other
-  side in either genotype; else Lost / Gained by the interaction sign), Kept = NEBULA-called on the program's side in
-  either genotype, interaction not significant. Rows: the 22 alpha / beta regulators with a KO effect + all 9 EC
-  regulators in blocks by called in ("Keep EC block"; "22 + all 9 EC"); no top-N cut, no "*". Alpha: Kept ARX, ASCL1,
-  LMO4, TLE1, ETS1, JADE1; Flipped PHOX2A; Lost KLF13, GADD45A; Gained FOXA1. Beta: Kept TLE3, POU2F2, TSHZ1, ZNF503,
-  NKX6-1, KLF7, NFKB1, MSL3, MNX1, PDX1; Flipped PAX6; Gained HES6. NEBULA shown apart from the heatmap ("D plus C"):
-  `fig_d15_d22_nebula_panels.R` -> nebula_scatter.pdf (control vs KO NEBULA log2FC; ARX not tested in control, left
-  out) and nebula_curves.pdf (binned expression along alpha bias for the 6 changed regulators, raw means, not adjusted for pseudotime / cluster (user, 2026-12-03: "Keep raw"), replicates
-  thin, mean thick). KO-effect colours Kept #9e9e9e, Flipped #e08214, Lost #4393c3, Gained #d6604d. Heatmap then set to exactly the 28
-  genes of the figure draft in the draft's layout (user, 2026-12-03: "exactly the same genes in the pic I sent, but
-  group them (within each genotype category) based on KO effect"; layout "A"): program facets, called-in groups (both /
-  Ctr / KO), within each ordered Kept, Flipped, Gained, n.s.; two label columns "called in" and "KO effect"; n.s. = no
-  NEBULA call (TFAP2C, ZNF385B, THRB, GADD45G, DLX5, ERBB4, MED17; TFAP2C not tested); EC rows without KO effect; no
-  "*". KLF13 and GADD45A (Lost) are not in the heatmap; they stay in the NEBULA panels. Scatter: 80 x 80
-  pt panel, 8 pt text, labels on the 6 changed regulators only ("Only the 6 changed").
+- ENP regulator heatmap with the single-cell fate-bias test (user, 2026-12-03; rebuilt "from scratch": "plot genes
+  (transcriptional regulators) that are defining alpha, beta and ec competency ... use nebula to define KO effect,
+  maximum 28 genes"; "can we include more genes if we don't show EC genes"; "include SIM1 ... exclude one gene in the
+  beta kept"; "drop XBP1 and build it"). Program and colours from edgeR 7.4k, KO effect from NEBULA 7.4l ("b"); "Rule
+  1": changed only if the NEBULA KO x bias interaction FDR < 0.05 (Flipped = NEBULA calls the gene on the other side in
+  either genotype; else Lost / Gained by the interaction sign), Kept = NEBULA-called on the program's side in either
+  genotype. 28 alpha / beta regulators, no EC: the 22 that edgeR calls and NEBULA supports (or calls changed) + 5
+  NEBULA-only regulators called in both genotypes (IRX2, FOXP2, RORA, NKX2-2, ZBTB7C; XBP1 and Y-linked TBL1Y left out)
+  + SIM1 (NEBULA only, Flipped). Alpha: Kept ARX, LMO4, ASCL1, TLE1, ETS1, IRX2, FOXP2, RORA, JADE1; Flipped PHOX2A;
+  Lost KLF13, GADD45A; Gained FOXA1. Beta: Kept TLE3, ZBTB7C, POU2F2, TSHZ1, ZNF503, KLF7, MSL3, NKX6-1, NFKB1, NKX2-2,
+  MNX1, PDX1; Flipped PAX6, SIM1; Gained HES6. Blocks program x KO effect with the label on the left ("1B"); within a
+  block ordered by the NEBULA control log2FC (KO for ARX). NEBULA shown apart from the heatmap ("D plus C"):
+  `fig_d15_d22_nebula_panels.R` -> nebula_scatter.pdf (the 28 regulators, control vs KO NEBULA log2FC; ARX not tested
+  in control, left out; 80 x 80 pt panel, 8 pt text, labels on the changed regulators only) and nebula_curves.pdf
+  (binned expression along alpha bias for the 7 changed regulators; raw means, not adjusted for pseudotime / cluster,
+  user: "Keep raw"; replicates thin, mean thick). KO-effect colours Kept #9e9e9e, Flipped #e08214, Lost #4393c3,
+  Gained #d6604d. Table regulator_programs_enp.csv: all edgeR program regulators + the NEBULA-only heatmap genes, with
+  the NEBULA columns, ko_effect and in_heatmap.
 
 ## Open items
 

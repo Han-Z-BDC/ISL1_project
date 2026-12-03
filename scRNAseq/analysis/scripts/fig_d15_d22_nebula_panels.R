@@ -2,7 +2,8 @@
 # shown apart from the heatmap (user, 2026-12-03: "No need to show this along the heatmap"; "D plus C for the NEBULA
 # panels"). KO effect and rows as fig_d15_d22_regulator_heatmap.R ("Rule 1"), read from its table
 # regulator_programs_enp.csv (run that script first).
-# nebula_scatter.pdf (D; plotting panel 80 x 80 pt, text 8 pt): one point per alpha / beta regulator with a KO effect (Kept, Flipped, Lost, Gained); x = NEBULA
+# nebula_scatter.pdf (D; plotting panel 80 x 80 pt, text 8 pt): one point per heatmap regulator (in_heatmap, 28; KO
+#   effect Kept, Flipped, Lost, Gained); x = NEBULA
 #   log2FC along alpha bias in control, y = in ISL1 KO (log2 change from bias 0 = beta to 1 = alpha); dashed line = same
 #   in both; colour = KO effect, shape = program (circle alpha, triangle beta); open symbol = the NEBULA fit did not
 #   converge in one genotype (estimate shown, not tested); genes not tested in one genotype (detected in < 10% of its
@@ -32,7 +33,8 @@ th <- theme_classic(base_size = 8, base_family = "Arial") +
         strip.background = element_blank(), strip.text = element_text(size = 8, face = "bold"))
 
 reg <- fread(file.path(PLOT, "regulator_programs_enp.csv"), na.strings = c("", "NA"))
-reg <- reg[ko_effect %in% KO_EFFECT]
+reg <- reg[in_heatmap %in% TRUE]   # the 28 heatmap regulators
+stopifnot(nrow(reg) == 28, all(reg$ko_effect %in% KO_EFFECT))
 reg[, `:=`(ko_effect = factor(ko_effect, levels = KO_EFFECT), program = factor(program, levels = c("alpha", "beta")))]
 
 # D: control vs KO NEBULA log2FC
@@ -87,5 +89,5 @@ p <- ggplot() +
   scale_x_continuous(breaks = c(0, 0.5, 1), limits = c(0, 1), labels = c("0\nbeta", "0.5", "1\nalpha"),
                      expand = expansion(add = 0.1)) +
   labs(x = "Alpha bias", y = "Mean expression (log-normalised)") + th + theme(legend.position = "top")
-ggsave(file.path(PLOT, "nebula_curves.pdf"), p, width = 5.2, height = 3.6, device = cairo_pdf, family = "Arial")
+ggsave(file.path(PLOT, "nebula_curves.pdf"), p, width = 5.2, height = 0.6 + 1.5 * ceiling(nrow(g) / 3), device = cairo_pdf, family = "Arial")
 cat("wrote", file.path(PLOT, c("nebula_scatter.pdf", "nebula_curves.pdf")), "\n")

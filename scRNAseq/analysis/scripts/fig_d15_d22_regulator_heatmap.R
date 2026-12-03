@@ -27,13 +27,17 @@
 #     changed = NEBULA KO x bias interaction FDR < 0.05; Flipped = changed and NEBULA calls the gene on the other side
 #     (alpha <-> beta) in either genotype; Lost / Gained = changed, not flipped, s x interaction log2FC < 0 / > 0;
 #     Kept = not changed and NEBULA-called on the program's side in either genotype; "none" = neither (table only).
-#   Heatmap rows (user, 2026-12-03: "exactly the same genes in the pic I sent, but group them (within each genotype
-#     category) based on KO effect"; layout "A"): FIG_GENES, the 28 genes of the figure draft, in the draft's layout
-#     (program facets alpha / beta / EC, then called in both / Ctr / KO); within each called-in group ordered by KO
-#     effect (Kept, Flipped, Lost, Gained, n.s.), then strongest |log2FC| first. Two label columns: "called in" and
-#     "KO effect"; "n.s." = no NEBULA call and no significant interaction (TFAP2C: not tested, < 10% detected); EC rows
-#     have no KO effect (NEBULA tests alpha / beta bias only); no "*".
-#   Table: all regulators, plus nb_{ctr,KO,int}_{log2FC,FDR}, nb_{ctr,KO}_call, nb_{ctr,KO}_convergence and ko_effect.
+#   Heatmap rows (user, 2026-12-03, from scratch: "plot genes (transcriptional regulators) that are defining alpha,
+#     beta and ec competency ... use nebula to define KO effect, maximum 28 genes"; "can we include more genes if we
+#     don't show EC genes"; "include SIM1 ... exclude one gene in the beta kept"; "drop XBP1 and build it"): HEAT, 28
+#     alpha / beta regulators, no EC: (1) the 22 regulators that edgeR 7.4k calls in the alpha / beta program and NEBULA
+#     links to the same side in either genotype, or that NEBULA calls changed in the KO; (2) NEBULA-only regulators called
+#     on the same side in both genotypes (IRX2, FOXP2, RORA, NKX2-2, ZBTB7C; XBP1 and the Y-linked TBL1Y left out);
+#     (3) SIM1 (NEBULA only, Flipped). Blocks program x KO effect (Kept, Flipped, Lost, Gained), each a facet row with
+#     its label on the left; within a block ordered by the NEBULA control log2FC on the program's side (KO log2FC when
+#     not tested in control: ARX), strongest first; no label columns, no "*".
+#   Table: all edgeR program regulators plus the NEBULA-only HEAT genes (called_in "NEBULA only"), with
+#     nb_{ctr,KO,int}_{log2FC,FDR}, nb_{ctr,KO}_call, nb_{ctr,KO}_convergence, ko_effect and in_heatmap.
 # Sets: "_enp" = ENP2 + ENP_FEV_high (de_enp_*), "" = ENP2, ENP_FEV_high, pre_EC, pre_beta1 (de_*).
 # Figure text: Arial (cairo_pdf, embedded), 8 pt throughout (user, 2026-12-02: "Ctr should capitalize C, and make it
 #   narrow (chaning column labels to 8pt)"), no title; 5.1 x 7.6 in for the ENP set.
@@ -44,11 +48,12 @@ CD <- Sys.getenv("CD_DIR", "/scratch/alpine/hzhu10@xsede.org/ISL1_scRNAseq/out_a
 NB <- Sys.getenv("NB_DIR", "/scratch/alpine/hzhu10@xsede.org/ISL1_scRNAseq/out_all/day_analysis/integration_D15_D22_endocrine_alpha_beta_EC/trajectory/fate_bias_nebula")
 PLOT <- Sys.getenv("PLOT_DIR", "plot/D15_D22/competency"); dir.create(PLOT, showWarnings = FALSE, recursive = TRUE)
 KO_EFFECT <- c("Kept", "Flipped", "Lost", "Gained")
-# ENP heatmap genes limited to those of the figure draft (user, 2026-12-03: "keep your current style, just the genes
-#   remove anything that is not in the picture I sent you"): the 28 genes of the earlier top-5 heatmap
-FIG_GENES <- c("ARX", "LMO4", "ETS1", "TFAP2C", "TLE1", "PHOX2A", "ZNF385B", "THRB", "ASCL1", "FOXA1", "JADE1", "GADD45G",
-               "TLE3", "DLX5", "PAX6", "TSHZ1", "ZNF503", "ERBB4", "MED17", "POU2F2", "HES6", "PDX1",
-               "EYA4", "MYC", "ZNF250", "ZNF92", "SOX4", "ZNF32")
+# ENP heatmap genes (see the header): program as in the heatmap
+HEAT <- rbind(
+  data.table(program = "alpha", gene = c("ARX", "ASCL1", "LMO4", "TLE1", "ETS1", "JADE1", "IRX2", "FOXP2", "RORA",
+                                         "PHOX2A", "KLF13", "GADD45A", "FOXA1")),
+  data.table(program = "beta", gene = c("TLE3", "NKX6-1", "MNX1", "PDX1", "POU2F2", "TSHZ1", "ZNF503", "KLF7", "MSL3",
+                                        "NFKB1", "NKX2-2", "ZBTB7C", "PAX6", "SIM1", "HES6")))
 GRP <- c(alpha = "A", beta = "B", EC = "EC")
 TOP_N <- 5
 reg <- fread("study_config/annotation/regulators.tsv")
@@ -70,6 +75,10 @@ reg_set <- function(PFX, CLS, TAG, TITLE, NEBULA = FALSE) {
   ec <- data.table(gene = setdiff(union(e_c, e_k), rows$gene), program = "EC")
   ec[, called_in := fifelse(gene %in% e_c & gene %in% e_k, "both", fifelse(gene %in% e_c, "Ctr", "KO"))]
   rows <- rbind(rows, ec)
+  if (NEBULA) {   # HEAT genes outside the edgeR programs (selected by NEBULA)
+    stopifnot(nrow(merge(HEAT, rows, by = "gene")[program.x != program.y]) == 0)
+    rows <- rbind(rows, HEAT[!gene %in% rows$gene][, called_in := "NEBULA only"])
+  }
   # numbers per contrast
   for (n in CONS) {
     d <- de[[n]][, .(gene, log2FC, FDR, program_filtered)]
@@ -85,7 +94,7 @@ reg_set <- function(PFX, CLS, TAG, TITLE, NEBULA = FALSE) {
                       src == "alpha_vs_beta_KO", log2FC_alpha_vs_beta_KO, default = log2FC_alpha_vs_beta_ctr)]
   rows <- merge(rows, reg[, .(gene, class, family_complex)], by = "gene")
   rows[, `:=`(program = factor(program, levels = c("alpha", "beta", "EC")),
-              called_in = factor(called_in, levels = c("both", "Ctr", "KO", "opposite")),
+              called_in = factor(called_in, levels = c("both", "Ctr", "KO", "opposite", "NEBULA only")),
               class = factor(class, levels = c("TF", "cofactor", "epigenetic")))]
   rows[, key := fifelse(program == "beta", lfc, -lfc)]   # strongest first within each block
   setorder(rows, program, called_in, key, gene)
@@ -109,7 +118,8 @@ reg_set <- function(PFX, CLS, TAG, TITLE, NEBULA = FALSE) {
                               own %in% TRUE, "Kept", default = "none")]
     rows[, c("s", "opp", "own", "other", "changed") := NULL]
     setorder(rows, program, called_in, key, gene)
-    print(rows[program != "EC", .N, by = .(program, ko_effect)])
+    rows[, in_heatmap := gene %in% HEAT$gene]
+    print(rows[(in_heatmap), .N, by = .(program, ko_effect)])
   }
   out <- copy(rows)[, c("src", "lfc", "key") := NULL]
   setcolorder(out, c("gene", "class", "family_complex", "program", "called_in", "expr_logCPM", "expr_pct"))
@@ -119,11 +129,13 @@ reg_set <- function(PFX, CLS, TAG, TITLE, NEBULA = FALSE) {
   # |log2FC| in the contrast that defines the block (rows are already ordered strongest first), plus every gene with
   # alpha_beta_KO_specific FDR < 0.05; the table above keeps all regulators
   if (NEBULA) {
-    rows <- rows[gene %in% FIG_GENES]
-    rows[ko_effect == "none", ko_effect := "n.s."]
-    rows[, ko_f := factor(ko_effect, levels = c(KO_EFFECT, "n.s.", ""))]
-    setorder(rows, program, called_in, ko_f, key, gene)
-    rows[, block := program]
+    rows <- rows[gene %in% HEAT$gene]
+    stopifnot(nrow(rows) == nrow(HEAT), all(rows$ko_effect %in% KO_EFFECT))
+    rows[, block := factor(paste0(program, ": ", ko_effect),
+                           levels = c(paste0("alpha: ", KO_EFFECT), paste0("beta: ", KO_EFFECT)))]
+    rows[, block := droplevels(block)]
+    rows[, key := -fifelse(program == "alpha", 1, -1) * fifelse(is.na(nb_ctr_log2FC), nb_KO_log2FC, nb_ctr_log2FC)]
+    setorder(rows, block, key, gene)
   } else {
     rows[, star := program != "EC" & !is.na(FDR_alpha_beta_KO_specific) & FDR_alpha_beta_KO_specific < 0.05]
     rows <- rows[rows[, .I[seq_len(.N) <= TOP_N | star], by = .(program, called_in)]$V1]
@@ -148,17 +160,15 @@ reg_set <- function(PFX, CLS, TAG, TITLE, NEBULA = FALSE) {
   lev(x)
   x[, val := pmax(pmin(wc, 1.5), -1.5)]
   p <- ggplot() + geom_tile(data = x, aes(col, gene, fill = val))
-  # label columns: "called in" (and for the ENP / NEBULA set "KO effect"), each 3 column units wide (blank units either
-  # side) so the labels fit next to the 10 pt-wide data columns
-  ann <- rows[, .(gene, geno = "", panel = "gene", col = " ",
-                  lab = if (NEBULA) as.character(called_in) else
-                    paste0(called_in, fifelse(program != "EC" & FDR_alpha_beta_KO_specific < 0.05, " *", "")))]
-  if (NEBULA) ann <- rbind(ann, rows[, .(gene, geno = "", panel = "gene", col = "   ", lab = ko_effect)])
-  ann <- merge(ann, pr, by = "gene"); lev(ann)
-  pcols <- if (NEBULA) c(" ", "called in", "  ", "   ", "KO effect", "    ") else c(" ", "called in", "  ")
-  pad <- ann[, .(col = factor(pcols, levels = levels(ann$col)), gene = gene[1], geno = geno[1], panel = panel[1]), by = block]
-  p <- p + geom_blank(data = pad, aes(col, gene)) +
-    geom_text(data = ann, aes(col, gene, label = lab), size = 8 / .pt, hjust = 0.2, family = "Arial")
+  if (!NEBULA) {
+    # the called-in column spans 3 column units (blank units either side) so its labels fit next to 10 pt-wide data columns
+    ann <- rows[, .(gene, geno = "", panel = "gene", col = " ",
+                    lab = paste0(called_in, fifelse(program != "EC" & FDR_alpha_beta_KO_specific < 0.05, " *", "")))]
+    ann <- merge(ann, pr, by = "gene"); lev(ann)
+    pad <- ann[, .(col = factor(c(" ", "called in", "  "), levels = levels(ann$col)), gene = gene[1], geno = geno[1], panel = panel[1]), by = block]
+    p <- p + geom_blank(data = pad, aes(col, gene)) +
+      geom_text(data = ann, aes(col, gene, label = lab), size = 8 / .pt, hjust = 0.2, family = "Arial")
+  }
   p <- p + coord_cartesian(clip = "off") +
     facet_grid(block ~ geno + panel, scales = "free", space = "free", switch = "y",
                labeller = labeller(panel = function(v) ifelse(v == "gene", "", as.character(v)))) +
@@ -173,7 +183,7 @@ reg_set <- function(PFX, CLS, TAG, TITLE, NEBULA = FALSE) {
   # size (user, 2026-12-02: "row labels with arial 8pt, column labels with arial 10pt, no title"; "go ahead with 5.6 x 7.6
   # in" for the ENP2 + ENP_FEV_high set, 55 rows x 20 pseudobulk columns): other sets scale from it (~8.5 pt per row,
   # 12 pt per column); the explanation of the columns / marks goes in the figure legend
-  W <- 5.1 + (uniqueN(x$pb) - 20) * 10 / 72 + if (NEBULA) 0.45 else 0; H <- 7.6 + (nrow(rows) - 55) * 8.5 / 72
+  W <- 5.1 + (uniqueN(x$pb) - 20) * 10 / 72; H <- 7.6 + (nrow(rows) - 55) * 8.5 / 72
   stopifnot("Arial" %in% systemfonts::system_fonts()$family)
   f <- file.path(PLOT, sprintf("regulator_heatmap%s.pdf", TAG))
   ggsave(f, p, width = W, height = H, device = cairo_pdf, family = "Arial")
