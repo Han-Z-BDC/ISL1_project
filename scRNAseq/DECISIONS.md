@@ -997,18 +997,14 @@ Cells kept after 1.3: 46,477 (per-sample table from `analysis/scripts/1.4_qc_cel
 - ENP regulator heatmap with the single-cell fate-bias test (user, 2026-12-03; rebuilt "from scratch": "plot genes
   (transcriptional regulators) that are defining alpha, beta and ec competency ... use nebula to define KO effect,
   maximum 28 genes"; "can we include more genes if we don't show EC genes"; "include SIM1 ... exclude one gene in the
-  beta kept"; "drop XBP1 and build it"; EC block added back with its own KO effect: "Option B"). Program and colours from edgeR 7.4k, KO effect from NEBULA 7.4l ("b"); "Rule
+  beta kept"; "drop XBP1 and build it"). Program and colours from edgeR 7.4k, KO effect from NEBULA 7.4l ("b"); "Rule
   1": changed only if the NEBULA KO x bias interaction FDR < 0.05 (Flipped = NEBULA calls the gene on the other side in
   either genotype; else Lost / Gained by the interaction sign), Kept = NEBULA-called on the program's side in either
-  genotype. 43 rows: 28 alpha / beta regulators: the 22 that edgeR calls and NEBULA supports (or calls changed) + 5
+  genotype. 28 alpha / beta regulators, no EC: the 22 that edgeR calls and NEBULA supports (or calls changed) + 5
   NEBULA-only regulators called in both genotypes (IRX2, FOXP2, RORA, NKX2-2, ZBTB7C; XBP1 and Y-linked TBL1Y left out)
   + SIM1 (NEBULA only, Flipped). Alpha: Kept ARX, LMO4, ASCL1, TLE1, ETS1, IRX2, FOXP2, RORA, JADE1; Flipped PHOX2A;
   Lost KLF13, GADD45A; Gained FOXA1. Beta: Kept TLE3, ZBTB7C, POU2F2, TSHZ1, ZNF503, KLF7, MSL3, NKX6-1, NFKB1, NKX2-2,
-  MNX1, PDX1; Flipped PAX6, SIM1; Gained HES6. EC (15; KO effect by the same rule on the EC-axis NEBULA, side "EC"):
-  the edgeR EC regulators with EC-axis support (ELL2, ZNF250, ZNF32 left out) + regulators called EC in both genotypes
-  and not already alpha / beta + ZNF658 (Lost); DLX5 (edgeR beta in control only, no alpha / beta NEBULA support) shown
-  in EC only. Kept MYC, EYA4, DLX5, NEUROG3, DACH2, TLE2, LMX1A, ZNF730, LDB2, MLLT3, ZNF92, ZNF711, ZNF462; Lost
-  ZNF658; Gained SOX4. Rows grouped by program (label on the left), then KO effect; a "KO effect" label on every row right of the gene name
+  MNX1, PDX1; Flipped PAX6, SIM1; Gained HES6. Rows grouped by program (label on the left), then KO effect; a "KO effect" label on every row right of the gene name
   (user: "label the kept, Gained, lost and flipped on the right side of the gene name, one each row"); within a KO
   effect ordered by the NEBULA control log2FC (KO for ARX). NEBULA shown apart from the heatmap ("D plus C"):
   `fig_d15_d22_nebula_panels.R` (alpha / beta rows only) -> nebula_scatter.pdf (not shown in the figure, user:
@@ -1016,8 +1012,15 @@ Cells kept after 1.3: 46,477 (per-sample table from `analysis/scripts/1.4_qc_cel
   in control, left out; 80 x 80 pt panel, 8 pt text, labels on the changed regulators only) and nebula_curves.pdf
   (binned expression along alpha bias for the 7 changed regulators; raw means, not adjusted for pseudotime / cluster,
   user: "Keep raw"; replicates thin, mean thick). KO-effect colours Kept #9e9e9e, Flipped #e08214, Lost #4393c3,
-  Gained #d6604d. Table regulator_programs_enp.csv: all edgeR program regulators + the NEBULA-only heatmap genes, with
-  the NEBULA columns, ko_effect and in_heatmap.
+  Gained #d6604d. EC regulators in a separate heatmap, regulator_heatmap_enp_ec.pdf (user, 2026-12-03: "EC will be a
+  separate heatmap, so you can plot in more genes"; "A, show shared genes in both"): KO effect by the same rule on the
+  EC-axis NEBULA (side "EC"); 25 rows: called EC in both genotypes (12), changed with an EC call (3), EC in control
+  only (6), EC in KO only and edgeR EC_vs_beta (4); POU2F2, ZBTB7C, MNX1, NKX2-2 also in the beta heatmap. Kept MYC,
+  EYA4, DLX5, ZNF385B, ZNF841, NEUROG3, ZFAT, DACH2, ZBTB7C, TLE2, ZNF782, LMX1A, ZNF730, MNX1, LDB2, FEV, MLLT3,
+  ARNT2, ZNF92, ZNF711, ZNF462; Lost ZNF658; Gained POU2F2, SOX4, NKX2-2. Left out: changed genes without an EC call
+  (FOXA1, ETS1, FOXP2, CENPS, NPAS3, GTF2I), edgeR EC genes without EC-axis support (ELL2, ZNF250, ZNF32), and the
+  weaker KO-only EC calls. Table regulator_programs_enp.csv: all edgeR program regulators + the NEBULA-only heatmap genes, with
+  the NEBULA columns (nb_* alpha / beta axis, nbec_* EC axis), ko_effect, ko_effect_EC, in_heatmap and in_heatmap_EC.
 
 ## Open items
 

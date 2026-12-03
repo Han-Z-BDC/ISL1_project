@@ -37,17 +37,21 @@
 #     Flipped, Lost, Gained); one "KO effect" label column right of the gene names (user, 2026-12-03: "label the kept,
 #     Gained, lost and flipped on the right side of the gene name, one each row"); within a KO effect ordered by the
 #     NEBULA control log2FC on the program's side (KO log2FC when not tested in control: ARX), strongest first; no "*".
-#   EC block (user, 2026-12-03: "how about the EC locking genes? can we also group them based on KO effect"; "B, start
-#     with the correlation check"; EC score "Percentile (A)"; rows "Option B"): KO effect from the EC-axis NEBULA (7.4l
-#     FATE=ec, ${NBE_DIR}: expression vs the percentile of P(EC) over all D15 ENP2 + ENP_FEV_high cells), same Rule 1
-#     with side "EC" (s = +1): Flipped = changed and called "non_EC" in either genotype; Lost / Gained by the interaction
-#     sign; Kept = called "EC" in either genotype. Rows: (1) the edgeR EC regulators with EC-axis NEBULA support or a
-#     significant interaction (SOX4, EYA4, MYC, ZNF711, ZNF462, ZNF92; ELL2, ZNF250, ZNF32 left out); (2) regulators the
-#     EC-axis NEBULA calls EC in both genotypes and not already in the alpha / beta blocks (DLX5, NEUROG3, DACH2, LMX1A,
-#     TLE2, LDB2, MLLT3, ZNF730); (3) ZNF658 (Lost). DLX5 is also an edgeR beta gene (control only, no alpha / beta NEBULA
-#     support) and is shown in EC only. Ordered like the alpha / beta blocks (EC-axis control log2FC).
-#   Table: all edgeR program regulators plus the NEBULA-only HEAT genes (called_in "NEBULA only"), with
-#     nb_{ctr,KO,int}_{log2FC,FDR}, nb_{ctr,KO}_call, nb_{ctr,KO}_convergence, ko_effect and in_heatmap.
+#   EC heatmap regulator_heatmap_enp_ec.pdf (user, 2026-12-03: "how about the EC locking genes? can we also group them
+#     based on KO effect"; "B, start with the correlation check"; EC score "Percentile (A)"; "EC will be a separate
+#     heatmap, so you can plot in more genes"; "A, show shared genes in both"): KO effect ko_effect_EC from the EC-axis
+#     NEBULA (7.4l FATE=ec, ${NBE_DIR}: expression vs the percentile of P(EC) over all D15 ENP2 + ENP_FEV_high cells),
+#     same Rule 1 with side "EC" (s = +1): changed = interaction FDR < 0.05; Flipped = changed and called "non_EC" in
+#     either genotype; Lost / Gained by the interaction sign; Kept = called "EC" in either genotype. Rows (HEAT_EC, 25):
+#     regulators the EC-axis NEBULA calls EC in both genotypes (12), changed with an EC call (ZNF658, SOX4, NKX2-2), EC
+#     in control only (6), EC in KO only and an edgeR EC_vs_beta program gene (MYC, ZNF711, ZNF92, ZNF462); changed
+#     genes without an EC call (FOXA1, ETS1, FOXP2, CENPS, NPAS3, GTF2I) and edgeR EC genes without EC-axis support
+#     (ELL2, ZNF250, ZNF32) left out. Genes also in the beta heatmap (POU2F2, ZBTB7C, MNX1, NKX2-2) are shown in both.
+#     Grouped by KO effect, ordered by the EC-axis control log2FC (KO when not tested in control), strongest first.
+#   Table: all edgeR program regulators plus the NEBULA-only heatmap genes (called_in "NEBULA only"; program EC for
+#     EC-heatmap genes in no edgeR program), with nb_* (alpha / beta axis) and nbec_* (EC axis) {ctr,KO,int} log2FC /
+#     FDR, calls and convergence; ko_effect (alpha / beta rows: alpha / beta axis; EC rows: EC axis), ko_effect_EC (EC
+#     axis, every row), in_heatmap (alpha / beta heatmap) and in_heatmap_EC.
 # Sets: "_enp" = ENP2 + ENP_FEV_high (de_enp_*), "" = ENP2, ENP_FEV_high, pre_EC, pre_beta1 (de_*).
 # Figure text: Arial (cairo_pdf, embedded), 8 pt throughout (user, 2026-12-02: "Ctr should capitalize C, and make it
 #   narrow (chaning column labels to 8pt)"), no title; 5.1 x 7.6 in for the ENP set.
@@ -65,8 +69,10 @@ HEAT <- rbind(
                                          "PHOX2A", "KLF13", "GADD45A", "FOXA1")),
   data.table(program = "beta", gene = c("TLE3", "NKX6-1", "MNX1", "PDX1", "POU2F2", "TSHZ1", "ZNF503", "KLF7", "MSL3",
                                         "NFKB1", "NKX2-2", "ZBTB7C", "PAX6", "SIM1", "HES6")),
-  data.table(program = "EC", gene = c("SOX4", "EYA4", "MYC", "ZNF711", "ZNF462", "ZNF92", "DLX5", "NEUROG3", "DACH2",
-                                      "LMX1A", "TLE2", "LDB2", "MLLT3", "ZNF730", "ZNF658")))
+  data.table(program = "EC", gene = c("EYA4", "DLX5", "NEUROG3", "DACH2", "ZBTB7C", "TLE2", "LMX1A", "ZNF730", "MNX1",
+                                      "LDB2", "MLLT3", "POU2F2", "ZNF658", "SOX4", "NKX2-2", "ZNF385B", "ZNF841",
+                                      "ZFAT", "ZNF782", "FEV", "ARNT2", "MYC", "ZNF711", "ZNF92", "ZNF462")))
+HEAT_AB <- HEAT[program != "EC"]; HEAT_EC <- HEAT[program == "EC"]
 GRP <- c(alpha = "A", beta = "B", EC = "EC")
 TOP_N <- 5
 reg <- fread("study_config/annotation/regulators.tsv")
@@ -84,16 +90,13 @@ reg_set <- function(PFX, CLS, TAG, TITLE, NEBULA = FALSE) {
   opp <- intersect(c(a_c, a_k), c(b_c, b_k))
   rows <- rows[!(gene %in% opp & ((program == "alpha" & !gene %in% a_c) | (program == "beta" & !gene %in% b_c)))]
   rows[gene %in% opp, called_in := "opposite"]
-  # ENP set: a HEAT EC gene goes to EC even when edgeR also calls it alpha / beta (DLX5: edgeR beta in control only, no
-  # alpha / beta NEBULA support; EC_vs_beta up in KO and EC on the EC axis in both genotypes)
-  if (NEBULA) rows <- rows[!gene %in% HEAT[program == "EC", gene]]
   e_c <- pc("EC_vs_beta_ctr", "up"); e_k <- pc("EC_vs_beta_KO", "up")
   ec <- data.table(gene = setdiff(union(e_c, e_k), rows$gene), program = "EC")
   ec[, called_in := fifelse(gene %in% e_c & gene %in% e_k, "both", fifelse(gene %in% e_c, "Ctr", "KO"))]
   rows <- rbind(rows, ec)
   if (NEBULA) {   # HEAT genes outside the edgeR programs (selected by NEBULA)
-    stopifnot(nrow(merge(HEAT, rows, by = "gene")[program.x != program.y]) == 0)
-    rows <- rbind(rows, HEAT[!gene %in% rows$gene][, called_in := "NEBULA only"])
+    stopifnot(nrow(merge(HEAT_AB, rows, by = "gene")[program.x != program.y]) == 0)
+    rows <- rbind(rows, unique(HEAT[!gene %in% rows$gene], by = "gene")[, called_in := "NEBULA only"])
   }
   # numbers per contrast
   for (n in CONS) {
@@ -142,9 +145,13 @@ reg_set <- function(PFX, CLS, TAG, TITLE, NEBULA = FALSE) {
                               changed & s * int_lfc > 0, "Gained",
                               own %in% TRUE, "Kept", default = "none")]
     rows[, c("s", "opp", "own", "other", "changed", "int_lfc") := NULL]
+    chg <- !is.na(rows$nbec_int_FDR) & rows$nbec_int_FDR < 0.05
+    rows[, ko_effect_EC := fcase(chg & (nbec_ctr_call %in% "non_EC" | nbec_KO_call %in% "non_EC"), "Flipped",
+                                 chg & nbec_int_log2FC < 0, "Lost", chg & nbec_int_log2FC > 0, "Gained",
+                                 nbec_ctr_call %in% "EC" | nbec_KO_call %in% "EC", "Kept", default = "none")]
     setorder(rows, program, called_in, key, gene)
-    rows[, in_heatmap := gene %in% HEAT$gene]
-    print(rows[(in_heatmap), .N, by = .(program, ko_effect)])
+    rows[, `:=`(in_heatmap = gene %in% HEAT_AB$gene, in_heatmap_EC = gene %in% HEAT_EC$gene)]
+    print(rows[(in_heatmap), .N, by = .(program, ko_effect)]); print(rows[(in_heatmap_EC), .N, by = ko_effect_EC])
   }
   out <- copy(rows)[, c("src", "lfc", "key") := NULL]
   setcolorder(out, c("gene", "class", "family_complex", "program", "called_in", "expr_logCPM", "expr_pct"))
@@ -154,18 +161,27 @@ reg_set <- function(PFX, CLS, TAG, TITLE, NEBULA = FALSE) {
   # |log2FC| in the contrast that defines the block (rows are already ordered strongest first), plus every gene with
   # alpha_beta_KO_specific FDR < 0.05; the table above keeps all regulators
   if (NEBULA) {
-    rows <- rows[gene %in% HEAT$gene]
-    stopifnot(nrow(rows) == nrow(HEAT), all(rows$ko_effect %in% KO_EFFECT))
-    rows[, ko_f := factor(ko_effect, levels = KO_EFFECT)]
-    rows[, key := fifelse(program == "EC", -fifelse(is.na(nbec_ctr_log2FC), nbec_KO_log2FC, nbec_ctr_log2FC),
-                          -fifelse(program == "alpha", 1, -1) * fifelse(is.na(nb_ctr_log2FC), nb_KO_log2FC, nb_ctr_log2FC))]
-    setorder(rows, program, ko_f, key, gene)
-    rows[, block := droplevels(program)]
+    ab <- rows[gene %in% HEAT_AB$gene]
+    stopifnot(nrow(ab) == nrow(HEAT_AB), all(ab$ko_effect %in% KO_EFFECT))
+    ab[, key := -fifelse(program == "alpha", 1, -1) * fifelse(is.na(nb_ctr_log2FC), nb_KO_log2FC, nb_ctr_log2FC)]
+    ec <- rows[gene %in% HEAT_EC$gene]   # shared genes keep their table program there; shown as EC here
+    stopifnot(nrow(ec) == nrow(HEAT_EC), all(ec$ko_effect_EC %in% KO_EFFECT))
+    ec[, `:=`(program = factor("EC", levels = levels(program)), ko_effect = ko_effect_EC,
+              key = -fifelse(is.na(nbec_ctr_log2FC), nbec_KO_log2FC, nbec_ctr_log2FC))]
+    ord <- function(d) { d <- copy(d)[, ko_f := factor(ko_effect, levels = KO_EFFECT)]; setorder(d, program, ko_f, key, gene)
+      d[, block := droplevels(program)]; d }
+    ab <- ord(ab); ec <- ord(ec)
+    draw(ab, TAG, CLS, NEBULA); draw(ec, paste0(TAG, "_ec"), CLS, NEBULA)
   } else {
     rows[, star := program != "EC" & !is.na(FDR_alpha_beta_KO_specific) & FDR_alpha_beta_KO_specific < 0.05]
     rows <- rows[rows[, .I[seq_len(.N) <= TOP_N | star], by = .(program, called_in)]$V1]
     rows[, block := program]
+    draw(rows, TAG, CLS, NEBULA)
   }
+}
+
+# heatmap of the chosen rows (rows: gene, program, block, label columns; ordered top to bottom)
+draw <- function(rows, TAG, CLS, NEBULA) {
   cat("heatmap rows:", nrow(rows), "\n")
 
   lc <- fread(file.path(CD, "logcpm.csv.gz")); s <- fread(file.path(CD, "pb_used.csv"))[cluster %in% CLS]
@@ -214,7 +230,7 @@ reg_set <- function(PFX, CLS, TAG, TITLE, NEBULA = FALSE) {
   stopifnot("Arial" %in% systemfonts::system_fonts()$family)
   f <- file.path(PLOT, sprintf("regulator_heatmap%s.pdf", TAG))
   ggsave(f, p, width = W, height = H, device = cairo_pdf, family = "Arial")
-  cat("wrote", f, "and", file.path(PLOT, sprintf("regulator_programs%s.csv", TAG)), "\n")
+  cat("wrote", f, "\n")
 }
 reg_set("enp_", c("ENP2", "ENP_FEV_high"), "_enp", ", ENP2 + ENP_FEV_high", NEBULA = TRUE)
 reg_set("", c("ENP2", "ENP_FEV_high", "pre_EC", "pre_beta1"), "", "")
