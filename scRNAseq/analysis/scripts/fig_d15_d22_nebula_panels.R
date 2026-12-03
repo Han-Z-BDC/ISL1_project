@@ -2,11 +2,12 @@
 # shown apart from the heatmap (user, 2026-12-03: "No need to show this along the heatmap"; "D plus C for the NEBULA
 # panels"). KO effect and rows as fig_d15_d22_regulator_heatmap.R ("Rule 1"), read from its table
 # regulator_programs_enp.csv (run that script first).
-# nebula_scatter.pdf (D): one point per alpha / beta regulator with a KO effect (Kept, Flipped, Lost, Gained); x = NEBULA
+# nebula_scatter.pdf (D; plotting panel 80 x 80 pt, text 8 pt): one point per alpha / beta regulator with a KO effect (Kept, Flipped, Lost, Gained); x = NEBULA
 #   log2FC along alpha bias in control, y = in ISL1 KO (log2 change from bias 0 = beta to 1 = alpha); dashed line = same
 #   in both; colour = KO effect, shape = program (circle alpha, triangle beta); open symbol = the NEBULA fit did not
 #   converge in one genotype (estimate shown, not tested); genes not tested in one genotype (detected in < 10% of its
-#   cells) are left out and listed in the console output.
+#   cells) are left out and listed in the console output. Labels: the changed regulators only (user, 2026-12-03:
+#   "Only the 6 changed"); the Kept ones are named in the heatmap.
 # nebula_curves.pdf (C): the changed regulators (Flipped, Lost, Gained): mean log-normalised expression
 #   (log1p(count / libsize x 1e4), SoupX counts of the 7.4l cells: D15 ENP2 + ENP_FEV_high, P(alpha) + P(beta) >= 0.05)
 #   in 5 equal-width alpha-bias bins (0-1); thin lines = replicates, thick = their mean; control green #1b7837, KO
@@ -17,7 +18,7 @@
 # Inputs: ${NB_DIR} (7.4l fate_bias_nebula: nebula_ctr.csv, nebula_KO.csv, counts.mtx.gz, genes.txt, cells.csv),
 #   ${PLOT_DIR}/regulator_programs_enp.csv. Output: ${PLOT_DIR} (default plot/D15_D22/competency); reruns overwrite.
 # Usage (after fig_d15_d22_regulator_heatmap.R): Rscript analysis/scripts/fig_d15_d22_nebula_panels.R
-suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(ggrepel); library(Matrix) })
+suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(ggrepel); library(Matrix); library(grid) })
 NB <- Sys.getenv("NB_DIR", "/scratch/alpine/hzhu10@xsede.org/ISL1_scRNAseq/out_all/day_analysis/integration_D15_D22_endocrine_alpha_beta_EC/trajectory/fate_bias_nebula")
 PLOT <- Sys.getenv("PLOT_DIR", "plot/D15_D22/competency")
 KO_EFFECT <- c("Kept", "Flipped", "Lost", "Gained")
@@ -40,21 +41,26 @@ if (nrow(d) < nrow(reg)) cat("not tested in one genotype, left out of the scatte
                              paste(setdiff(reg$gene, d$gene), collapse = ", "), "\n")
 d[, conv := nb_ctr_convergence == 1 & nb_KO_convergence == 1]
 d[, shp := interaction(program, conv)]
-rx <- range(c(0, d$nb_ctr_log2FC)) + c(-0.6, 0.6); ry <- range(c(0, d$nb_KO_log2FC)) + c(-0.6, 0.6)
+lim <- range(c(0, d$nb_ctr_log2FC, d$nb_KO_log2FC)) + c(-0.6, 0.6)   # same range on both axes: square panel, diagonal at 45 degrees
 p <- ggplot(d, aes(nb_ctr_log2FC, nb_KO_log2FC)) +
   geom_hline(yintercept = 0, colour = "grey70", linewidth = 0.3) + geom_vline(xintercept = 0, colour = "grey70", linewidth = 0.3) +
   geom_abline(slope = 1, intercept = 0, linetype = "dashed", colour = "grey50", linewidth = 0.3) +
-  geom_point(aes(colour = ko_effect, fill = ko_effect, shape = shp), size = 1.4, stroke = 0.5) +
-  geom_text_repel(aes(label = gene, colour = ko_effect), size = 8 / .pt, family = "Arial", max.overlaps = Inf,
-                  min.segment.length = 0, segment.size = 0.2, box.padding = 0.35, point.padding = 0.15, force = 3,
+  geom_point(aes(colour = ko_effect, fill = ko_effect, shape = shp), size = 1, stroke = 0.4) +
+  geom_text_repel(data = d[ko_effect != "Kept"], aes(label = gene, colour = ko_effect), size = 8 / .pt, family = "Arial", max.overlaps = Inf,
+                  min.segment.length = 0, segment.size = 0.2, box.padding = 0.12, point.padding = 0.05, force = 2,
                   max.iter = 20000, show.legend = FALSE, seed = 1) +
   scale_colour_manual(values = EFF_COL, name = "KO effect", drop = FALSE) +
   scale_fill_manual(values = EFF_COL, guide = "none") +
   scale_shape_manual(values = c(alpha.TRUE = 21, beta.TRUE = 24, alpha.FALSE = 1, beta.FALSE = 2),
                      breaks = c("alpha.TRUE", "beta.TRUE"), labels = c("alpha", "beta"), name = "Program") +
-  coord_equal(xlim = rx, ylim = ry, expand = FALSE) +
-  labs(x = "log2FC along alpha bias, Control", y = "log2FC along alpha bias, ISL1 KO") + th
-ggsave(file.path(PLOT, "nebula_scatter.pdf"), p, width = 3.9, height = 3.1, device = cairo_pdf, family = "Arial")
+  coord_equal(xlim = lim, ylim = lim, expand = FALSE) +
+  labs(x = "log2FC along alpha bias\nControl", y = "log2FC along alpha bias\nISL1 KO") + th +
+  theme(panel.widths = unit(80, "pt"), panel.heights = unit(80, "pt"), legend.box = "horizontal",
+        legend.key.size = unit(9, "pt"), legend.spacing.x = unit(2, "pt"), legend.box.spacing = unit(4, "pt"))   # user, 2026-12-03: "80ptx 80pt, and text 8pt"
+tf <- tempfile(fileext = ".pdf"); cairo_pdf(tf, family = "Arial")   # measure the figure with Arial metrics
+gs <- ggplotGrob(p); W <- convertWidth(sum(gs$widths), "in", TRUE); H <- convertHeight(sum(gs$heights), "in", TRUE)
+invisible(dev.off()); unlink(tf)
+ggsave(file.path(PLOT, "nebula_scatter.pdf"), p, device = cairo_pdf, family = "Arial", width = W + 0.05, height = H + 0.05)
 
 # C: expression along alpha bias for the changed regulators
 g <- reg[ko_effect != "Kept"][order(ko_effect, program, gene)]
