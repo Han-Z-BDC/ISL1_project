@@ -998,11 +998,12 @@ Cells kept after 1.3: 46,477 (per-sample table from `analysis/scripts/1.4_qc_cel
   NKX6-1, KLF7, NFKB1, MSL3, MNX1, PDX1; Flipped PAX6; Gained HES6. NEBULA shown apart from the heatmap ("D plus C"):
   `fig_d15_d22_nebula_panels.R` -> nebula_scatter.pdf (control vs KO NEBULA log2FC; ARX not tested in control, left
   out) and nebula_curves.pdf (binned expression along alpha bias for the 6 changed regulators, raw means, not adjusted for pseudotime / cluster (user, 2026-12-03: "Keep raw"), replicates
-  thin, mean thick). KO-effect colours Kept #9e9e9e, Flipped #e08214, Lost #4393c3, Gained #d6604d. Heatmap genes then
-  limited to the 28 of the figure draft (user, 2026-12-03: "keep your current style, just the genes remove anything
-  that is not in the picture I sent you"): 21 rows, alpha Kept ARX, ASCL1, LMO4, TLE1, ETS1, JADE1 / Flipped PHOX2A /
-  Gained FOXA1; beta Kept TLE3, POU2F2, TSHZ1, ZNF503, PDX1 / Flipped PAX6 / Gained HES6; EC both EYA4, KO MYC, ZNF250,
-  ZNF92, SOX4, ZNF32 (KLF13 and GADD45A, Lost, are not in the heatmap; they stay in the NEBULA panels). Scatter: 80 x 80
+  thin, mean thick). KO-effect colours Kept #9e9e9e, Flipped #e08214, Lost #4393c3, Gained #d6604d. Heatmap then set to exactly the 28
+  genes of the figure draft in the draft's layout (user, 2026-12-03: "exactly the same genes in the pic I sent, but
+  group them (within each genotype category) based on KO effect"; layout "A"): program facets, called-in groups (both /
+  Ctr / KO), within each ordered Kept, Flipped, Gained, n.s.; two label columns "called in" and "KO effect"; n.s. = no
+  NEBULA call (TFAP2C, ZNF385B, THRB, GADD45G, DLX5, ERBB4, MED17; TFAP2C not tested); EC rows without KO effect; no
+  "*". KLF13 and GADD45A (Lost) are not in the heatmap; they stay in the NEBULA panels. Scatter: 80 x 80
   pt panel, 8 pt text, labels on the 6 changed regulators only ("Only the 6 changed").
 
 ## Open items
