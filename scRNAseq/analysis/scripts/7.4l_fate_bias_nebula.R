@@ -18,11 +18,19 @@
 # Regulators flagged from study_config/annotation/regulators.tsv (class TF / epigenetic / cofactor).
 # Writes ${OUT_DIR}/day_analysis/integration_D15_D22_endocrine_alpha_beta_EC/trajectory/fate_bias_nebula/ (reruns
 #   overwrite): nebula_{ctr,KO,interaction}.csv, summary.csv
-# Run: sbatch analysis/scripts/7.4l_fate_bias.sb   (TOOLS Rscript; nebula from ${NEBULA_LIB}, 7.4l_install_nebula.sb)
+# EC axis (FATE=ec; user, 2026-12-03: EC regulators get a KO effect too, EC score "Percentile (A)"): the same models and
+#   calls with score = ec_score (percentile of P(EC), 0 = least, 1 = most EC-fated) in place of bias, on all D15 ENP2 +
+#   ENP_FEV_high cells (no S cutoff); call "EC" = up with the EC score, "non_EC" = down; interaction call as above.
+#   Inputs / outputs in .../trajectory/fate_ec_nebula/ (same file names).
+# Run: sbatch analysis/scripts/7.4l_fate_bias.sb   (EC axis: sbatch --export=ALL,FATE=ec analysis/scripts/7.4l_fate_bias.sb)
+#   (TOOLS Rscript; nebula from ${NEBULA_LIB}, 7.4l_install_nebula.sb)
 .libPaths(c(Sys.getenv("NEBULA_LIB"), .libPaths()))
 suppressPackageStartupMessages({ library(nebula); library(Matrix); library(data.table) })
+FATE <- Sys.getenv("FATE", "bias"); stopifnot(FATE %in% c("bias", "ec"))
+SCORE <- c(bias = "bias", ec = "ec_score")[[FATE]]
+LAB <- list(bias = c(up = "alpha", down = "beta"), ec = c(up = "EC", down = "non_EC"))[[FATE]]
 od <- file.path(Sys.getenv("OUT_DIR"), "day_analysis", "integration_D15_D22_endocrine_alpha_beta_EC", "trajectory",
-                "fate_bias_nebula")
+                c(bias = "fate_bias_nebula", ec = "fate_ec_nebula")[[FATE]])
 MIN_PCT <- 0.10; LFC <- 0.5; FDR_MAX <- 0.05
 NCORE <- as.integer(Sys.getenv("SLURM_CPUS_PER_TASK", "1"))
 
@@ -31,6 +39,7 @@ cells <- fread(file.path(od, "cells.csv"))
 rownames(cnt) <- readLines(file.path(od, "genes.txt")); colnames(cnt) <- cells$cell
 stopifnot(ncol(cnt) == nrow(cells), !anyDuplicated(rownames(cnt)))
 cells[, genotype := factor(genotype, levels = c("ctr", "KO"))]
+cells[, score := get(SCORE)]
 cells[, cluster := factor(cluster, levels = c("ENP2", "ENP_FEV_high"))]
 reg <- fread(file.path(Sys.getenv("REPO_DIR"), "study_config", "annotation", "regulators.tsv"))[, .(gene, class)]
 detected <- function(idx) Matrix::rowMeans(cnt[, idx, drop = FALSE] > 0)
@@ -54,7 +63,7 @@ partial_rho <- function(genes) {
     E <- as.matrix(log1p(t(t(cnt[genes, i, drop = FALSE]) / m$libsize) * 1e4))
     R <- apply(E, 1, rank)                                   # cells x genes
     Z <- qr(model.matrix(~ pseudotime + cluster, m))
-    Rr <- qr.resid(Z, R); b <- qr.resid(Z, rank(m$bias))
+    Rr <- qr.resid(Z, R); b <- qr.resid(Z, rank(m$score))
     sd_ok <- apply(Rr, 2, sd) > 1e-8
     rho <- rep(NA_real_, length(genes)); rho[sd_ok] <- cor(Rr[, sd_ok, drop = FALSE], b)[, 1]
     rho
@@ -75,7 +84,7 @@ for (gt in c("ctr", "KO")) {
   idx <- which(cells$genotype == gt)
   genes <- names(which(detected(idx) >= MIN_PCT))
   message(sprintf("[%s] %s: %d cells, %d genes", format(Sys.time(), "%T"), gt, length(idx), length(genes)))
-  d <- tidy(run_nebula(idx, ~ bias + pseudotime + cluster, genes), "bias")
+  d <- tidy(run_nebula(idx, ~ score + pseudotime + cluster, genes), "score")
   d[, pct_detected := detected(idx)[gene]]
   rho <- partial_rho(d$gene)
   reps <- sort(unique(cells[idx]$sample))
@@ -83,22 +92,24 @@ for (gt in c("ctr", "KO")) {
   rcols <- grep("^rho_rep", names(d), value = TRUE)
   d[, reps_agree := Reduce(`&`, lapply(rcols, function(cc) !is.na(get(cc)) & sign(get(cc)) == sign(log2FC)))]
   d[, call := fifelse(convergence == 1 & !is.na(FDR) & FDR < FDR_MAX & abs(log2FC) >= LFC & reps_agree,
-                      fifelse(log2FC > 0, "alpha", "beta"), "-")]
+                      fifelse(log2FC > 0, LAB[["up"]], LAB[["down"]]), "-")]
   d <- merge(d, reg, by = "gene", all.x = TRUE)[, class := fifelse(is.na(class), "", class)]
   setorder(d, FDR, p, gene, na.last = TRUE)
   fwrite(d, file.path(od, sprintf("nebula_%s.csv", gt)))
   res[[gt]] <- d
   summ[[gt]] <- data.table(fit = gt, cells = length(idx), genes_tested = nrow(d), converged = sum(d$convergence == 1),
-                           alpha = sum(d$call == "alpha"), beta = sum(d$call == "beta"),
-                           alpha_regulators = sum(d$call == "alpha" & d$class != ""),
-                           beta_regulators = sum(d$call == "beta" & d$class != ""))
+                           up = sum(d$call == LAB[["up"]]), down = sum(d$call == LAB[["down"]]),
+                           up_regulators = sum(d$call == LAB[["up"]] & d$class != ""),
+                           down_regulators = sum(d$call == LAB[["down"]] & d$class != ""))
+  setnames(summ[[gt]], c("up", "down", "up_regulators", "down_regulators"),
+           c(LAB, paste0(LAB, "_regulators")))
 }
 
 # interaction: does the bias slope differ in the KO
 idx <- seq_len(nrow(cells))
 genes <- names(which(pmax(detected(which(cells$genotype == "ctr")), detected(which(cells$genotype == "KO"))) >= MIN_PCT))
 message(sprintf("[%s] interaction: %d cells, %d genes", format(Sys.time(), "%T"), length(idx), length(genes)))
-d <- tidy(run_nebula(idx, ~ genotype * bias + genotype * pseudotime + cluster, genes), "genotypeKO_x_bias")
+d <- tidy(run_nebula(idx, ~ genotype * score + genotype * pseudotime + cluster, genes), "genotypeKO_x_score")
 d[, call := fifelse(convergence == 1 & !is.na(FDR) & FDR < FDR_MAX & abs(log2FC) >= LFC, "trend_changed_in_KO", "-")]
 d <- merge(d, res$ctr[, .(gene, log2FC_ctr = log2FC, FDR_ctr = FDR, call_ctr = call)], by = "gene", all.x = TRUE)
 d <- merge(d, res$KO[, .(gene, log2FC_KO = log2FC, FDR_KO = FDR, call_KO = call)], by = "gene", all.x = TRUE)
