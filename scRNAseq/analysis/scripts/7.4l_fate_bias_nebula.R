@@ -18,7 +18,8 @@
 # Regulators flagged from study_config/annotation/regulators.tsv (class TF / epigenetic / cofactor).
 # Writes ${OUT_DIR}/day_analysis/integration_D15_D22_endocrine_alpha_beta_EC/trajectory/fate_bias_nebula/ (reruns
 #   overwrite): nebula_{ctr,KO,interaction}.csv, summary.csv
-# Run: sbatch analysis/scripts/7.4l_fate_bias.sb   (TOOLS Rscript; needs the nebula package)
+# Run: sbatch analysis/scripts/7.4l_fate_bias.sb   (TOOLS Rscript; nebula from ${NEBULA_LIB}, 7.4l_install_nebula.sb)
+.libPaths(c(Sys.getenv("NEBULA_LIB"), .libPaths()))
 suppressPackageStartupMessages({ library(nebula); library(Matrix); library(data.table) })
 od <- file.path(Sys.getenv("OUT_DIR"), "day_analysis", "integration_D15_D22_endocrine_alpha_beta_EC", "trajectory",
                 "fate_bias_nebula")
