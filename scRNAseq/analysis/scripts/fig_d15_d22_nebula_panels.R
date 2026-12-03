@@ -33,7 +33,7 @@ th <- theme_classic(base_size = 8, base_family = "Arial") +
         strip.background = element_blank(), strip.text = element_text(size = 8, face = "bold"))
 
 reg <- fread(file.path(PLOT, "regulator_programs_enp.csv"), na.strings = c("", "NA"))
-reg <- reg[in_heatmap %in% TRUE]   # the 28 heatmap regulators
+reg <- reg[in_heatmap %in% TRUE & program %in% c("alpha", "beta")]   # the 28 alpha / beta heatmap regulators (EC rows use the EC-axis fit)
 stopifnot(nrow(reg) == 28, all(reg$ko_effect %in% KO_EFFECT))
 reg[, `:=`(ko_effect = factor(ko_effect, levels = KO_EFFECT), program = factor(program, levels = c("alpha", "beta")))]
 
