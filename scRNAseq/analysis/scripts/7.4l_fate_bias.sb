@@ -1,11 +1,11 @@
 #!/bin/bash
 #SBATCH --job-name=isl1_int_fate_bias
 #SBATCH --account=amc-general
-#SBATCH --partition=acpu
-#SBATCH --qos=cpu-normal
+#SBATCH --partition=amem
+#SBATCH --qos=mem-normal
 #SBATCH --time=08:00:00
-#SBATCH --cpus-per-task=16
-#SBATCH --mem=60G
+#SBATCH --cpus-per-task=12
+#SBATCH --mem=256G
 #SBATCH --output=/scratch/alpine/hzhu10@xsede.org/ISL1_scRNAseq/logs/isl1_int_fate_bias.%j.out
 # Step 7.4l: genes that track alpha / beta fate bias in the D15 progenitors (ENP2 + ENP_FEV_high), single-cell NEBULA
 # mixed models + per-replicate partial Spearman; see the script headers. Needs 7.2a (merged_counts.h5ad), 7.3i and the
