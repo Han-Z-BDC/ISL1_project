@@ -978,7 +978,6 @@ Cells kept after 1.3: 46,477 (per-sample table from `analysis/scripts/1.4_qc_cel
   numbers); feature plots drawn in the browser from per-cell log1p on the D15 endocrine UMAP, capped at the 99th
   percentile of expressing cells, stored as 8-bit levels of the cap. Search, cluster and binding-pattern filters,
   several genes stacked. Expression from a separate export (`figure_data/D15_genes_targets.csv.gz`, 2,375 genes).
-
 - Fate-bias test of the D15 progenitors, step 7.4l (user, 2026-12-03: "can i do this at single cell level?"; "yes,
   write the NEBULA script"): genes whose expression tracks alpha / beta bias (P(alpha) / (P(alpha) + P(beta)), 7.3i)
   within ENP2 + ENP_FEV_high, cells with P(alpha) + P(beta) >= 0.05 (user, 2026-12-03: "0.05 (as 7.4k)"; 0.3 would
