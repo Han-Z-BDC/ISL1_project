@@ -17,7 +17,7 @@
 # DOT_ONLY=1: dot plot only, no feature plots. FEATURE_ONLY=1: feature plots only, no dot plot (user, 2026-11-24:
 #   single-gene D15 feature plots without overwriting the D15 endocrine dot plot).
 # D15_endocrine point size 1.1, as the D15 endocrine UMAPs (fig_umap_labels.R; user, 2026-11-23).
-# Usage (from scRNAseq/): Rscript analysis/scripts/fig_feature_dot.R D22 GCG ARX INS ...
+# Usage (from scRNAseq/): Rscript analysis/shared_figures/fig_feature_dot.R D22 GCG ARX INS ...
 suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(grid) })
 # output folder: plot/D22D40 (user, 2026-11-22: D22 / D40 figures in their own subfolder); override with PLOT_DIR
 PLOT <- Sys.getenv("PLOT_DIR", "plot/D22D40"); dir.create(PLOT, showWarnings = FALSE, recursive = TRUE)

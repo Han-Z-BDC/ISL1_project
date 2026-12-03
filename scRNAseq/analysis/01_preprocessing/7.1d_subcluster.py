@@ -23,7 +23,7 @@ Writes ${OUT_DIR}/day_analysis/{day}/subcluster_{name}/ (reruns overwrite):
   composition_r*.png, dotplot_genes_r*.png, dotplot_markers_r*.png
   umap3d.html                interactive 3D UMAP (colour by parent / genotype / sample / each resolution / genes)
   {day}_{name}_subclusters.html
-Run: sbatch analysis/scripts/7.1d_subcluster.sb D15 endocrine 0.2 0,1,5
+Run: sbatch analysis/01_preprocessing/7.1d_subcluster.sb D15 endocrine 0.2 0,1,5
 """
 import base64
 import importlib.util

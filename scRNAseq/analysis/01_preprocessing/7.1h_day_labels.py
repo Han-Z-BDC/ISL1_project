@@ -11,7 +11,7 @@ Writes ${OUT_DIR}/day_analysis/{day}/labels/ (reruns overwrite):
   labels.csv        barcode, sample, genotype, base cluster, label
   composition.csv   per label: cells per sample, % of all ctr / KO cells, KO_over_ctr
   umap_labels.png   SCT B UMAP coloured by label (all cells, control, KO)
-Run: sbatch analysis/scripts/7.1h_day_labels.sb D22
+Run: sbatch analysis/01_preprocessing/7.1h_day_labels.sb D22
 """
 import os
 import re

@@ -7,14 +7,14 @@
 #    side, filled = propeller FDR < 0.05.
 # Inputs (copied from Alpine, git-ignored): reports/composition/{proportions,tests}.csv (7.1l)
 # Days: DAYS env (comma list, default D22,D40); D15 (user, 2026-11-22) is drawn on its own:
-#   DAYS=D15 PLOT_DIR=plot/D15 Rscript analysis/scripts/fig_composition.R (stacked bar: composition_stacked_D15.pdf)
-# Usage (from scRNAseq/): Rscript analysis/scripts/fig_composition.R
+#   DAYS=D15 PLOT_DIR=plot/D15 Rscript analysis/shared_figures/fig_composition.R (stacked bar: composition_stacked_D15.pdf)
+# Usage (from scRNAseq/): Rscript analysis/shared_figures/fig_composition.R
 suppressPackageStartupMessages({ library(data.table); library(ggplot2) })
 # output folder: plot/D22D40 (user, 2026-11-22: D22 / D40 figures in their own subfolder); override with PLOT_DIR
 PLOT <- Sys.getenv("PLOT_DIR", "plot/D22D40"); dir.create(PLOT, showWarnings = FALSE, recursive = TRUE)
 pal <- fread("study_config/annotation/label_colours.tsv"); pal <- setNames(pal$colour, pal$label)
 # D15_endocrine (user, 2026-11-22): legend / panel order = lineage order (as fig_umap_labels.R), not the tsv order:
-#   DAYS=D15_endocrine PLOT_DIR=plot/D15 Rscript analysis/scripts/fig_composition.R
+#   DAYS=D15_endocrine PLOT_DIR=plot/D15 Rscript analysis/shared_figures/fig_composition.R
 ENDO_ORDER <- c("ENP1", "ENP2", "ENP_FEV_high", "ENP_PHOX2A+", "pre_EC", "pre_beta1", "pre_beta2", "pre_alpha",
                 "pre_alpha_KO", "pre_delta", "KO_only")
 if (identical(Sys.getenv("DAYS"), "D15_endocrine")) pal <- pal[c(ENDO_ORDER, setdiff(names(pal), ENDO_ORDER))]

@@ -10,9 +10,9 @@
 #SBATCH --output=/scratch/alpine/hzhu10@xsede.org/ISL1_scRNAseq/logs/qc_accounting.%j.out
 
 # Step 1.4: cells removed per sample per QC step -- see the .py docstring. Reads obs only.
-# Submit from the repo root: sbatch analysis/scripts/1.4_qc_cell_accounting.sb
+# Submit from the repo root: sbatch analysis/01_preprocessing/1.4_qc_cell_accounting.sb
 
 set -euo pipefail
 source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/scRNAseq/study_config/config.sh
 export OUT_DIR SAMPLE_SHEET
-"${TOOLS}/python" "${REPO_DIR}/analysis/scripts/1.4_qc_cell_accounting.py"
+"${TOOLS}/python" "${REPO_DIR}/analysis/01_preprocessing/1.4_qc_cell_accounting.py"

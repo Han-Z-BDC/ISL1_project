@@ -13,8 +13,8 @@
 #   days D15, D22, D40; variants SCT (S-G2M), SCT_A (S-G2M + %MT), SCT_B (S-G2M, MT- genes out of the HVGs)
 # Then part 2 (7.1c_day_sct_compare.sb, array 0-2) once all of a day's variants are done.
 # Submit from the repo root:
-#   j=$(sbatch --parsable analysis/scripts/7.1c_day_sct.sb)
-#   sbatch --dependency=afterok:$j --kill-on-invalid-dep=yes analysis/scripts/7.1c_day_sct_compare.sb
+#   j=$(sbatch --parsable analysis/01_preprocessing/7.1c_day_sct.sb)
+#   sbatch --dependency=afterok:$j --kill-on-invalid-dep=yes analysis/01_preprocessing/7.1c_day_sct_compare.sb
 
 set -euo pipefail
 DAYS=(D15 D22 D40); VARIANTS=(SCT SCT_A SCT_B)
@@ -22,4 +22,4 @@ DAY="${DAYS[$((SLURM_ARRAY_TASK_ID / 3))]}"; VARIANT="${VARIANTS[$((SLURM_ARRAY_
 source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/scRNAseq/study_config/config.sh
 export OUT_DIR
 echo "day ${DAY} variant ${VARIANT}"
-"${TOOLS}/Rscript" "${REPO_DIR}/analysis/scripts/7.1c_day_sct.R" "${DAY}" "${VARIANT}"
+"${TOOLS}/Rscript" "${REPO_DIR}/analysis/01_preprocessing/7.1c_day_sct.R" "${DAY}" "${VARIANT}"

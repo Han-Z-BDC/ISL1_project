@@ -25,13 +25,13 @@
 # previous one with --dependency=afternotok and resumes the run in place; leftovers are
 # cancelled when a run finishes (--kill-on-invalid-dep=yes), e.g. 2026-11-13:
 #   for r in HZ_Diff34_D40_scRNA_combined HZ_Diff37_D15_scRNA HZ_Diff37_D22_scRNA; do
-#     j=$(sbatch --parsable scripts/01_cellranger_multi.sb $r)
-#     for i in 2 3 4; do j=$(sbatch --parsable --dependency=afternotok:$j --kill-on-invalid-dep=yes scripts/01_cellranger_multi.sb $r); done
+#     j=$(sbatch --parsable analysis/00_cellranger/01_cellranger_multi.sb $r)
+#     for i in 2 3 4; do j=$(sbatch --parsable --dependency=afternotok:$j --kill-on-invalid-dep=yes analysis/00_cellranger/01_cellranger_multi.sb $r); done
 #   done
 # Rerunning resumes an interrupted run in place (same --id, same cwd).
 # Optional arguments: run_id(s) to process (default: all of RUNS). Lets each OCM channel
 # go in its own job, e.g. 2026-11-05:
-#   for r in HZ_Diff34_D40_scRNA_combined HZ_Diff37_D15_scRNA HZ_Diff37_D22_scRNA; do sbatch scripts/01_cellranger_multi.sb $r; done
+#   for r in HZ_Diff34_D40_scRNA_combined HZ_Diff37_D15_scRNA HZ_Diff37_D22_scRNA; do sbatch analysis/00_cellranger/01_cellranger_multi.sb $r; done
 
 set -euo pipefail
 

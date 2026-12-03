@@ -21,7 +21,7 @@ Writes ${OUT_DIR}/day_analysis/{day}/clustering/ (reruns overwrite):
   {day}_clusters.html
 and adds leiden_r* to obs, obsm X_pca_SCT_B / X_umap_SCT_B and the SCT_B graph to {day}_merged.h5ad
 (overwritten in place; X_pca / X_umap from the 7.1 log1p route are kept).
-Run: sbatch analysis/scripts/7.1b_day_cluster.sb D15
+Run: sbatch analysis/01_preprocessing/7.1b_day_cluster.sb D15
 """
 import base64
 import os

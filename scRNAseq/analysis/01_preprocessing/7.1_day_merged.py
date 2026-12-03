@@ -24,7 +24,7 @@ Writes ${OUT_DIR}/day_analysis/{day}/ (reruns overwrite):
   per_sample.csv           cells in, removed (NF > MAX_NF), kept, QC medians, % per phase
   umap_samples.png, umap_genotype_split.png, umap_qc.png, umap_cellcycle.png, umap_genes.png,
   {day}_summary.html
-Run: sbatch analysis/scripts/7.1_day_merged.sb D15
+Run: sbatch analysis/01_preprocessing/7.1_day_merged.sb D15
 """
 import base64
 import os

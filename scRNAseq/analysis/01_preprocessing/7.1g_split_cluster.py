@@ -11,7 +11,7 @@ Writes ${OUT_DIR}/day_analysis/{day}/clustering/split_r{res}_c{cluster}/ (reruns
   markers_s{sr}.csv       top 30 Wilcoxon markers of each subcluster vs the rest of the cluster
   umap_split.png          zoom on the cluster, coloured by subcluster at each sub-resolution
   feature_genes.png       zoom on the cluster, log1p feature plots of the genes
-Run: sbatch analysis/scripts/7.1g_split_cluster.sb D22 1.0 1 SST HHEX ...
+Run: sbatch analysis/01_preprocessing/7.1g_split_cluster.sb D22 1.0 1 SST HHEX ...
 """
 import os
 import sys

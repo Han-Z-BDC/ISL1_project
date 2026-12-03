@@ -21,7 +21,7 @@ source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/scRNAseq/study_config/config.sh
 
 # Optional argument: folder to check (default RAW_DIR). Used 2026-10-16 to re-check both the
 # scRNA folder and raw_data/ISL1_cut_N_run/7535-0002-10082026_215649 after the CUT&RUN move:
-#   sbatch scripts/00_md5_check.sb /pl/active/ZhuLab_BDC/raw_data/ISL1_cut_N_run/7535-0002-10082026_215649
+#   sbatch analysis/00_cellranger/00_md5_check.sb /pl/active/ZhuLab_BDC/raw_data/ISL1_cut_N_run/7535-0002-10082026_215649
 CHECK_DIR="${1:-${RAW_DIR}}"
 TAG=$(basename "$(dirname "${CHECK_DIR}")")
 cd "${CHECK_DIR}"

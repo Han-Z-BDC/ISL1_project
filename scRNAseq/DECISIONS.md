@@ -19,7 +19,7 @@ ctr rep1/rep2 and ISL1 KO rep1/rep2 from one OCM reaction. Sample names and orde
 | 1.3 doublets | remove scDblFinder calls only; Scrublet not run | Scrublet's automatic threshold fails on these channels (unimodal simulated scores) |
 | no cluster removal | filtering is per cell only | whole-cluster removal was rejected |
 
-Cells kept after 1.3: 46,477 (per-sample table from `analysis/scripts/1.4_qc_cell_accounting.py`).
+Cells kept after 1.3: 46,477 (per-sample table from `analysis/01_preprocessing/1.4_qc_cell_accounting.py`).
 
 ## Per-day processing (steps 7.1, 7.1c, 7.1b)
 
@@ -611,7 +611,7 @@ Cells kept after 1.3: 46,477 (per-sample table from `analysis/scripts/1.4_qc_cel
     conservative (D22 FDR 0.002-0.08, e.g. ENP / GHRL+ / hepatic 0.08). The non-endocrine decreases in KO are partly
     compositional (EC labels take ~95% of KO cells).
   - (2026-11-22, later) D40 rerun with SC_delta_GHRL (see the D40 labels): GHRL+ / SC_delta rows above replaced.
-  - Figures (local, `scRNAseq/plot/`, `analysis/scripts/fig_composition.R`): composition_{day}.pdf (bar = genotype
+  - Figures (local, `scRNAseq/plot/`, `analysis/shared_figures/fig_composition.R`): composition_{day}.pdf (bar = genotype
     mean, dots = replicates, FDR), composition_log2ratio.pdf.
 
 - KO vs control SC_EC1 / SC_EC2 similarity (step 7.1m, user, 2026-11-22; `day_analysis/ec_similarity/`), per day.
@@ -704,7 +704,7 @@ Cells kept after 1.3: 46,477 (per-sample table from `analysis/scripts/1.4_qc_cel
   ENP_PHOX2A+, pre_EC, pre_beta1 / 2, pre_alpha_KO, KO_only; pre_alpha = 526 pre_alpha + 87 pre_delta; PP-ENP = 265 ENP1
   + 203 excluded cells. Colours added to label_colours.tsv (pre_alpha, PP-ENP, PP1, PP2, PP-hepatic; ENP and
   fibroblast reuse the D22 / D40 colours). Note: D22 / D40 call their AFP-high cells "hepatic".
-  - Figures (local, plot/D15/): `PLOT_DIR=plot/D15 Rscript analysis/scripts/fig_umap_labels.R D15` -> umap_D15.pdf,
+  - Figures (local, plot/D15/): `PLOT_DIR=plot/D15 Rscript analysis/shared_figures/fig_umap_labels.R D15` -> umap_D15.pdf,
     umap_D15_genotype.pdf, umap_core/umap_D15{,_ctr,_KO}.png; exploratory cluster plots `fig_d15_overview.R`.
 - 2026-11-22 (user: "make the D15 genotype composition plots like D22 and D40"): 7.1l rerun as `D15 D22 D40` (BH FDR
   is per day, so D22 / D40 results unchanged). D15 propeller: KO higher ENP (24.6% -> 38.9%, FDR 0.002); KO lower
@@ -717,7 +717,7 @@ Cells kept after 1.3: 46,477 (per-sample table from `analysis/scripts/1.4_qc_cel
   the precursors: pre_alpha #5fa2d3 and pre_alpha_KO #b4d6ec (SC_alpha), pre_beta2 #fd8d3c and pre_beta1 #fdd49e
   (SC_beta), pre_EC #fb9a99 (SC_EC1), pre_delta #c49c94 (SC_delta); other hues: ENP1 #bcbd22 (olive), ENP2 #2ca02c
   (green), ENP_FEV_high #8e7cc3 (lavender), ENP_PHOX2A+ #4d4d4d (dark grey), KO_only #e7298a (magenta). pre_alpha is
-  shared with the whole-day D15 label, so umap_D15*.pdf / png were redrawn too. `PLOT_DIR=plot/D15 Rscript analysis/scripts/fig_umap_labels.R D15_endocrine` ->
+  shared with the whole-day D15 label, so umap_D15*.pdf / png were redrawn too. `PLOT_DIR=plot/D15 Rscript analysis/shared_figures/fig_umap_labels.R D15_endocrine` ->
   umap_D15_endocrine{,_genotype}.pdf, umap_core/umap_D15_endocrine{,_ctr,_KO}.png.
 - 2026-11-22 (user: "compare cell proportion by genotype here", D15 endocrine compartment): 7.1l takes
   `D15_endocrine` (7.1d subset, r0.6 names; sample from the barcode; proportions are of the subset's cells per
@@ -725,7 +725,7 @@ Cells kept after 1.3: 46,477 (per-sample table from `analysis/scripts/1.4_qc_cel
   pre_alpha (18.3% -> 0%), pre_beta2 (12.1% -> 0%), pre_delta (4.0% -> 0%), pre_beta1 (13.0% -> 3.4%); higher pre_EC
   (7.8% -> 23.8%), ENP_FEV_high (19.4% -> 29.1%), ENP_PHOX2A+ (7.0% -> 11.5%), ENP2 (12.0% -> 14.5%, FDR 0.04),
   pre_alpha_KO and KO_only (named for their genotype, so their test is circular); ENP1 ns. All others FDR < 1e-4.
-  `DAYS=D15_endocrine PLOT_DIR=plot/D15 Rscript analysis/scripts/fig_composition.R` (lineage order as the UMAP).
+  `DAYS=D15_endocrine PLOT_DIR=plot/D15 Rscript analysis/shared_figures/fig_composition.R` (lineage order as the UMAP).
   Stacked-bar file per day set: composition_stacked.pdf for D22 + D40, otherwise composition_stacked_{days}.pdf
   (the D15 one is now composition_stacked_D15.pdf); display names without the underscore; one-day star table headed
   "FDR".
@@ -742,7 +742,7 @@ Cells kept after 1.3: 46,477 (per-sample table from `analysis/scripts/1.4_qc_cel
   rest padj < 0.01) -> 16 genes, none a classic endocrine gene; the next subtype is mostly ENP_FEV_high. Added to the
   plot (user): TNFRSF11B (50% vs 21%; osteoprotegerin, beta-cell proliferation) and PIEZO2 (53% vs 32%; EC
   mechanosensor). D15 figure data re-exported with 11 more genes (fig_export_genes.py D15, 40 genes).
-  `DOT_ONLY=1 PLOT_DIR=plot/D15 Rscript analysis/scripts/fig_feature_dot.R D15_endocrine NEUROG3 NEUROD1 SOX4
+  `DOT_ONLY=1 PLOT_DIR=plot/D15 Rscript analysis/shared_figures/fig_feature_dot.R D15_endocrine NEUROG3 NEUROD1 SOX4
   DLK1 TNFRSF11B PIEZO2 FEV PHOX2A LMX1A ADRA2A NKX6-1 MNX1 PDX1 INS ISL1 HADH NPTX2 FXYD2 ARX GCG SST HHEX` -> dotplot_D15_endocrine.pdf.
 - 2026-11-22 (user): D22 pseudobulk correlation heatmap (fig_ec_similarity.R, ec_corr_D22.pdf) without GHRL+ (its
   single control pseudobulk); display only, the 7.1m correlations are unchanged (gene centring over all pseudobulks of
@@ -958,7 +958,7 @@ Cells kept after 1.3: 46,477 (per-sample table from `analysis/scripts/1.4_qc_cel
   weight >= 0.5, 10 equal-width bins, curve-weighted mean log1p, 3-bin moving average, no point with < 15 cells),
   control solid / KO dashed, colours = pre_beta2 / pre_alpha / pre_EC, red dashed line = KO stop on beta / alpha (KO
   95th percentile), panels 0.55 x 0.72 in as gene_patterns_curves.pdf. (2) Feature plots with the D22 / D40 function:
-  `PLOT_DIR=plot/D15 FEATURE_ONLY=1 Rscript analysis/scripts/fig_feature_dot.R D15_endocrine GENE ...` ->
+  `PLOT_DIR=plot/D15 FEATURE_ONLY=1 Rscript analysis/shared_figures/fig_feature_dot.R D15_endocrine GENE ...` ->
   `plot/D15/feature_D15_endocrine/{gene}.pdf` + `png/{gene}_{ctr,KO}.png` (control | KO, other genotype light grey,
   darker grey to red, one scale capped at the 99th percentile of expressing cells); FEATURE_ONLY skips the dot plot so
   the D15 endocrine dot plot is not overwritten; D15 endocrine point size 1.1 as its UMAPs. Genes must be in

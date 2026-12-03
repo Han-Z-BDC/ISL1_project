@@ -18,7 +18,7 @@
 # Also recreates cellranger_std/ (the pipeline's <sample>/outs/{raw,filtered}_feature_bc_matrix.h5
 # layout, see study_config/setup_links.sh) as symlinks into the PetaLibrary copy, so it survives
 # the scratch purge.
-# Submit from the repo root: sbatch scripts/02_copy_cellranger_to_petalibrary.sb
+# Submit from the repo root: sbatch analysis/00_cellranger/02_copy_cellranger_to_petalibrary.sb
 
 set -euo pipefail
 source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/scRNAseq/study_config/config.sh

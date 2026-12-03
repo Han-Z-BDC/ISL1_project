@@ -10,7 +10,7 @@ The 1.1 flags are recomputed with the pipeline's own is_mad_outlier() and qc_RNA
 against the saved passed_qc_step1_2 column, so the split matches what was actually removed.
 
 Writes ${OUT_DIR}/qc_accounting/qc_cell_accounting.tsv and qc_cell_accounting.html.
-Run: sbatch analysis/scripts/1.4_qc_cell_accounting.sb
+Run: sbatch analysis/01_preprocessing/1.4_qc_cell_accounting.sb
 """
 import base64
 import importlib.util

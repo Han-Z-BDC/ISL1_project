@@ -15,8 +15,8 @@
 #   endocrine_subclusters.csv; colours (label_colours.tsv, user 2026-11-23): dark / saturated hues of their own, none
 #   from the D22 SC_alpha / SC_beta / SC_EC1 / SC_EC2 blue, orange, red, purple, so they stay distinct on the
 #   D15 + D22 integration UMAP.
-#   Legend in ENDO_ORDER (lineage order). PLOT_DIR=plot/D15 Rscript analysis/scripts/fig_umap_labels.R D15_endocrine
-# Usage (from scRNAseq/): Rscript analysis/scripts/fig_umap_labels.R D22 D40
+#   Legend in ENDO_ORDER (lineage order). PLOT_DIR=plot/D15 Rscript analysis/shared_figures/fig_umap_labels.R D15_endocrine
+# Usage (from scRNAseq/): Rscript analysis/shared_figures/fig_umap_labels.R D22 D40
 suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(grid) })
 # output folder: plot/D22D40 (user, 2026-11-22: D22 / D40 figures in their own subfolder); override with PLOT_DIR
 PLOT <- Sys.getenv("PLOT_DIR", "plot/D22D40"); dir.create(PLOT, showWarnings = FALSE, recursive = TRUE)
