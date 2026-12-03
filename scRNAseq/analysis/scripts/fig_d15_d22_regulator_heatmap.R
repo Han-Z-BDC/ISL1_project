@@ -27,9 +27,9 @@
 #     changed = NEBULA KO x bias interaction FDR < 0.05; Flipped = changed and NEBULA calls the gene on the other side
 #     (alpha <-> beta) in either genotype; Lost / Gained = changed, not flipped, s x interaction log2FC < 0 / > 0;
 #     Kept = not changed and NEBULA-called on the program's side in either genotype; "none" = neither (table only).
-#   Heatmap rows: alpha / beta regulators with a KO effect other than "none" (all of them, no top-N), in blocks
+#   Heatmap rows: alpha / beta regulators with a KO effect other than "none", among FIG_GENES, in blocks
 #     program x KO effect (Kept, Flipped, Lost, Gained), then the EC regulators (all) in blocks by called in (both,
-#     Ctr, KO); each block a facet row with its label on the left, strongest |log2FC| first; no "called in" column, no "*".
+#     Ctr, KO; EC also limited to FIG_GENES); each block a facet row with its label on the left, strongest |log2FC| first; no "called in" column, no "*".
 #   Table: all regulators, plus nb_{ctr,KO,int}_{log2FC,FDR}, nb_{ctr,KO}_call, nb_{ctr,KO}_convergence and ko_effect.
 # Sets: "_enp" = ENP2 + ENP_FEV_high (de_enp_*), "" = ENP2, ENP_FEV_high, pre_EC, pre_beta1 (de_*).
 # Figure text: Arial (cairo_pdf, embedded), 8 pt throughout (user, 2026-12-02: "Ctr should capitalize C, and make it
@@ -41,6 +41,11 @@ CD <- Sys.getenv("CD_DIR", "/scratch/alpine/hzhu10@xsede.org/ISL1_scRNAseq/out_a
 NB <- Sys.getenv("NB_DIR", "/scratch/alpine/hzhu10@xsede.org/ISL1_scRNAseq/out_all/day_analysis/integration_D15_D22_endocrine_alpha_beta_EC/trajectory/fate_bias_nebula")
 PLOT <- Sys.getenv("PLOT_DIR", "plot/D15_D22/competency"); dir.create(PLOT, showWarnings = FALSE, recursive = TRUE)
 KO_EFFECT <- c("Kept", "Flipped", "Lost", "Gained")
+# ENP heatmap genes limited to those of the figure draft (user, 2026-12-03: "keep your current style, just the genes
+#   remove anything that is not in the picture I sent you"): the 28 genes of the earlier top-5 heatmap
+FIG_GENES <- c("ARX", "LMO4", "ETS1", "TFAP2C", "TLE1", "PHOX2A", "ZNF385B", "THRB", "ASCL1", "FOXA1", "JADE1", "GADD45G",
+               "TLE3", "DLX5", "PAX6", "TSHZ1", "ZNF503", "ERBB4", "MED17", "POU2F2", "HES6", "PDX1",
+               "EYA4", "MYC", "ZNF250", "ZNF92", "SOX4", "ZNF32")
 GRP <- c(alpha = "A", beta = "B", EC = "EC")
 TOP_N <- 5
 reg <- fread("study_config/annotation/regulators.tsv")
@@ -111,7 +116,7 @@ reg_set <- function(PFX, CLS, TAG, TITLE, NEBULA = FALSE) {
   # |log2FC| in the contrast that defines the block (rows are already ordered strongest first), plus every gene with
   # alpha_beta_KO_specific FDR < 0.05; the table above keeps all regulators
   if (NEBULA) {
-    rows <- rows[program == "EC" | ko_effect != "none"]
+    rows <- rows[(program == "EC" | ko_effect != "none") & gene %in% FIG_GENES]
     rows[, block := fifelse(program == "EC", paste0("EC: ", called_in), paste0(program, ": ", ko_effect))]
     BL <- c(paste0("alpha: ", KO_EFFECT), paste0("beta: ", KO_EFFECT), paste0("EC: ", c("both", "Ctr", "KO")))
     rows[, block := factor(block, levels = intersect(BL, unique(block)))]
