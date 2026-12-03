@@ -998,8 +998,9 @@ Cells kept after 1.3: 46,477 (per-sample table from `analysis/scripts/1.4_qc_cel
   NEBULA-only regulators called in both genotypes (IRX2, FOXP2, RORA, NKX2-2, ZBTB7C; XBP1 and Y-linked TBL1Y left out)
   + SIM1 (NEBULA only, Flipped). Alpha: Kept ARX, LMO4, ASCL1, TLE1, ETS1, IRX2, FOXP2, RORA, JADE1; Flipped PHOX2A;
   Lost KLF13, GADD45A; Gained FOXA1. Beta: Kept TLE3, ZBTB7C, POU2F2, TSHZ1, ZNF503, KLF7, MSL3, NKX6-1, NFKB1, NKX2-2,
-  MNX1, PDX1; Flipped PAX6, SIM1; Gained HES6. Blocks program x KO effect with the label on the left ("1B"); within a
-  block ordered by the NEBULA control log2FC (KO for ARX). NEBULA shown apart from the heatmap ("D plus C"):
+  MNX1, PDX1; Flipped PAX6, SIM1; Gained HES6. Rows grouped by program (label on the left), then KO effect; a "KO effect" label on every row right of the gene name
+  (user: "label the kept, Gained, lost and flipped on the right side of the gene name, one each row"); within a KO
+  effect ordered by the NEBULA control log2FC (KO for ARX). NEBULA shown apart from the heatmap ("D plus C"):
   `fig_d15_d22_nebula_panels.R` -> nebula_scatter.pdf (the 28 regulators, control vs KO NEBULA log2FC; ARX not tested
   in control, left out; 80 x 80 pt panel, 8 pt text, labels on the changed regulators only) and nebula_curves.pdf
   (binned expression along alpha bias for the 7 changed regulators; raw means, not adjusted for pseudotime / cluster,

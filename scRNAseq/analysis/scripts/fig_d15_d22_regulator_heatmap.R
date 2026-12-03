@@ -33,9 +33,10 @@
 #     alpha / beta regulators, no EC: (1) the 22 regulators that edgeR 7.4k calls in the alpha / beta program and NEBULA
 #     links to the same side in either genotype, or that NEBULA calls changed in the KO; (2) NEBULA-only regulators called
 #     on the same side in both genotypes (IRX2, FOXP2, RORA, NKX2-2, ZBTB7C; XBP1 and the Y-linked TBL1Y left out);
-#     (3) SIM1 (NEBULA only, Flipped). Blocks program x KO effect (Kept, Flipped, Lost, Gained), each a facet row with
-#     its label on the left; within a block ordered by the NEBULA control log2FC on the program's side (KO log2FC when
-#     not tested in control: ARX), strongest first; no label columns, no "*".
+#     (3) SIM1 (NEBULA only, Flipped). Rows grouped by program (facet label on the left), then by KO effect (Kept,
+#     Flipped, Lost, Gained); one "KO effect" label column right of the gene names (user, 2026-12-03: "label the kept,
+#     Gained, lost and flipped on the right side of the gene name, one each row"); within a KO effect ordered by the
+#     NEBULA control log2FC on the program's side (KO log2FC when not tested in control: ARX), strongest first; no "*".
 #   Table: all edgeR program regulators plus the NEBULA-only HEAT genes (called_in "NEBULA only"), with
 #     nb_{ctr,KO,int}_{log2FC,FDR}, nb_{ctr,KO}_call, nb_{ctr,KO}_convergence, ko_effect and in_heatmap.
 # Sets: "_enp" = ENP2 + ENP_FEV_high (de_enp_*), "" = ENP2, ENP_FEV_high, pre_EC, pre_beta1 (de_*).
@@ -131,11 +132,10 @@ reg_set <- function(PFX, CLS, TAG, TITLE, NEBULA = FALSE) {
   if (NEBULA) {
     rows <- rows[gene %in% HEAT$gene]
     stopifnot(nrow(rows) == nrow(HEAT), all(rows$ko_effect %in% KO_EFFECT))
-    rows[, block := factor(paste0(program, ": ", ko_effect),
-                           levels = c(paste0("alpha: ", KO_EFFECT), paste0("beta: ", KO_EFFECT)))]
-    rows[, block := droplevels(block)]
+    rows[, ko_f := factor(ko_effect, levels = KO_EFFECT)]
     rows[, key := -fifelse(program == "alpha", 1, -1) * fifelse(is.na(nb_ctr_log2FC), nb_KO_log2FC, nb_ctr_log2FC)]
-    setorder(rows, block, key, gene)
+    setorder(rows, program, ko_f, key, gene)
+    rows[, block := droplevels(program)]
   } else {
     rows[, star := program != "EC" & !is.na(FDR_alpha_beta_KO_specific) & FDR_alpha_beta_KO_specific < 0.05]
     rows <- rows[rows[, .I[seq_len(.N) <= TOP_N | star], by = .(program, called_in)]$V1]
@@ -160,15 +160,17 @@ reg_set <- function(PFX, CLS, TAG, TITLE, NEBULA = FALSE) {
   lev(x)
   x[, val := pmax(pmin(wc, 1.5), -1.5)]
   p <- ggplot() + geom_tile(data = x, aes(col, gene, fill = val))
-  if (!NEBULA) {
-    # the called-in column spans 3 column units (blank units either side) so its labels fit next to 10 pt-wide data columns
-    ann <- rows[, .(gene, geno = "", panel = "gene", col = " ",
-                    lab = paste0(called_in, fifelse(program != "EC" & FDR_alpha_beta_KO_specific < 0.05, " *", "")))]
-    ann <- merge(ann, pr, by = "gene"); lev(ann)
-    pad <- ann[, .(col = factor(c(" ", "called in", "  "), levels = levels(ann$col)), gene = gene[1], geno = geno[1], panel = panel[1]), by = block]
-    p <- p + geom_blank(data = pad, aes(col, gene)) +
-      geom_text(data = ann, aes(col, gene, label = lab), size = 8 / .pt, hjust = 0.2, family = "Arial")
-  }
+  # label column right of the gene names, 3 column units wide (blank units either side) so its labels fit next to the
+  # 10 pt-wide data columns: "called in" (+ "*") for the 4-cluster set, the KO effect for the ENP / NEBULA set (user,
+  # 2026-12-03: "label the kept, Gained, lost and flipped on the right side of the gene name, one each row")
+  ann <- rows[, .(gene, geno = "", panel = "gene", col = if (NEBULA) "   " else " ",
+                  lab = if (NEBULA) ko_effect else
+                    paste0(called_in, fifelse(program != "EC" & FDR_alpha_beta_KO_specific < 0.05, " *", "")))]
+  ann <- merge(ann, pr, by = "gene"); lev(ann)
+  pcols <- if (NEBULA) c("   ", "KO effect", "    ") else c(" ", "called in", "  ")
+  pad <- ann[, .(col = factor(pcols, levels = levels(ann$col)), gene = gene[1], geno = geno[1], panel = panel[1]), by = block]
+  p <- p + geom_blank(data = pad, aes(col, gene)) +
+    geom_text(data = ann, aes(col, gene, label = lab), size = 8 / .pt, hjust = 0.2, family = "Arial")
   p <- p + coord_cartesian(clip = "off") +
     facet_grid(block ~ geno + panel, scales = "free", space = "free", switch = "y",
                labeller = labeller(panel = function(v) ifelse(v == "gene", "", as.character(v)))) +
