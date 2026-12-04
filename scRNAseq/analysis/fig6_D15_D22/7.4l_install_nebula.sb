@@ -14,7 +14,7 @@
 # (A)"; the single.cell library is not modified). Dependencies already in single.cell are used from there; the missing
 # ones go to ${NEBULA_LIB}. RcppParallel and nloptr need cmake: the crested env's cmake (4.x) is linked into a temporary
 # bin folder for the build only; CMAKE_POLICY_VERSION_MINIMUM=3.5 lets cmake 4 build their bundled sources.
-# Run from the repo root: sbatch analysis/scripts/7.4l_install_nebula.sb
+# Run from the repo root: sbatch analysis/fig6_D15_D22/7.4l_install_nebula.sb
 
 set -euo pipefail
 source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/scRNAseq/study_config/config.sh
