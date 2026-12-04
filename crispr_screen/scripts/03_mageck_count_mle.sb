@@ -19,7 +19,7 @@ O=${MAGECK_DIR}/mle; mkdir -p "$O"
 LABELS=(Alpha Beta EC Unsort)
 names=(); bams=()
 for l in "${LABELS[@]}"; do
-  while IFS=$'\t' read -r sample label rep batch r1; do
+  while IFS=$'\t' read -r sample label rep batch r1 day; do
     names+=("Rep${rep}_${l}"); bams+=("${DEDUP_DIR}/${sample}_dedup_sorted.bam")
   done < <(awk -F'\t' -v l="$l" 'NR > 1 && $2 == l && $4 == 2' "$SAMPLE_SHEET")
 done

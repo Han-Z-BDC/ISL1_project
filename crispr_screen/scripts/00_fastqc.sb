@@ -15,7 +15,7 @@ source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/crispr_screen/study_config/conf
 mkdir -p "$QC_DIR"
 # FastQC names its output after the input file; link each R1 under its sample name.
 LINKS=${QC_DIR}/links; mkdir -p "$LINKS"
-tail -n +2 "$SAMPLE_SHEET" | while IFS=$'\t' read -r sample label rep batch r1; do
+tail -n +2 "$SAMPLE_SHEET" | while IFS=$'\t' read -r sample label rep batch r1 day; do
   ln -sfn "$r1" "${LINKS}/${sample}_R1.fastq.gz"
 done
 "${QC_TOOLS}/fastqc" --threads "$SLURM_CPUS_PER_TASK" --outdir "$QC_DIR" "${LINKS}"/*_R1.fastq.gz

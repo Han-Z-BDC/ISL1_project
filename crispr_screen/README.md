@@ -11,10 +11,11 @@ from this folder.
 | Population | Libraries | Raw R1 reads |
 |---|---|---|
 | Unsorted, SC-alpha, SC-beta, SC-EC | 2 screens each (`Screen_1_*`, `Screen_2_*`; batch 2) | `/pl/active/ZhuLab_BDC/raw_data/new_CRISPR_screen_cut_N_run/new_crispr_screen_xiuqing/` |
-| SC-delta | 7 sorts (`HZ232`-`HZ234` day 3, `HZ229`-`HZ230` day 5, `HZ217`-`HZ218` day 7, DMSO arm; batch 1) | `/pl/active/ZhuLab_BDC/raw_data/hESC_CRISPR_screen/` |
+| SC-delta | 7 sorts from 3 screens (`Screen_1_Delta_rep1`-`rep3` day 3, `Screen_2_Delta_rep1`-`rep2` day 5, `Screen_3_Delta_rep1`-`rep2` day 7; DMSO arm; batch 1) | `/pl/active/ZhuLab_BDC/raw_data/hESC_CRISPR_screen/` |
 
-One row per library in `study_config/samples.tsv` (sample, population label, replicate, batch, R1 file); all paths,
-reference files and environments in `study_config/config.sh`. Reference: Broad GPP Brunello library (corrected),
+One row per library in `study_config/samples.tsv` (sample, population label, replicate, batch, R1 file,
+collection day of the SC-delta sorts); sample names are the GEO sample names. All paths, reference files and
+environments in `study_config/config.sh`. Reference: Broad GPP Brunello library (corrected),
 `/pl/active/ZhuLab_BDC/genome/brunello_ref/`.
 
 ## Steps (`scripts/`, run from `crispr_screen/` on Alpine)

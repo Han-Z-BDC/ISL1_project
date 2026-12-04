@@ -1,16 +1,16 @@
-sample	label	replicate	batch	fastq_r1
-Screen_1_Unsort	Unsort	1	2	/pl/active/ZhuLab_BDC/raw_data/new_CRISPR_screen_cut_N_run/new_crispr_screen_xiuqing/Screen_1_Unsort_S1_L002_R1_001.fastq.gz
-Screen_2_Unsort	Unsort	2	2	/pl/active/ZhuLab_BDC/raw_data/new_CRISPR_screen_cut_N_run/new_crispr_screen_xiuqing/Screen_2_Unsort_S5_L002_R1_001.fastq.gz
-Screen_1_Alpha	Alpha	1	2	/pl/active/ZhuLab_BDC/raw_data/new_CRISPR_screen_cut_N_run/new_crispr_screen_xiuqing/Screen_1_Alpha_S2_L002_R1_001.fastq.gz
-Screen_2_Alpha	Alpha	2	2	/pl/active/ZhuLab_BDC/raw_data/new_CRISPR_screen_cut_N_run/new_crispr_screen_xiuqing/Screen_2_Alpha_S6_L002_R1_001.fastq.gz
-Screen_1_Beta	Beta	1	2	/pl/active/ZhuLab_BDC/raw_data/new_CRISPR_screen_cut_N_run/new_crispr_screen_xiuqing/Screen_1_Beta_S3_L002_R1_001.fastq.gz
-Screen_2_Beta	Beta	2	2	/pl/active/ZhuLab_BDC/raw_data/new_CRISPR_screen_cut_N_run/new_crispr_screen_xiuqing/Screen_2_Beta_S7_L002_R1_001.fastq.gz
-Screen_1_EC	EC	1	2	/pl/active/ZhuLab_BDC/raw_data/new_CRISPR_screen_cut_N_run/new_crispr_screen_xiuqing/Screen_1_EC_S4_L002_R1_001.fastq.gz
-Screen_2_EC	EC	2	2	/pl/active/ZhuLab_BDC/raw_data/new_CRISPR_screen_cut_N_run/new_crispr_screen_xiuqing/Screen_2_EC_S8_L002_R1_001.fastq.gz
-HZ232-DMSO-1-delta-Day3_combined	Delta	Day3_1	1	/pl/active/ZhuLab_BDC/raw_data/hESC_CRISPR_screen/HZ232-DMSO-1-delta-Day3_combined_R1.fastq.gz
-HZ233-DMSO-2-delta-Day3_combined	Delta	Day3_2	1	/pl/active/ZhuLab_BDC/raw_data/hESC_CRISPR_screen/HZ233-DMSO-2-delta-Day3_combined_R1.fastq.gz
-HZ234-DMSO-3-delta-Day3_combined	Delta	Day3_3	1	/pl/active/ZhuLab_BDC/raw_data/hESC_CRISPR_screen/HZ234-DMSO-3-delta-Day3_combined_R1.fastq.gz
-HZ229-DMSO-1-delta-Day5_combined	Delta	Day5_1	1	/pl/active/ZhuLab_BDC/raw_data/hESC_CRISPR_screen/HZ229-DMSO-1-delta-Day5_combined_R1.fastq.gz
-HZ230-DMSO-2-delta-Day5_combined	Delta	Day5_2	1	/pl/active/ZhuLab_BDC/raw_data/hESC_CRISPR_screen/HZ230-DMSO-2-delta-Day5_combined_R1.fastq.gz
-HZ217-DMSO-1-delta-Day7_combined	Delta	Day7_1	1	/pl/active/ZhuLab_BDC/raw_data/hESC_CRISPR_screen/HZ217-DMSO-1-delta-Day7_combined_R1.fastq.gz
-HZ218-DMSO-2-delta-Day7_combined	Delta	Day7_2	1	/pl/active/ZhuLab_BDC/raw_data/hESC_CRISPR_screen/HZ218-DMSO-2-delta-Day7_combined_R1.fastq.gz
+sample	label	replicate	batch	fastq_r1	day
+Screen_1_Unsort	Unsort	1	2	/pl/active/ZhuLab_BDC/raw_data/new_CRISPR_screen_cut_N_run/new_crispr_screen_xiuqing/Screen_1_Unsort_S1_L002_R1_001.fastq.gz	NA
+Screen_2_Unsort	Unsort	2	2	/pl/active/ZhuLab_BDC/raw_data/new_CRISPR_screen_cut_N_run/new_crispr_screen_xiuqing/Screen_2_Unsort_S5_L002_R1_001.fastq.gz	NA
+Screen_1_Alpha	Alpha	1	2	/pl/active/ZhuLab_BDC/raw_data/new_CRISPR_screen_cut_N_run/new_crispr_screen_xiuqing/Screen_1_Alpha_S2_L002_R1_001.fastq.gz	NA
+Screen_2_Alpha	Alpha	2	2	/pl/active/ZhuLab_BDC/raw_data/new_CRISPR_screen_cut_N_run/new_crispr_screen_xiuqing/Screen_2_Alpha_S6_L002_R1_001.fastq.gz	NA
+Screen_1_Beta	Beta	1	2	/pl/active/ZhuLab_BDC/raw_data/new_CRISPR_screen_cut_N_run/new_crispr_screen_xiuqing/Screen_1_Beta_S3_L002_R1_001.fastq.gz	NA
+Screen_2_Beta	Beta	2	2	/pl/active/ZhuLab_BDC/raw_data/new_CRISPR_screen_cut_N_run/new_crispr_screen_xiuqing/Screen_2_Beta_S7_L002_R1_001.fastq.gz	NA
+Screen_1_EC	EC	1	2	/pl/active/ZhuLab_BDC/raw_data/new_CRISPR_screen_cut_N_run/new_crispr_screen_xiuqing/Screen_1_EC_S4_L002_R1_001.fastq.gz	NA
+Screen_2_EC	EC	2	2	/pl/active/ZhuLab_BDC/raw_data/new_CRISPR_screen_cut_N_run/new_crispr_screen_xiuqing/Screen_2_EC_S8_L002_R1_001.fastq.gz	NA
+Screen_1_Delta_rep1	Delta	1	1	/pl/active/ZhuLab_BDC/raw_data/hESC_CRISPR_screen/HZ232-DMSO-1-delta-Day3_combined_R1.fastq.gz	Day3
+Screen_1_Delta_rep2	Delta	2	1	/pl/active/ZhuLab_BDC/raw_data/hESC_CRISPR_screen/HZ233-DMSO-2-delta-Day3_combined_R1.fastq.gz	Day3
+Screen_1_Delta_rep3	Delta	3	1	/pl/active/ZhuLab_BDC/raw_data/hESC_CRISPR_screen/HZ234-DMSO-3-delta-Day3_combined_R1.fastq.gz	Day3
+Screen_2_Delta_rep1	Delta	1	1	/pl/active/ZhuLab_BDC/raw_data/hESC_CRISPR_screen/HZ229-DMSO-1-delta-Day5_combined_R1.fastq.gz	Day5
+Screen_2_Delta_rep2	Delta	2	1	/pl/active/ZhuLab_BDC/raw_data/hESC_CRISPR_screen/HZ230-DMSO-2-delta-Day5_combined_R1.fastq.gz	Day5
+Screen_3_Delta_rep1	Delta	1	1	/pl/active/ZhuLab_BDC/raw_data/hESC_CRISPR_screen/HZ217-DMSO-1-delta-Day7_combined_R1.fastq.gz	Day7
+Screen_3_Delta_rep2	Delta	2	1	/pl/active/ZhuLab_BDC/raw_data/hESC_CRISPR_screen/HZ218-DMSO-2-delta-Day7_combined_R1.fastq.gz	Day7
