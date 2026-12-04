@@ -11,7 +11,7 @@
 # One-off (2026-11-19): add the trajectory R packages for step 7.3 (D15 endocrine trajectory) to the single.cell env:
 # slingshot (curves), condiments (control vs KO along the trajectory), tradeSeq (genes along pseudotime).
 # Bioconductor for the env's R 4.4; update = FALSE so no installed package is changed (adds packages only).
-# Run from the repo root: sbatch analysis/scripts/7.3_install_trajectory_r.sb
+# Run from the repo root: sbatch analysis/fig5_D15/7.3_install_trajectory_r.sb
 
 set -euo pipefail
 source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/scRNAseq/study_config/config.sh

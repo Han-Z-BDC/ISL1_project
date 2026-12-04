@@ -12,7 +12,7 @@ Writes ${OUT_DIR}/day_analysis/integration_D15_D22_endocrine/trajectory/ (reruns
   scvi_latent.csv.gz barcode x scVI_1-30 (same rows as cells.csv)
 With INT_SUBSET=<name> (user, 2026-11-19: alpha_beta_EC), everything reads and writes the 7.2 subset folder
 integration_D15_D22_endocrine_<name>/ instead: its cells, scVI latent and scVI UMAP.
-Run: sbatch analysis/scripts/7.4_prep.sb
+Run: sbatch analysis/fig6_D15_D22/7.4_prep.sb
 """
 import os
 from pathlib import Path

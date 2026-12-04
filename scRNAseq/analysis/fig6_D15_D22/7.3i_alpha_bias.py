@@ -19,8 +19,7 @@ Writes ${OUT_DIR}/day_analysis/D15/trajectory/alpha_bias/{D15,D15_D22}/ (reruns 
   check1.csv                      per subcluster x genotype x kernel: cells, S = 0, S < 0.01 / 0.05, S quantiles, medians
   correlations.csv                Spearman of the bias with P(EC) and with pseudotime (all cells, per subcluster)
   umap_{kernel}.png, hist_{kernel}.png, vs_ec_{kernel}.png, vs_pt_{kernel}.png
-Report: analysis/scripts/build_alpha_bias_report.py on the Mac.
-Run: sbatch analysis/scripts/7.3i_alpha_bias.sb   (CELLRANK_ENV python)
+Run: sbatch analysis/fig6_D15_D22/7.3i_alpha_bias.sb   (CELLRANK_ENV python)
 """
 import os
 from pathlib import Path

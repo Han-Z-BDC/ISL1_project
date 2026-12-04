@@ -18,7 +18,7 @@
 # velocyto resolves the BAM link and writes its barcode-sorted copy (cellsorted_sample_alignments.bam) next to the
 # Cell Ranger BAM, not into the output folder; those copies are kept (user, 2026-11-19), so a rerun skips the sort.
 # Writes ${OUT_DIR}/velocity/<day>/<sample>/: <sample>.loom, barcodes.tsv
-# Run from the repo root: sbatch analysis/scripts/7.3b_velocyto.sb [D15|D22]
+# Run from the repo root: sbatch analysis/fig5_D15/7.3b_velocyto.sb [D15|D22]
 
 set -euo pipefail
 source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/scRNAseq/study_config/config.sh

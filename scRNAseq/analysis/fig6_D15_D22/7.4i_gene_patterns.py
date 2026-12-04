@@ -17,7 +17,7 @@ lineage, window or stage). CellRank programs (pseudotime kernel, 7.4d) are label
 Writes ${OUT_DIR}/day_analysis/integration_D15_D22_endocrine_<subset>/trajectory/ (reruns overwrite):
   gene_pattern_curves.csv, gene_patterns[_k<k>].csv, gene_pattern_clusters[_k<k>].csv, gene_pattern_k.csv,
   gene_pattern_split_k<best>_to_k<k>.csv, gene_patterns_heatmap[_k<k>].png, gene_patterns_curves[_k<k>].png
-Run: sbatch analysis/scripts/7.4i_gene_patterns.sb [k,k,...]   (CELLRANK_ENV python; INT_SUBSET, default alpha_beta_EC)
+Run: sbatch analysis/fig6_D15_D22/7.4i_gene_patterns.sb [k,k,...]   (CELLRANK_ENV python; INT_SUBSET, default alpha_beta_EC)
 """
 import os
 import sys

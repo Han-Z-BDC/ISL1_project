@@ -11,7 +11,7 @@
 # One-off (user, 2026-11-19): a separate env for CellRank 2 (step 7.3d), so the single.cell env is not changed
 # (CellRank 2.0.7 pins Jinja2 < 3.1; single.cell has 3.1.5). Built with the lab micromamba bootstrap (no miniforge
 # module on Alpine), conda-forge + bioconda only. Env path: CELLRANK_ENV in study_config/config.sh.
-# Run from the repo root: sbatch analysis/scripts/7.3_install_cellrank.sb   (rerun rebuilds the env from scratch)
+# Run from the repo root: sbatch analysis/fig5_D15/7.3_install_cellrank.sb   (rerun rebuilds the env from scratch)
 
 set -euo pipefail
 source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/scRNAseq/study_config/config.sh

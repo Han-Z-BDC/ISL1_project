@@ -11,7 +11,7 @@ Each de_<contrast>.csv gets the two flags and program_filtered. Filtering applie
 line-wide and ambient differences cancel, and the hepatic rule also catches progenitor genes (THRB, VIM, HES1, CCND1);
 in the other contrasts program_filtered = program and the flags are columns only. hepatic_ambient.csv lists the hepatic
 genes. Written in place (reruns overwrite).
-Run: in analysis/scripts/7.4k_competency_de.sb after the edgeR part (TOOLS python)
+Run: in analysis/fig6_D15_D22/7.4k_competency_de.sb after the edgeR part (TOOLS python)
 """
 import os
 from pathlib import Path

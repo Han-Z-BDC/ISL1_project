@@ -8,7 +8,7 @@
 # Inputs (git-ignored): reports/trajectory/D15/slingshot_pc30_{cells,lineages}.csv (7.3a),
 #   reports/figure_data/D15_genes.csv.gz (fig_export_genes.py D15; a gene must be exported there first).
 # Output: plot/D15/trajectory/genes/{gene}_curve.pdf
-# Usage (from scRNAseq/): Rscript analysis/scripts/fig_d15_gene_curves.R ARX [more genes]
+# Usage (from scRNAseq/): Rscript analysis/fig5_D15/fig_d15_gene_curves.R ARX [more genes]
 suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(grid) })
 PLOT <- file.path(Sys.getenv("PLOT_DIR", "plot/D15/trajectory"), "genes"); dir.create(PLOT, showWarnings = FALSE, recursive = TRUE)
 TR <- "reports/trajectory/D15"

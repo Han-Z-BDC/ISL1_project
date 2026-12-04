@@ -14,7 +14,7 @@
 #   slingshot_scvi_tests.csv      condiments tests
 # With INT_SUBSET=<name>: the 7.2 subset folder (see 7.2a), and the ends are the mature labels above that are in
 # the subset (alpha_beta_EC: SC_beta, SC_alpha, SC_EC1, SC_EC2).
-# Run: sbatch analysis/scripts/7.4a_slingshot.sb
+# Run: sbatch analysis/fig6_D15_D22/7.4a_slingshot.sb
 suppressPackageStartupMessages({ library(slingshot) })
 SEED <- 1234; set.seed(SEED)
 START <- "D15 ENP1"

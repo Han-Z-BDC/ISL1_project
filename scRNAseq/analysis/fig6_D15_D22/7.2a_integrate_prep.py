@@ -16,7 +16,7 @@ Writes ${OUT_DIR}/day_analysis/integration_D15_D22_endocrine/ (reruns overwrite)
 Subset (optional): with INT_SUBSET=<name> set, only the cells whose label is listed in
   study_config/annotation/integration_subset_<name>.txt are kept, and every 7.2a-d output goes to
   ${OUT_DIR}/day_analysis/integration_D15_D22_endocrine_<name>/ instead (the full run is untouched).
-Run: bash analysis/scripts/7.2_integrate_submit.sh [subset]   (submits 7.2a-d in order)
+Run: bash analysis/fig6_D15_D22/7.2_integrate_submit.sh [subset]   (submits 7.2a-d in order)
 """
 import os
 from pathlib import Path

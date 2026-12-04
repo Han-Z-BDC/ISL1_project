@@ -16,4 +16,4 @@ source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/scRNAseq/study_config/config.sh
 export OUT_DIR REPO_DIR
 FO="${OUT_DIR}/day_analysis/D15/trajectory/tradeseq_full"
 if [[ ! -f "${FO}/chunk${SLURM_ARRAY_TASK_ID}_counts.rds" ]]; then echo "no chunk ${SLURM_ARRAY_TASK_ID}"; exit 0; fi
-"${TOOLS}/Rscript" "${REPO_DIR}/analysis/scripts/7.3m_tradeseq_fit.R" "${SLURM_ARRAY_TASK_ID}"
+"${TOOLS}/Rscript" "${REPO_DIR}/analysis/fig5_D15/7.3m_tradeseq_fit.R" "${SLURM_ARRAY_TASK_ID}"

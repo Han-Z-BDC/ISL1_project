@@ -15,7 +15,7 @@ Writes ${OUT_DIR}/day_analysis/integration_D15_D22_endocrine/ (reruns overwrite 
   umap_{method}.csv, metrics_*.csv, d15_to_d22_{method}.csv, umap_overview.png, genes_{method}.png,
   D15_D22_endocrine_integration.html
 With INT_SUBSET=<name>: the subset folder integration_D15_D22_endocrine_<name> (see 7.2a).
-Run: sbatch analysis/scripts/7.2d_integrate_report.sb [uncorrected,harmony,rpca,scvi]   (default: all four)
+Run: sbatch analysis/fig6_D15_D22/7.2d_integrate_report.sb [uncorrected,harmony,rpca,scvi]   (default: all four)
 """
 import base64
 import os

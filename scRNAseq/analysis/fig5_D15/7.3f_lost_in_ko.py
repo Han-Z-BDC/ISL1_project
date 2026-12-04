@@ -43,7 +43,7 @@ Writes ${OUT_DIR}/day_analysis/D15/trajectory/ (reruns overwrite):
   cellrank_lost_in_KO_profile.csv  gene, lineage, genotype, bin, pseudotime (bin centre), cells, mean log1p
   cellrank_on_after_KO_stop.csv    gene x lineage: control stop / after and KO stop expression, rise in control,
                                    KO vs control after, replicate pseudobulk, call
-Run: sbatch analysis/scripts/7.3f_lost_in_ko.sb   (CELLRANK_ENV python)
+Run: sbatch analysis/fig5_D15/7.3f_lost_in_ko.sb   (CELLRANK_ENV python)
 """
 import os
 import warnings

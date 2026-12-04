@@ -16,7 +16,7 @@ Decisions (user, 2026-11-21): repeat the D15 trajectory analysis on D15 + D22. A
              SC_beta / SC_alpha / SC_EC1 / SC_EC2, program scores (mean log1p of each control program's genes)
 Writes ${OUT_DIR}/day_analysis/integration_D15_D22_endocrine_<subset>/trajectory/ (reruns overwrite):
   ko_windows.csv, ko_vs_ctr_windows.csv.gz, ec_programs.csv (control vs KO EC1 / EC2 programs)
-Run: sbatch analysis/scripts/7.4h_ko_along_lineages.sb   (CELLRANK_ENV python; INT_SUBSET, default alpha_beta_EC)
+Run: sbatch analysis/fig6_D15_D22/7.4h_ko_along_lineages.sb   (CELLRANK_ENV python; INT_SUBSET, default alpha_beta_EC)
 """
 import os
 import warnings

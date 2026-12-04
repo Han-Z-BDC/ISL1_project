@@ -22,7 +22,7 @@ Expression: SoupX counts (7.2a merged_counts.h5ad of the subset) normalised to 1
 >= 10 cells.
 Writes ${OUT_DIR}/day_analysis/integration_D15_D22_endocrine_<subset>/trajectory/ (reruns overwrite):
   cellrank_lost_in_KO.csv, cellrank_on_after_KO_stop.csv
-Run: sbatch analysis/scripts/7.4g_lost_in_ko.sb   (CELLRANK_ENV python; INT_SUBSET, default alpha_beta_EC)
+Run: sbatch analysis/fig6_D15_D22/7.4g_lost_in_ko.sb   (CELLRANK_ENV python; INT_SUBSET, default alpha_beta_EC)
 """
 import os
 import warnings

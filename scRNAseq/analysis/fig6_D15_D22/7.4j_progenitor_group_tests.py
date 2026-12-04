@@ -27,7 +27,7 @@ Tests
                potential in the KO, or only more alpha-leaning cells (lost beta)?
 Writes ${OUT_DIR}/day_analysis/D15/trajectory/alpha_bias/D15_D22/ (reruns overwrite):
   group_tests_trend.tsv, group_tests_genotype.tsv
-Run: sbatch analysis/scripts/7.4j_progenitor_group_tests.sb   (CELLRANK_ENV python: statsmodels)
+Run: sbatch analysis/fig6_D15_D22/7.4j_progenitor_group_tests.sb   (CELLRANK_ENV python: statsmodels)
 """
 import os
 from pathlib import Path

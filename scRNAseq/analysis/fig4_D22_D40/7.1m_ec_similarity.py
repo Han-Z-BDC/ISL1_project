@@ -14,7 +14,7 @@ genotypes are similar. This script writes the inputs of 7.1m_ec_similarity_edger
 Writes ${OUT_DIR}/day_analysis/ec_similarity/ (reruns overwrite):
   pb_counts_{day}.csv.gz, pb_samples_{day}.csv, dotplot_{day}.csv, mixing.csv (day, comparison, label, groups,
   cells per group, mixing mean / sd over seeds)
-Run: sbatch analysis/scripts/7.1m_ec_similarity.sb D22 D40
+Run: sbatch analysis/fig4_D22_D40/7.1m_ec_similarity.sb D22 D40
 """
 import os
 import sys

@@ -1,10 +1,10 @@
 #!/bin/bash
 # Step 7.2: D15 + D22 endocrine integration on stage. Submits 7.2a -> 7.2b -> 7.2c (GPU) -> 7.2d in order.
-# Run from the repo root (scRNAseq/): bash analysis/scripts/7.2_integrate_submit.sh [subset]
+# Run from the repo root (scRNAseq/): bash analysis/fig6_D15_D22/7.2_integrate_submit.sh [subset]
 # With a subset name, every step gets INT_SUBSET=<subset>: cells limited to the labels in
 # study_config/annotation/integration_subset_<subset>.txt, outputs in day_analysis/integration_D15_D22_endocrine_<subset>/.
 set -euo pipefail
-S=analysis/scripts
+S=analysis/fig6_D15_D22
 SUB="${1:-}"
 if [ -n "$SUB" ]; then
   test -s "study_config/annotation/integration_subset_${SUB}.txt"

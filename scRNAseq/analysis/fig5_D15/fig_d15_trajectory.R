@@ -27,7 +27,7 @@
 #   8 gene_dynamics.pdf           binned curves along the beta, alpha and EC lineages, control (solid) vs KO (dashed);
 #                                 as 7.3h: curve weight >= 0.5, 10 equal-width bins, curve-weighted mean log1p, 3-bin
 #                                 moving average, no line where a genotype has < 15 cells in the bin
-# Usage (from scRNAseq/): Rscript analysis/scripts/fig_d15_trajectory.R [GENES for figure 8, comma list]
+# Usage (from scRNAseq/): Rscript analysis/fig5_D15/fig_d15_trajectory.R [GENES for figure 8, comma list]
 #   (GENE_DYN_FILE=<name>.pdf writes figure 8 under another name, e.g. GENE_DYN_FILE=gene_dynamics_LMO.pdf ... LMO4,LMO2)
 suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(grid) })
 PLOT <- Sys.getenv("PLOT_DIR", "plot/D15/trajectory"); dir.create(PLOT, showWarnings = FALSE, recursive = TRUE)

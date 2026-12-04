@@ -30,7 +30,7 @@
 #   2026-12-01: "do the same way you did but only do ENP2 and the FEV high clusters"; ENP2 has too few EC-committed cells,
 #   so the EC contrasts use ENP_FEV_high alone); the model is fitted on all pseudobulks either way (shared dispersion),
 #   only the contrasts change; outputs de_enp_<contrast>.csv, summary_enp.csv.
-# Run: sbatch analysis/scripts/7.4k_competency_de.sb   (TOOLS Rscript; Rscript 7.4k_competency_edger.R [all|enp])
+# Run: sbatch analysis/fig6_D15_D22/7.4k_competency_de.sb   (TOOLS Rscript; Rscript 7.4k_competency_edger.R [all|enp])
 suppressPackageStartupMessages({ library(edgeR); library(data.table) })
 od <- file.path(Sys.getenv("OUT_DIR"), "day_analysis", "integration_D15_D22_endocrine_alpha_beta_EC", "trajectory", "competency_de")
 MIN_CELLS <- 20; LFC <- 0.5; FDR_MAX <- 0.05

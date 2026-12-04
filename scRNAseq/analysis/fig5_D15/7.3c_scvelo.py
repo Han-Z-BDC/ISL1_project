@@ -14,7 +14,7 @@ Writes ${OUT_DIR}/day_analysis/D15/trajectory/ (reruns overwrite):
   scvelo_latent_time.png      latent time and velocity confidence on the 2D UMAP
   scvelo_3d.html              interactive 3D UMAP: cells by subcluster name + cone arrows averaged on a 3D grid;
                               all / control / KO (plotly.js from cdnjs)
-Run: sbatch analysis/scripts/7.3c_scvelo.sb   (CELLRANK_ENV python: scvelo 0.3.4)
+Run: sbatch analysis/fig5_D15/7.3c_scvelo.sb   (CELLRANK_ENV python: scvelo 0.3.4)
 """
 import json
 import os

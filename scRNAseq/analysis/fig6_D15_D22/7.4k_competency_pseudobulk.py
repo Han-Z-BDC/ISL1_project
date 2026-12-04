@@ -9,7 +9,7 @@ cluster x group; every combination is written with its cell number (the >= 20 ce
 Writes ${OUT_DIR}/day_analysis/integration_D15_D22_endocrine_alpha_beta_EC/trajectory/competency_de/ (reruns overwrite):
   pb_counts.csv.gz (genes x pseudobulks), pb_detected.csv.gz (genes x pseudobulks: cells with >= 1 count, for the
   7.4k expression rule), pb_samples.csv (pb, sample, genotype, rep, cluster, group, cells)
-Run: sbatch analysis/scripts/7.4k_competency_de.sb   (TOOLS python)
+Run: sbatch analysis/fig6_D15_D22/7.4k_competency_de.sb   (TOOLS python)
 """
 import os
 from pathlib import Path

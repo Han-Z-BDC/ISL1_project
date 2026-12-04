@@ -32,7 +32,7 @@ Writes ${OUT_DIR}/day_analysis/D15/trajectory/ (reruns overwrite); {run} = {kern
                                     label, search bound)
   cellrank_{run}_drivers.csv        gene, lineage, cells, r, p, FDR
   cellrank_{run}_fates.png          fate probabilities on the 2D UMAP (all: control | KO)
-Run: sbatch analysis/scripts/7.3d_cellrank.sb
+Run: sbatch analysis/fig5_D15/7.3d_cellrank.sb
 """
 import os
 import warnings

@@ -15,7 +15,7 @@ of beta-like KO EC would be diluted; this layer looks at single cells.
   all cells  the same beta / EC scores computed on every D22 cell (user, 2026-11-23), for the whole-day UMAPs
 Writes ${OUT_DIR}/day_analysis/ec_beta_D22/: cells.csv.gz, cells_all.csv.gz, leaning_counts.csv, pb_subset_counts.csv.gz,
   pb_subset_samples.csv, cells_summary.csv
-Run: sbatch analysis/scripts/7.1o_ec_beta.sb
+Run: sbatch analysis/fig4_D22_D40/7.1o_ec_beta.sb
 """
 import os
 from pathlib import Path

@@ -33,7 +33,7 @@ Writes ${OUT_DIR}/day_analysis/D15/trajectory/ (reruns overwrite):
   ec_programs.csv             gene: r / FDR toward pre_EC in control and KO early cells, per kernel; control and KO
                               program membership; overlap (both / control only / KO only)
   ko_lineage_profile.csv      gene, lineage, genotype, bin, pseudotime, cells, mean log1p
-Run: sbatch analysis/scripts/7.3g_ko_along_lineages.sb   (CELLRANK_ENV python)
+Run: sbatch analysis/fig5_D15/7.3g_ko_along_lineages.sb   (CELLRANK_ENV python)
 """
 import os
 import warnings

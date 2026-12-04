@@ -13,7 +13,7 @@ Writes ${OUT_DIR}/day_analysis/integration_D15_D22_endocrine/trajectory/ (reruns
   scvelo.h5ad, scvelo_cells.csv (barcode, label, stage, genotype, latent time, velocity confidence, length)
   scvelo_stream_2d.png / scvelo_grid_2d.png   rows = all cells | D15 | D22; columns = all | control | KO
   scvelo_latent_time.png, scvelo_3d.html (cells by label + cone arrows on a 3D grid; panels as the 2D rows x cols)
-Run: sbatch analysis/scripts/7.4c_scvelo.sb   (CELLRANK_ENV python: scvelo 0.3.4)
+Run: sbatch analysis/fig6_D15_D22/7.4c_scvelo.sb   (CELLRANK_ENV python: scvelo 0.3.4)
 With INT_SUBSET=<name> (user, 2026-11-19: alpha_beta_EC), everything reads and writes the 7.2 subset folder
 integration_D15_D22_endocrine_<name>/ instead: its cells, scVI latent and scVI UMAP.
 """

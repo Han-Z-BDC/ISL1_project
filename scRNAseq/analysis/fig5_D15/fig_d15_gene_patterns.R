@@ -21,7 +21,7 @@
 # Other gene sets (user, 2026-11-24: the D15 ISL1 targets re-clustered at k = 10, integration step 12): GP_CLUSTERS = a
 #   csv with gene and cluster (a subset of the 3,118 genes), GP_PREFIX = cluster letter (e.g. T), GP_TAG = file-name
 #   suffix, GP_TITLE = title; the curves and z-scores are the same 7.3h curves, recomputed for the subset.
-# Usage (from scRNAseq/): Rscript analysis/scripts/fig_d15_gene_patterns.R
+# Usage (from scRNAseq/): Rscript analysis/fig5_D15/fig_d15_gene_patterns.R
 suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(patchwork) })
 PLOT <- Sys.getenv("PLOT_DIR", "plot/D15/trajectory"); dir.create(PLOT, showWarnings = FALSE, recursive = TRUE)
 GP <- "reports/trajectory/D15/pseudobulk/gene_patterns"

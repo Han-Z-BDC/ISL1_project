@@ -14,7 +14,7 @@
 #   slingshot_pc{n}_lineages.csv  lineage, cluster order
 #   slingshot_pc{n}_curves_2d.csv / _curves_3d.csv   curves embedded in the 2D / 3D UMAP (embedCurves)
 #   slingshot_pc{n}_tests.csv     condiments tests
-# Run: sbatch analysis/scripts/7.3a_slingshot.sb
+# Run: sbatch analysis/fig5_D15/7.3a_slingshot.sb
 suppressPackageStartupMessages({ library(slingshot) })
 SEED <- 1234; set.seed(SEED)
 END <- c("pre_beta2", "pre_alpha", "pre_delta", "pre_EC", "ENP_PHOX2A+")

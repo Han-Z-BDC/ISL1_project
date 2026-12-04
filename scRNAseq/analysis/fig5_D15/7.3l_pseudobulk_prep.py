@@ -19,7 +19,7 @@ Writes ${OUT_DIR}/day_analysis/D15/trajectory/pseudobulk/ (reruns overwrite):
   pb_counts.csv.gz   gene x sample summed counts
   pb_samples.csv     sample, comparison, set (lineage or state pair), group, window, genotype, replicate, cells,
                      pt_from, pt_to
-Run: sbatch analysis/scripts/7.3l_pseudobulk.sb   (CELLRANK_ENV python; the .sb runs prep, tests, re-clustering)
+Run: sbatch analysis/fig5_D15/7.3l_pseudobulk.sb   (CELLRANK_ENV python; the .sb runs prep, tests, re-clustering)
 """
 import os
 from pathlib import Path

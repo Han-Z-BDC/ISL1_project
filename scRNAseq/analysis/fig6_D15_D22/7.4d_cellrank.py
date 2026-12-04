@@ -27,7 +27,7 @@ Writes ${OUT_DIR}/day_analysis/integration_D15_D22_endocrine/trajectory/ (reruns
 cells) or {kernel}_ctr / {kernel}_KO:
   cellrank_{run}_fates.csv (with the data-driven macrostate per cell), _fate_summary.csv, _macrostates.csv (cells per
   state, by genotype), _drivers.csv, _fates.png (scVI 2D UMAP)
-Run: sbatch analysis/scripts/7.4d_cellrank.sb
+Run: sbatch analysis/fig6_D15_D22/7.4d_cellrank.sb
 With INT_SUBSET=<name> (user, 2026-11-19: alpha_beta_EC), everything reads and writes the 7.2 subset folder
 integration_D15_D22_endocrine_<name>/ instead: its cells, scVI latent and scVI UMAP.
 """

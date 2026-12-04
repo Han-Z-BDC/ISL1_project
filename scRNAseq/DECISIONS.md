@@ -264,7 +264,7 @@ Cells kept after 1.3: 46,477 (per-sample table from `analysis/01_preprocessing/1
     - Outputs `day_analysis/D15/trajectory/pseudobulk/gene_patterns/`: `gene_patterns_k10.csv` (cluster, silhouette,
       sources, program flags per gene), `gene_pattern_clusters_k10.csv`, `gene_pattern_curves.csv`,
       `gene_pattern_k.csv`, quick PNGs; `gene_patterns_k10_before_tS.csv` = the assignment before the tradeSeq genes.
-      Rerun: `sbatch --export=ALL,GENESET=pseudobulk analysis/scripts/7.3h_gene_patterns.sb 10`. Figures: see "D15 trajectory gene
+      Rerun: `sbatch --export=ALL,GENESET=pseudobulk analysis/fig5_D15/7.3h_gene_patterns.sb 10`. Figures: see "D15 trajectory gene
       figures" below.
     - ISL1 binding of the clusters (CUT&RUN TSS / ABC links per stage and any stage, TSS signal heatmap): integration
       step 12 (`integration/README.md`); figures copied to `plot/D15/trajectory/isl1_*.pdf`.
@@ -370,7 +370,7 @@ Cells kept after 1.3: 46,477 (per-sample table from `analysis/01_preprocessing/1
         104 / 204 gap reflects 219 vs 1,054 EC-committed cells, not a shown KO-specific program).
       - **Regulator focus** (user, 2026-12-02: "focus on TFs and transcriptional regulators such as LMO4"; "include
         cofactors like LMO4 too, and known epigenetic modifiers, such as genes in the PRC2 complex, swisniff complex"):
-        `study_config/annotation/regulators.tsv` (`analysis/scripts/build_regulator_list.py`), 2,965 genes = Lambert 2018
+        `study_config/annotation/regulators.tsv` (`analysis/fig6_D15_D22/build_regulator_list.py`), 2,965 genes = Lambert 2018
         TFs + EpiFactors v2.0 + AnimalTFDB 4 cofactors (downloaded by the user) + LMO3 / LMO4 added by hand (user: "Add
         LMO3 and LMO4"; missing from AnimalTFDB 4); one class per gene, TF > epigenetic > cofactor; the 72 EpiFactors
         RNA-modification-only genes are kept (user, 2026-12-02: "Keep them").
@@ -410,7 +410,7 @@ Cells kept after 1.3: 46,477 (per-sample table from `analysis/01_preprocessing/1
     **retrain** the integration on the kept cells so the UMAP is made from them alone: the whole 7.2a-d chain
     (SCT B with new variable genes, Harmony, RPCA, scVI, report) with `INT_SUBSET=alpha_beta_EC`, outputs in
     `day_analysis/integration_D15_D22_endocrine_alpha_beta_EC/`; the full integration is left as it was. The new
-    scVI is to be checked in its 7.2d report before 7.4 runs on it (`bash analysis/scripts/7.4_submit.sh
+    scVI is to be checked in its 7.2d report before 7.4 runs on it (`bash analysis/fig6_D15_D22/7.4_submit.sh
     alpha_beta_EC <velocyto jobs> slingshot` first, so the lineages are seen before tradeSeq).
   - Velocyto D22 (7.3b with a day argument) writes the cellsorted BAMs next to the Cell Ranger BAMs; they are kept
     (user, 2026-11-19).
@@ -458,7 +458,7 @@ Cells kept after 1.3: 46,477 (per-sample table from `analysis/01_preprocessing/1
       Lists and TFs per cluster: scRNAseq/reports/trajectory/D15_D22/ (local).
       **Working classification for D15 + D22: k = 10** (user, 2026-11-21), as for D15: `gene_patterns_k10.csv`,
       `gene_pattern_clusters_k10.csv`, `gene_patterns_{curves,heatmap}_k10.png` in the subset trajectory folder (rerun:
-      `sbatch --export=ALL,INT_SUBSET=alpha_beta_EC analysis/scripts/7.4i_gene_patterns.sb 8,9,10`).
+      `sbatch --export=ALL,INT_SUBSET=alpha_beta_EC analysis/fig6_D15_D22/7.4i_gene_patterns.sb 8,9,10`).
   - Job names: every D15 + D22 job starts with `isl1_int_` (D15-only jobs `isl1_`), user 2026-11-19.
   - Environment fixes (CELLRANK_ENV: scvelo 0.3.4, cellrank 2.0.7, numpy 2.4.6), 2026-11-20, in 7.3c/d and 7.4c/d:
     looms read with anndata.read_loom (no scv.read); filter_and_normalize only filters + normalises, so log1p and
@@ -631,7 +631,7 @@ Cells kept after 1.3: 46,477 (per-sample table from `analysis/01_preprocessing/1
     D22 0.68-0.69, D40 0.52-0.53; replicates 0.96-1.01; EC1 vs EC2 0.07-0.16.
   - Reading: KO EC cells keep their EC1 / EC2 identity (same markers, closest to the same control type, far fewer DE
     genes than between cell types) but are not identical to control EC (about 1,000 DE genes; partial mixing).
-  - Figures (local, `scRNAseq/plot/`, `analysis/scripts/fig_ec_similarity.R`): ec_corr_{day}.pdf, ec_dotplot_{day}.pdf,
+  - Figures (local, `scRNAseq/plot/`, `analysis/fig4_D22_D40/fig_ec_similarity.R`): ec_corr_{day}.pdf, ec_dotplot_{day}.pdf,
     ec_de_counts.pdf, ec_mixing.pdf. D40 KO GHRL+ cells look EC-like on the dot plot (TPH1, SLC18A1, TAC1), as noted
     at labelling.
 
@@ -756,7 +756,7 @@ Cells kept after 1.3: 46,477 (per-sample table from `analysis/01_preprocessing/1
   `scRNAseq/plot/` on the Mac.
 - **D15 endocrine trajectory figures** (user, 2026-11-23: "make the figures 1-8 from existing outputs"; Slingshot and
   CellRank are the main trajectory analyses; independence of the two is not a concern for the user). Nothing rerun.
-  `analysis/scripts/fig_d15_trajectory.R` -> `plot/D15/trajectory/`, style as fig_umap_labels.R (6 cm square UMAP panels,
+  `analysis/fig5_D15/fig_d15_trajectory.R` -> `plot/D15/trajectory/`, style as fig_umap_labels.R (6 cm square UMAP panels,
   label_colours.tsv in lineage order, control | KO with the other genotype grey); every pseudotime is Slingshot's (7.3a,
   PCs 1-30; the CellRank pseudotime kernel uses it too). 1 `slingshot_umap.pdf` lineage curves over the labelled cells;
   2 `lineage_tree.pdf` subclusters at their UMAP centres with the lineage edges; 3 `ko_stop_density.pdf` pseudotime
@@ -938,7 +938,7 @@ Cells kept after 1.3: 46,477 (per-sample table from `analysis/01_preprocessing/1
   pre_EC).
 
 - **D15 trajectory gene figures** (user, 2026-11-24: "drop the sparse start bins and build the figure"):
-  `analysis/scripts/fig_d15_gene_patterns.R` -> `plot/D15/trajectory/`, from the 7.3h outputs (nothing recomputed).
+  `analysis/fig5_D15/fig_d15_gene_patterns.R` -> `plot/D15/trajectory/`, from the 7.3h outputs (nothing recomputed).
   `gene_patterns_heatmap.pdf`: the 3,118 genes in C1-C10, genes ordered within a cluster by the column of their
   maximum z; columns = beta / alpha / EC x control / ISL1 KO bins; bins with < 15 cells in both genotypes dropped
   (bin 1 of every lineage, bin 2 of EC: sparse curve starts); dark grey = no KO cells (beta / alpha bins 8-10, past
@@ -953,7 +953,7 @@ Cells kept after 1.3: 46,477 (per-sample table from `analysis/01_preprocessing/1
   of Slingshot pseudotime, curve weight >= 0.5: beta 151, alpha 158; as ko_stop_density.pdf). Clusters are not yet grouped or named for the paper; the
   line-wide genes are still in. Rerun on Alpine: `sbatch /scratch/alpine/hzhu10@xsede.org/fig_gp.sb`.
 
-- Single-gene D15 figures (user, 2026-11-24, ARX as the example): (1) `analysis/scripts/fig_d15_gene_curves.R GENE ...`
+- Single-gene D15 figures (user, 2026-11-24, ARX as the example): (1) `analysis/fig5_D15/fig_d15_gene_curves.R GENE ...`
   -> `plot/D15/trajectory/genes/{gene}_curve.pdf`: the gene along the beta / alpha / EC lineages, binned as 7.3h (curve
   weight >= 0.5, 10 equal-width bins, curve-weighted mean log1p, 3-bin moving average, no point with < 15 cells),
   control solid / KO dashed, colours = pre_beta2 / pre_alpha / pre_EC, red dashed line = KO stop on beta / alpha (KO

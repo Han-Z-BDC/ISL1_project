@@ -8,7 +8,7 @@
 #                          the reference contrasts (EC2 vs EC1, EC1 vs beta) on the same 2 vs 2 design
 #   ec_mixing.pdf          kNN mixing (1 = fully mixed, 0 = separate): genotype within EC1 / EC2 vs replicates and
 #                          vs EC1 / EC2
-# Usage (from scRNAseq/): Rscript analysis/scripts/fig_ec_similarity.R
+# Usage (from scRNAseq/): Rscript analysis/fig4_D22_D40/fig_ec_similarity.R
 suppressPackageStartupMessages({ library(data.table); library(ggplot2) })
 # output folder: plot/D22D40 (user, 2026-11-22: D22 / D40 figures in their own subfolder); override with PLOT_DIR
 PLOT <- Sys.getenv("PLOT_DIR", "plot/D22D40"); dir.create(PLOT, showWarnings = FALSE, recursive = TRUE)

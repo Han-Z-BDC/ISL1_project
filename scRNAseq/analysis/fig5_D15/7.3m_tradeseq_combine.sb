@@ -12,4 +12,4 @@
 set -euo pipefail
 source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/scRNAseq/study_config/config.sh
 export OUT_DIR REPO_DIR
-"${TOOLS}/Rscript" "${REPO_DIR}/analysis/scripts/7.3m_tradeseq_combine.R"
+"${TOOLS}/Rscript" "${REPO_DIR}/analysis/fig5_D15/7.3m_tradeseq_combine.R"

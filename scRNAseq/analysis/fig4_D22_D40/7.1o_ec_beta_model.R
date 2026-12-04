@@ -21,7 +21,7 @@
 #   sample has >= 20 beta-leaning cells of that EC type.
 # Writes ${OUT_DIR}/day_analysis/ec_beta_D22/ (reruns overwrite): de_{contrast}.csv, de_wide.csv, beta_shift.csv,
 #   quadrants.csv, pb_corr.csv, score_genes.csv, summary.csv; subset mode: de_subset_{test}.csv, subset_summary.csv
-# Run: sbatch analysis/scripts/7.1o_ec_beta.sb
+# Run: sbatch analysis/fig4_D22_D40/7.1o_ec_beta.sb
 suppressPackageStartupMessages({ library(edgeR); library(data.table) })
 mode <- commandArgs(TRUE)[1]; stopifnot(mode %in% c("model", "subset"))
 da <- file.path(Sys.getenv("OUT_DIR"), "day_analysis"); od <- file.path(da, "ec_beta_D22")

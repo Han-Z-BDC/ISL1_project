@@ -20,7 +20,7 @@ One class per gene, in the order TF > epigenetic > cofactor (user, 2026-12-02); 
 (epifactors / cofactor_animaltfdb = in the source list, before the B filter).
 Writes study_config/annotation/regulators.tsv (reruns overwrite): gene, class, tf_lambert, epifactors, cofactor_animaltfdb,
   cofactor_family, epi_function, epi_complex, note
-Run (Mac or Alpine, light): python analysis/scripts/build_regulator_list.py   (from scRNAseq/)
+Run (Mac or Alpine, light): python analysis/fig6_D15_D22/build_regulator_list.py   (from scRNAseq/)
 """
 import re
 from pathlib import Path

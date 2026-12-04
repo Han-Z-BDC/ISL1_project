@@ -36,8 +36,8 @@ Writes ${OUT_DIR}/day_analysis/D15/trajectory/ (reruns overwrite):
             separate category, not clustered) plus the 7.3m tradeSeq calls (genes called only by tradeSeq tagged
             "tS only"); sources = those calls; line-wide = pseudobulk curve call on all three lineages in the same
             direction; same curves and clustering; writes to trajectory/pseudobulk/gene_patterns/
-Run: sbatch analysis/scripts/7.3h_gene_patterns.sb [k,k,...]   (CELLRANK_ENV python)
-     GENESET=pseudobulk: sbatch --export=ALL,GENESET=pseudobulk analysis/scripts/7.3h_gene_patterns.sb 10
+Run: sbatch analysis/fig5_D15/7.3h_gene_patterns.sb [k,k,...]   (CELLRANK_ENV python)
+     GENESET=pseudobulk: sbatch --export=ALL,GENESET=pseudobulk analysis/fig5_D15/7.3h_gene_patterns.sb 10
 """
 import os
 import sys

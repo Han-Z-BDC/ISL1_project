@@ -10,9 +10,9 @@
 
 # Step 7.4i: D15 + D22 trajectory, KO vs control (see the .py docstring). INT_SUBSET (default alpha_beta_EC) via
 # sbatch --export=ALL,INT_SUBSET=<name>. Runs in the CellRank env (CELLRANK_ENV in study_config/config.sh).
-# Run from the repo root: sbatch analysis/scripts/7.4i_gene_patterns.sb
+# Run from the repo root: sbatch analysis/fig6_D15_D22/7.4i_gene_patterns.sb
 
 set -euo pipefail
 source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/scRNAseq/study_config/config.sh
 export OUT_DIR REPO_DIR
-"${CELLRANK_ENV}/bin/python" "${REPO_DIR}/analysis/scripts/7.4i_gene_patterns.py" "$@"
+"${CELLRANK_ENV}/bin/python" "${REPO_DIR}/analysis/fig6_D15_D22/7.4i_gene_patterns.py" "$@"
