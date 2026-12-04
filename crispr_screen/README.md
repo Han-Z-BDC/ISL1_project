@@ -56,8 +56,8 @@ and openxlsx from `${FIG_RLIB}` (`config.sh`):
   SC-alpha vs SC-EC, and SC-alpha / SC-beta / SC-EC vs SC-delta. Genes per set: SC-alpha 77, SC-beta 34, SC-EC 741, SC-delta 272,
   lineage-inhibitory 46.
 - **MLE clustering (Fig. 1c).** RRA candidates from the 6 comparisons without SC-delta; MLE betas of SC-alpha,
-  SC-beta, SC-EC scaled per gene, clustered on 1 - Pearson correlation (Ward.D2), cut into 6 clusters.
-  `Ranked_candidates_by_cluster.xlsx` lists each cluster's genes with their best RRA hit and sgRNA agreement.
+  SC-beta, SC-EC scaled per gene, clustered on 1 - Pearson correlation (Ward.D2), cut into 6 clusters
+  (841 genes: 47, 33, 10, 172, 378, 201 from top to bottom).
 - **Rank views (ED 1d-g).** Signed RRA score = log10(neg score) or -log10(pos score), whichever is larger in
   magnitude; SC-delta vs SC-alpha / SC-beta / SC-EC are the sign-flipped X_vs_Delta tables.
 - **sgRNA count panels.** Control-normalised counts of each sgRNA per population; stars = the gene's RRA FDR

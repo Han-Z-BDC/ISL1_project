@@ -53,7 +53,6 @@ dev.off()
 k_clusters <- 6
 cluster_order <- paste0("Cluster_", seq_len(k_clusters))
 cluster_colors <- setNames(brewer.pal(k_clusters, "Set2"), cluster_order)
-conditions <- c("Unsort", "Alpha", "Beta", "EC")
 mle_comp <- c("Alpha_vs_EC", "Alpha_vs_Unsort", "Beta_vs_Alpha", "Beta_vs_EC", "Beta_vs_Unsort", "EC_vs_Unsort")
 rra_config_mle <- rra_config[match(paste0(mle_comp, ".gene_summary.txt"), rra_config$file), ]
 hits_mle <- bind_rows(lapply(seq_len(nrow(rra_config_mle)), function(i)
@@ -73,37 +72,6 @@ raw_clusters <- cutree(hc_genes, k = k_clusters)
 cluster_map <- setNames(cluster_order, as.character(unique(raw_clusters[hc_genes$labels[hc_genes$order]])))
 cluster_df <- data.frame(Gene = names(raw_clusters), Cluster = unname(cluster_map[as.character(raw_clusters)]))
 
-# Candidate table per cluster: best RRA hit, MLE betas, agreement of the gene's sgRNAs (mean pairwise correlation
-# of log2 normalised counts across the 4 populations).
-counts <- read.delim(count_file, header = TRUE, check.names = FALSE, stringsAsFactors = FALSE)
-guide_consistency <- counts %>% filter(Gene %in% all_hit_genes) %>%
-  mutate(across(all_of(conditions), ~ log2(.x + 1))) %>% group_by(Gene) %>%
-  group_modify(~ data.frame(n_guides = nrow(.x), guide_consistency = {
-    m <- as.matrix(.x[, conditions]); if (nrow(m) < 2) NA_real_ else {
-      cc <- cor(t(m), use = "pairwise.complete.obs"); mean(cc[upper.tri(cc)], na.rm = TRUE) } })) %>% ungroup()
-best_rra <- hits_mle %>% select(Gene = id, Comparison, Hit_direction, Selected_rank, Selected_fdr, Selected_lfc) %>%
-  group_by(Gene) %>%
-  summarise(n_RRA_comparisons = n_distinct(Comparison), Best_RRA_rank = min(Selected_rank, na.rm = TRUE),
-            Best_RRA_fdr = Selected_fdr[which.min(Selected_rank)], Best_RRA_lfc = Selected_lfc[which.min(Selected_rank)],
-            Best_RRA_comparison = Comparison[which.min(Selected_rank)],
-            Best_RRA_direction = Hit_direction[which.min(Selected_rank)], .groups = "drop") %>%
-  mutate(Rank_score = -log10(Best_RRA_rank + 1), FDR_score = -log10(pmax(Best_RRA_fdr, 1e-300)),
-         Comparison_bonus = log2(n_RRA_comparisons + 1), Priority_score = FDR_score + Rank_score + Comparison_bonus)
-rank_df <- cluster_df %>% left_join(best_rra, by = "Gene") %>% left_join(candidate_beta, by = "Gene") %>%
-  left_join(guide_consistency, by = "Gene") %>%
-  mutate(max_abs_beta = pmax(abs(Alpha), abs(Beta), abs(EC), na.rm = TRUE),
-         guide_consistency_score = ifelse(is.na(guide_consistency), 0, pmax(guide_consistency, 0)),
-         Priority_score_with_beta = Priority_score + max_abs_beta,
-         Priority_score_with_beta_and_consistency = Priority_score + max_abs_beta + guide_consistency_score) %>%
-  arrange(Cluster, Best_RRA_rank, desc(guide_consistency), desc(n_RRA_comparisons), Best_RRA_fdr, desc(max_abs_beta), Gene)
-wb <- createWorkbook()
-for (cl in cluster_order) {
-  tmp <- rank_df %>% filter(Cluster == cl)
-  addWorksheet(wb, cl); writeData(wb, sheet = cl, x = tmp)
-  setColWidths(wb, sheet = cl, cols = seq_len(ncol(tmp)), widths = "auto")
-}
-saveWorkbook(wb, file.path(out_dir, "Ranked_candidates_by_cluster.xlsx"), overwrite = TRUE)
-
 annotation_row <- cluster_df %>% filter(Gene %in% rownames(beta_mat_scaled)) %>% distinct(Gene, .keep_all = TRUE) %>%
   column_to_rownames("Gene")
 annotation_row <- annotation_row[rownames(beta_mat_scaled), , drop = FALSE]
@@ -116,6 +84,7 @@ grid.newpage(); grid.draw(ph$gtable)
 dev.off()
 
 ## sgRNA count panels -------------------------------------------------------------------------------------------
+counts <- read.delim(count_file, header = TRUE, check.names = FALSE, stringsAsFactors = FALSE)
 for (g in c("ARX", "PRKAR1A", "PAX4", "MAFA", "PDX1", "ISL1", "INSM1", "RFX3"))
   plot_sgrna_trajectory(g, include_delta = FALSE, out_dir = out_dir, counts = counts)
 message("Figure 1 panels: ", out_dir)
