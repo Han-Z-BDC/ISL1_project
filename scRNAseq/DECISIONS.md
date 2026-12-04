@@ -193,6 +193,9 @@ ISL1-controlled steps).
   >= 0.5: **402 genes**, 342 also 7.3l curve calls. ISL1 / PDX1 / FEV on all three lineages, ARX alpha + EC, ETV1 and
   MNX1 alpha; LMO2 and NKX6-1 not called (their difference lies past the stop). Beta lineage: 184 genes (96 lower in
   KO: ISL1, PBX3, ETS2, PAX6, NPAS3, TSHZ2, PDX1, FOXO1, INS; 88 higher: ESRRG, FEV, ZNF608).
+  The association and earlyDE tests (`tradeseq_association.csv`, `tradeseq_earlyDE.csv`) keep tradeSeq's default
+  eigenvalue threshold and are not reproducible between runs for genes near it; no call or figure uses them. The
+  condition test (threshold 1e-4) is reproducible.
 - **7.3h gene patterns** (user: unbiased clustering only, binned curves). Genes = **3,118 KO vs control trajectory
   genes** (`GENESET=pseudobulk`, run after 7.3m): the 7.3l calls (curve, single window, past the stop, KO states)
   plus 29 genes called only by tradeSeq ("tS only"; e.g. MAFB, JAZF1); line-wide genes stay in, flagged (396).
@@ -299,6 +302,10 @@ contrasts = the **mean of the per-cluster differences** (user), each cluster wei
   of the four groups.
 - Flags (filtered out of the KO vs control programs only): KO-line-wide genes and hepatic ambient genes (from D15
   PP-hepatic vs endocrine).
+- Program genes (pseudobulks with >= 20 cells, ENP2 + ENP_FEV_high; after the expression rule, before the flags; up / down =
+  higher in the first / second group): alpha vs beta control 102 / 117, KO 147 / 58; EC vs beta control 22 / 22, KO 97 /
+  187, both genotypes 98 / 144; EC_KO_specific 0; KO vs control within alpha-leaning 172 / 149, beta-leaning 51 / 96,
+  EC-committed 10 / 43 (`competency_de/summary_enp.csv`). ARX tops the alpha side in both genotypes.
 - alpha_beta_KO_specific: 91 genes FDR < 0.05, 57 program genes (42 up / 15 down); 30 are control alpha / beta program
   genes whose difference shrinks in KO, mostly beta-side (ABCC8, PAX6, TENM2, MED17). ARX, LMO4, ETS1, NKX6-1, MNX1,
   THRB and PHOX2A: no significant interaction.

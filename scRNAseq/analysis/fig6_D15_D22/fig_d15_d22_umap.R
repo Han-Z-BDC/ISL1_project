@@ -10,7 +10,7 @@
 # Outputs in ${PLOT_DIR} (default plot/D15_D22; git-ignored):
 #   umap_D15_D22_scvi_{stage,genotype,D22_labels,D15_labels,all_labels}.pdf   one panel each, PANEL_CM square, legend
 #   umap_core/umap_D15_D22_scvi_{...}.png                           the plotting square only, PANEL_CM at PNG_DPI
-# Usage (from scRNAseq/ or the fig_regen folder): Rscript analysis/fig6_D15_D22/fig_d15_d22_umap.R
+# Usage (from scRNAseq/): Rscript analysis/fig6_D15_D22/fig_d15_d22_umap.R
 suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(grid) })
 INT <- Sys.getenv("INT_DIR", "/scratch/alpine/hzhu10@xsede.org/ISL1_scRNAseq/out_all/day_analysis/integration_D15_D22_endocrine_alpha_beta_EC")
 PLOT <- Sys.getenv("PLOT_DIR", "plot/D15_D22"); dir.create(file.path(PLOT, "umap_core"), showWarnings = FALSE, recursive = TRUE)

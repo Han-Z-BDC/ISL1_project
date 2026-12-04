@@ -37,7 +37,7 @@
 #                            alpha and beta branches and is left out, as in the 7.4j trend test)
 #   png/ UMAP cores (plotting square only, curves / arrows kept, PANEL_CM at PNG_DPI): slingshot_umap_{ctr,KO,all},
 #     lineage_tree, cellrank_fate_{beta,alpha,EC2,EC1}_{ctr,KO}, alpha_bias_umap_{ctr,KO}, progenitor_groups_umap_{ctr,KO}
-# Usage (from scRNAseq/ or the fig_regen folder): Rscript analysis/fig6_D15_D22/fig_d15_d22_trajectory.R
+# Usage (from scRNAseq/): Rscript analysis/fig6_D15_D22/fig_d15_d22_trajectory.R
 suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(grid) })
 INT <- Sys.getenv("INT_DIR", "/scratch/alpine/hzhu10@xsede.org/ISL1_scRNAseq/out_all/day_analysis/integration_D15_D22_endocrine_alpha_beta_EC")
 PLOT <- Sys.getenv("PLOT_DIR", "plot/D15_D22/trajectory"); dir.create(PLOT, showWarnings = FALSE, recursive = TRUE)
