@@ -1,0 +1,40 @@
+#!/bin/bash
+#SBATCH --job-name=isl1_crispr_mle
+#SBATCH --account=amc-general
+#SBATCH --partition=acpu
+#SBATCH --qos=cpu-normal
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=30G
+#SBATCH --time=24:00:00
+#SBATCH --output=/scratch/alpine/hzhu10@xsede.org/ISL1_crispr_screen/logs/03_mle.%j.out
+# Step 03: MAGeCK count of the 8 batch-2 libraries per replicate (SC-alpha, SC-beta, SC-EC, unsorted x 2; SC-delta
+# is a separate batch and is not in this model), normalised to the non-targeting controls; then MAGeCK MLE with
+# unsorted as baseline and one beta per sorted population (100 permutation rounds). Writes ${MAGECK_DIR}/mle/ and
+# copies the gene summary into data/mle_results/ (reruns overwrite). Run: sbatch scripts/03_mageck_count_mle.sb.
+set -euo pipefail
+source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/crispr_screen/study_config/config.sh
+export PATH="${TOOLS}:$PATH"
+O=${MAGECK_DIR}/mle; mkdir -p "$O"
+LABELS=(Alpha Beta EC Unsort)
+names=(); bams=()
+for l in "${LABELS[@]}"; do
+  while IFS=$'\t' read -r sample label rep batch r1; do
+    names+=("Rep${rep}_${l}"); bams+=("${DEDUP_DIR}/${sample}_dedup_sorted.bam")
+  done < <(awk -F'\t' -v l="$l" 'NR > 1 && $2 == l && $4 == 2' "$SAMPLE_SHEET")
+done
+mageck count -l "$LIBRARY" -n "$O/counts" --norm-method control --control-sgrna "$NT_CONTROL" \
+  --sample-label "$(IFS=,; echo "${names[*]}")" --fastq "${bams[@]}"
+
+{ printf 'Samples\tbaseline\tAlpha\tBeta\tEC\n'
+  for n in "${names[@]}"; do
+    l=${n#*_}
+    printf '%s\t1\t%d\t%d\t%d\n' "$n" "$([[ $l == Alpha ]] && echo 1 || echo 0)" \
+      "$([[ $l == Beta ]] && echo 1 || echo 0)" "$([[ $l == EC ]] && echo 1 || echo 0)"
+  done; } > "$O/design_matrix.txt"
+cat "$O/design_matrix.txt"
+mageck mle -k "$O/counts.count.txt" -d "$O/design_matrix.txt" -n "$O/mle" --control-sgrna "$NT_CONTROL" \
+  --permutation-round 100
+
+mkdir -p "$DATA_DIR/mle_results"
+cp "$O/mle.gene_summary.txt" "$DATA_DIR/mle_results/mle_gene_summary.txt"

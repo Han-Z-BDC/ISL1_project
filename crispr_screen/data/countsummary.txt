@@ -1,0 +1,16 @@
+File	Label	Reads	Mapped	Percentage	TotalsgRNAs	Zerocounts	GiniIndex	NegSelQC	NegSelQCPval	NegSelQCPvalPermutation	NegSelQCPvalPermutationFDR	NegSelQCGene
+/pl/active/ZhuLab_BDC/Han_analysis/hESC_CRISPR_screen/dedup/cell_fate/Screen_1_Alpha_dedup_sorted.bam	Alpha	58553418	58553418	1	77441	1090	0.12	0	1	1	1	0.0
+/pl/active/ZhuLab_BDC/Han_analysis/hESC_CRISPR_screen/dedup/cell_fate/Screen_2_Alpha_dedup_sorted.bam	Alpha	57902188	57902188	1	77441	1839	0.1365	0	1	1	1	0.0
+/pl/active/ZhuLab_BDC/Han_analysis/hESC_CRISPR_screen/dedup/cell_fate/Screen_1_Beta_dedup_sorted.bam	Beta	52351495	52351495	1	77441	1404	0.128	0	1	1	1	0.0
+/pl/active/ZhuLab_BDC/Han_analysis/hESC_CRISPR_screen/dedup/cell_fate/Screen_2_Beta_dedup_sorted.bam	Beta	53924379	53924379	1	77441	1414	0.1301	0	1	1	1	0.0
+/pl/active/ZhuLab_BDC/Han_analysis/hESC_CRISPR_screen/dedup/cell_fate/HZ217-DMSO-1-delta-Day7_combined_dedup_sorted.bam	Delta	11621243	11621243	1	77441	30987	0.6094	0	1	1	1	0.0
+/pl/active/ZhuLab_BDC/Han_analysis/hESC_CRISPR_screen/dedup/cell_fate/HZ218-DMSO-2-delta-Day7_combined_dedup_sorted.bam	Delta	19283992	19283992	1	77441	30213	0.63	0	1	1	1	0.0
+/pl/active/ZhuLab_BDC/Han_analysis/hESC_CRISPR_screen/dedup/cell_fate/HZ229-DMSO-1-delta-Day5_combined_dedup_sorted.bam	Delta	15822857	15822857	1	77441	41765	0.7301	0	1	1	1	0.0
+/pl/active/ZhuLab_BDC/Han_analysis/hESC_CRISPR_screen/dedup/cell_fate/HZ230-DMSO-2-delta-Day5_combined_dedup_sorted.bam	Delta	34426857	34426857	1	77441	33874	0.7144	0	1	1	1	0.0
+/pl/active/ZhuLab_BDC/Han_analysis/hESC_CRISPR_screen/dedup/cell_fate/HZ232-DMSO-1-delta-Day3_combined_dedup_sorted.bam	Delta	28225382	28225382	1	77441	21520	0.5494	0	1	1	1	0.0
+/pl/active/ZhuLab_BDC/Han_analysis/hESC_CRISPR_screen/dedup/cell_fate/HZ233-DMSO-2-delta-Day3_combined_dedup_sorted.bam	Delta	41754519	41754519	1	77441	14226	0.5269	0	1	1	1	0.0
+/pl/active/ZhuLab_BDC/Han_analysis/hESC_CRISPR_screen/dedup/cell_fate/HZ234-DMSO-3-delta-Day3_combined_dedup_sorted.bam	Delta	31259131	31259131	1	77441	33976	0.696	0	1	1	1	0.0
+/pl/active/ZhuLab_BDC/Han_analysis/hESC_CRISPR_screen/dedup/cell_fate/Screen_1_EC_dedup_sorted.bam	EC	49843364	49843364	1	77441	4431	0.198	0	1	1	1	0.0
+/pl/active/ZhuLab_BDC/Han_analysis/hESC_CRISPR_screen/dedup/cell_fate/Screen_2_EC_dedup_sorted.bam	EC	46090368	46090368	1	77441	3784	0.1723	0	1	1	1	0.0
+/pl/active/ZhuLab_BDC/Han_analysis/hESC_CRISPR_screen/dedup/cell_fate/Screen_1_Unsort_dedup_sorted.bam	Unsort	51629065	51629065	1	77441	1946	0.1407	0	1	1	1	0.0
+/pl/active/ZhuLab_BDC/Han_analysis/hESC_CRISPR_screen/dedup/cell_fate/Screen_2_Unsort_dedup_sorted.bam	Unsort	48562293	48562293	1	77441	1368	0.1366	0	1	1	1	0.0

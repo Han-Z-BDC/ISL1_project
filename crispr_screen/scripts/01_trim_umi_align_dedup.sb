@@ -1,0 +1,44 @@
+#!/bin/bash
+#SBATCH --job-name=isl1_crispr_align
+#SBATCH --account=amc-general
+#SBATCH --partition=acpu
+#SBATCH --qos=cpu-normal
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=12
+#SBATCH --mem=44G
+#SBATCH --time=24:00:00
+#SBATCH --array=1-15
+#SBATCH --output=/scratch/alpine/hzhu10@xsede.org/ISL1_crispr_screen/logs/01_align.%A_%a.out
+# Step 01, one array task per library (row N of samples.tsv): R1 reads ->
+#   1. cutadapt: Illumina adapter off the 3' end
+#   2. umi_extract.py: 5-nt UMI upstream of the U6 flank + 5-nt UMI downstream of the scaffold start (each motif
+#      matched with <= 1 mismatch), joined as <front>+<back> onto the read name; reads without both UMIs are dropped
+#   3. cutadapt: U6 flank off the 5' end, then the scaffold start off the 3' end (leaves the 20-nt protospacer)
+#   4. bowtie2 to the Brunello library (forward strand only, --norc), sort, index
+#   5. umi_tools dedup (reads with the same sgRNA and UMI collapse to one), sort -> ${DEDUP_DIR}/<sample>_dedup_sorted.bam
+# Run: sbatch scripts/01_trim_umi_align_dedup.sb (from crispr_screen/). Reruns overwrite.
+set -euo pipefail
+source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/crispr_screen/study_config/config.sh
+N=${SLURM_CPUS_PER_TASK}
+read -r sample label rep batch r1 < <(tail -n +2 "$SAMPLE_SHEET" | sed -n "${SLURM_ARRAY_TASK_ID}p")
+echo "sample ${sample} (${label}, batch ${batch}): ${r1}"
+W=${WORK_DIR}/${sample}; mkdir -p "$W" "$DEDUP_DIR"
+export PATH="${TOOLS}:$PATH"
+
+cutadapt -a "$ADAPTER" --cores="$N" -o "$W/trim1.fastq.gz" "$r1" > "$W/cutadapt_adapter.log"
+gunzip -c "$W/trim1.fastq.gz" > "$W/trim1.fastq"
+python "${STUDY_DIR}/scripts/umi_extract.py" "$W/trim1.fastq" "$W/umi.fastq" "$W/umi_extract.log" "$N"
+gzip -f "$W/umi.fastq"; rm -f "$W/trim1.fastq"
+cutadapt -g "$FLANK_5" --cores="$N" -o "$W/trim2.fastq.gz" "$W/umi.fastq.gz" > "$W/cutadapt_flank5.log"
+cutadapt -a "$FLANK_3" --cores="$N" -o "$W/trim3.fastq.gz" "$W/trim2.fastq.gz" > "$W/cutadapt_flank3.log"
+
+bowtie2 -x "$BOWTIE2_INDEX" -p "$N" -U "$W/trim3.fastq.gz" --norc 2> "$W/bowtie2.log" |
+  samtools view --threads "$N" -bS -o "$W/aligned.bam"
+samtools sort --threads "$N" -o "$W/aligned_sorted.bam" "$W/aligned.bam"
+samtools index --threads "$N" "$W/aligned_sorted.bam"
+rm -f "$W/aligned.bam"
+
+umi_tools dedup -I "$W/aligned_sorted.bam" -S "$W/dedup.bam" --log="$W/dedup.log"
+samtools sort -o "${DEDUP_DIR}/${sample}_dedup_sorted.bam" "$W/dedup.bam"
+rm -f "$W/dedup.bam"
+echo "done: ${DEDUP_DIR}/${sample}_dedup_sorted.bam"

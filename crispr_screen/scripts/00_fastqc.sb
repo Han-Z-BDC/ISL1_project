@@ -1,0 +1,22 @@
+#!/bin/bash
+#SBATCH --job-name=isl1_crispr_fastqc
+#SBATCH --account=amc-general
+#SBATCH --partition=acpu
+#SBATCH --qos=cpu-normal
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=24G
+#SBATCH --time=06:00:00
+#SBATCH --output=/scratch/alpine/hzhu10@xsede.org/ISL1_crispr_screen/logs/00_fastqc.%j.out
+# Step 00: FastQC on the raw R1 reads of every library in samples.tsv (R1 carries the UMI + sgRNA read), then
+# MultiQC. Run: sbatch scripts/00_fastqc.sb (from crispr_screen/). Output: ${QC_DIR}/ (reruns overwrite).
+set -euo pipefail
+source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/crispr_screen/study_config/config.sh
+mkdir -p "$QC_DIR"
+# FastQC names its output after the input file; link each R1 under its sample name.
+LINKS=${QC_DIR}/links; mkdir -p "$LINKS"
+tail -n +2 "$SAMPLE_SHEET" | while IFS=$'\t' read -r sample label rep batch r1; do
+  ln -sfn "$r1" "${LINKS}/${sample}_R1.fastq.gz"
+done
+"${QC_TOOLS}/fastqc" --threads "$SLURM_CPUS_PER_TASK" --outdir "$QC_DIR" "${LINKS}"/*_R1.fastq.gz
+"${QC_TOOLS}/multiqc" --force --outdir "$QC_DIR" --filename multiqc_crispr_screen "$QC_DIR"
