@@ -9,17 +9,17 @@
 #SBATCH --time=02:00:00
 #SBATCH --output=/scratch/alpine/hzhu10@xsede.org/ISL1_cutnrun_timecourse/logs/homer_prep.%j.out
 
-# Step 10a: HOMER inputs. (1) Per day, the macs3_ge2 consensus peaks as 200 bp windows centred on
+# Figure 5, step 10a (after CUTnRUN step 05): HOMER inputs. (1) Per day, the macs3_ge2 consensus peaks as 200 bp windows centred on
 # the strongest summit (target), and the other two days' windows minus those overlapping a target-day
 # region (other-days background); scripts/homer_inputs.py. (2) A soft-masked hg38 FASTA for HOMER
 # (-mask uses lower case): chr1-22/X/Y of GENOME_FA with the RepeatMasker intervals (RMSK) in lower
 # case; built once, reused while present.
 # Output: homer/inputs/<day>.{target,other_days}.bed, homer/inputs/qc.tsv, ${HOMER_FA}
-#   sbatch --dependency=afterok:<05 job> scripts/10a_homer_prepare.sb
+#   sbatch scripts/10a_homer_prepare.sb   (from figures/Figure5/CUTnRUN/)
 
 set -euo pipefail
-source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/cutnrun_ISL1_timecourse/study_config/config.sh
-"${TOOLS}/python" -I "${STUDY_DIR}/scripts/homer_inputs.py" "${OUT_DIR}" "${METADATA}" "${TOOLS}/bedtools" "${BLACKLIST}" \
+source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/CUTnRUN/study_config/config.sh
+"${TOOLS}/python" -I "${FIG_DIR}/scripts/homer_inputs.py" "${OUT_DIR}" "${METADATA}" "${TOOLS}/bedtools" "${BLACKLIST}" \
   "${OUT_DIR}/genome.txt" "${HOMER_HALF_WIDTH}" "${OUT_DIR}/homer/inputs"
 
 if [[ ! -s "${HOMER_FA}" ]]; then

@@ -8,6 +8,7 @@ set -euo pipefail
 
 STUDY_DIR=$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)
 PIPELINE_DIR=${STUDY_DIR}/pipeline
+FIG_DIR=/pl/active/ZhuLab_BDC/GitHub/ISL1_project/figures/Figure5/CUTnRUN   # Figure 5 steps 08d, 10a, 10c, 13, 14
 
 # --- Study-only paths ----------------------------------------------------
 # Raw fastqs under their GEO names (<sample>_R{1,2}_001.fastq.gz, as deposited in GEO); sequenced by Admera in

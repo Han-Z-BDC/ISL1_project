@@ -16,6 +16,6 @@
 #   sbatch --dependency=afterok:<05 job> scripts/06_diff_sites.sb
 
 set -euo pipefail
-source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/cutnrun_ISL1_timecourse/study_config/config.sh
+source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/CUTnRUN/study_config/config.sh
 "${TOOLS}/python" -I "${STUDY_DIR}/scripts/diff_sites.py" "${OUT_DIR}" "${METADATA}" "${TOOLS}/bedtools" "${BLACKLIST}" \
   "${OUT_DIR}/genome.txt" "${SITE_HALF_WIDTH}" "${OUT_DIR}/diff/sites"

@@ -18,7 +18,7 @@
 #   sbatch --array=0-8 scripts/04_call_peaks.sb   (index = ISL1 row of samples.tsv)
 
 set -euo pipefail
-source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/cutnrun_ISL1_timecourse/study_config/config.sh
+source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/CUTnRUN/study_config/config.sh
 : "${SLURM_ARRAY_TASK_ID:?ERROR: submit as an array}"
 mapfile -t TF < <(awk -F'\t' 'NR>1 && $3=="TF" {print $2"\t"$4}' "${SAMPLE_SHEET}")
 row=${TF[${SLURM_ARRAY_TASK_ID}]:-}

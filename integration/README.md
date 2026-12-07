@@ -10,7 +10,7 @@ All paths are in `config.sh`.
 
 | Data | Source | Used |
 |---|---|---|
-| ISL1 CUT&RUN, control line, D15 / D18 / D22, 3 libraries per day | `cutnrun_ISL1_timecourse` (on scratch) | step 13 site -> gene links (`abc_targets/links.tsv`), step 08 per-day mean bigWigs, step 04 MACS3 narrowPeaks (summits) |
+| ISL1 CUT&RUN, control line, D15 / D18 / D22, 3 libraries per day | `CUTnRUN/` and `figures/Figure5/CUTnRUN/` (on scratch) | step 13 site -> gene links (`abc_targets/links.tsv`), step 08 per-day mean bigWigs, step 04 MACS3 narrowPeaks (summits) |
 | D15 trajectory genes | `scRNAseq` 7.3h (`pseudobulk/gene_patterns/gene_patterns_k10.csv`) and 7.3l (`pseudobulk/pb_curve.csv`) | cluster per gene; the background = the other genes tested along the D15 lineages |
 | ABC predictions | diff-multiome ABC run, `/pl/active/ZhuLab_BDC/Han_analysis/diff_multiome_2026/out/abc/results` | groups ENP2, ENP3, early_SC_alpha (as CUT&RUN step 13) |
 | Genes | 10x GRCh38 2020-A `genes.gtf` | TSSs |

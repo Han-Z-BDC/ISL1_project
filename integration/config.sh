@@ -6,9 +6,9 @@ INT_DIR=${PROJECT}/integration
 RESULTS=${INT_DIR}/results
 LOGS=${INT_DIR}/logs
 
-# ---- CUT&RUN: ISL1, control line, D15 / D18 / D22 (cutnrun_ISL1_timecourse, on scratch) ------------
+# ---- CUT&RUN: ISL1, control line, D15 / D18 / D22 (CUTnRUN/, on scratch) ------------
 CNR_RESULTS=/scratch/alpine/hzhu10@xsede.org/ISL1_cutnrun_timecourse/results
-CNR_ABC=${CNR_RESULTS}/abc_targets          # CUT&RUN step 13: ISL1 site -> gene links (TSS +/- 1 kb, ABC)
+CNR_ABC=${CNR_RESULTS}/abc_targets          # figures/Figure5/CUTnRUN step 13: ISL1 site -> gene links (TSS +/- 1 kb, ABC)
 CNR_TRACKS=${CNR_RESULTS}/tracks/groups/ISL1 # CUT&RUN step 08: per-day mean ISL1 bigWigs
 GTF=/pl/active/ZhuLab_BDC/genome/refdata-cellranger-arc-GRCh38-2020-A-2.0.0/genes/genes.gtf
 

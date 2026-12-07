@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""IGV session for the ISL1 time-course tracks (step 08c).
+"""IGV session for the ISL1 time-course tracks (Figure 5 step 08d).
   python tracks_session.py <results/tracks>
 Writes <tracks>/igv_session.xml with paths relative to it: per-day ISL1 means (one autoscale
 group, so heights compare across days), per-day IgG means (own group), then the bed tracks:

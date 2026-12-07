@@ -42,7 +42,7 @@ Script names keep their step numbers.
 | `analysis/01_preprocessing/` | 1.4 cell accounting; 7.1 per-day merge; 7.1c SCT B; 7.1b clustering; 7.1g cluster splits; 7.1h labels; 7.1d D15 endocrine subclustering; 7.1l composition tests; `fig_export_genes.py` | all |
 | `analysis/shared_figures/` | `fig_umap_labels.R`, `fig_composition.R`, `fig_feature_dot.R` | UMAPs, composition lollipops, feature and dot plots of Figures 4-6 |
 | `analysis/fig4_D22_D40/` | 7.1m KO vs control EC similarity; 7.1o KO EC vs control EC vs control beta; `fig_ec_similarity.R`, `fig_ec_beta.R` | Figure 4 |
-| `analysis/fig5_D15/` | 7.3a Slingshot; 7.3b velocyto; 7.3c scVelo; 7.3d CellRank; 7.3f / 7.3g KO vs control along the lineages; 7.3j driver table; 7.3l replicate pseudobulk; 7.3m tradeSeq; 7.3h gene patterns; `fig_d15_trajectory.R`, `fig_d15_gene_patterns.R`, `fig_d15_gene_curves.R` | Figure 5 (with `integration/` step 12 and `cutnrun_ISL1_timecourse/`) |
+| `analysis/fig5_D15/` | 7.3a Slingshot; 7.3b velocyto; 7.3c scVelo; 7.3d CellRank; 7.3f / 7.3g KO vs control along the lineages; 7.3j driver table; 7.3l replicate pseudobulk; 7.3m tradeSeq; 7.3h gene patterns; `fig_d15_trajectory.R`, `fig_d15_gene_patterns.R`, `fig_d15_gene_curves.R` | Figure 5 (with `integration/` step 12 and `figures/Figure5/CUTnRUN/`) |
 | `analysis/fig6_D15_D22/` | 7.2a-d integration; 7.4 Slingshot / scVelo / CellRank; 7.3i alpha / beta bias; 7.4j group tests; 7.4g-i KO vs control along the lineages; 7.4k competency DE; 7.4l NEBULA fate-bias test; regulator list; `fig_d15_d22_umap.R`, `fig_d15_d22_trajectory.R`, `fig_d15_d22_regulator_heatmap.R` | Figure 6 |
 
 ## Run order

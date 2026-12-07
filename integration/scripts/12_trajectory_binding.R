@@ -2,7 +2,7 @@
 # Genes: the 3,118 KO vs control trajectory genes in k = 10 clusters (scRNAseq 7.3h, gene_patterns_k10.csv).
 # Background: the other genes tested along the D15 lineages (scRNAseq 7.3l pb_curve.csv), i.e. expressed in the D15
 #   endocrine cells but not called.
-# Binding: CUT&RUN step 13 links (cutnrun_ISL1_timecourse/abc_targets/links.tsv): a merged ISL1 site (pooled
+# Binding: CUT&RUN step 13 links (figures/Figure5/CUTnRUN, abc_targets/links.tsv): a merged ISL1 site (pooled
 #   macs3_ge2 consensus of D15 / D18 / D22) within +/- 1 kb of any TSS of the gene ("TSS") or overlapping an ABC
 #   element linked to it (ENP2, ENP3, early_SC_alpha; "enhancer only" when no TSS link).
 #   1 per stage: bound at a day = >= 1 linked site called on that day; 2 any stage = >= 1 linked site.

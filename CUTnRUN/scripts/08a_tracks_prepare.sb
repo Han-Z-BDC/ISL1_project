@@ -19,7 +19,7 @@
 #   sbatch --dependency=afterok:<07 job> scripts/08a_tracks_prepare.sb   (then 08b array, 08c)
 
 set -euo pipefail
-source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/cutnrun_ISL1_timecourse/study_config/config.sh
+source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/CUTnRUN/study_config/config.sh
 T=${OUT_DIR}/tracks; mkdir -p "${T}"
 NF=${OUT_DIR}/diff/norm_factors.tsv
 [[ -s "${NF}" ]] || { echo "ERROR: missing ${NF} (step 07)" >&2; exit 1; }

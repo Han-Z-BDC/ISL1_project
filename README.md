@@ -8,7 +8,8 @@ storage (scratch / `/pl/active`); this repo holds code, configs and small tables
 | Folder | Assay | Built on | Figures |
 |---|---|---|---|
 | `scRNAseq/` | scRNA-seq, 10x GEM-X On-Chip Multiplexing: D15, D22 (differentiation 37) and D40 (differentiation 34), control vs ISL1 KO, 2 replicates each | `single-cell-pipeline` (vendored in `scRNAseq/pipeline/`) | 4 (D22 + D40), 5 (D15), 6 (D15 + D22) |
-| `cutnrun_ISL1_timecourse/` | ISL1 CUT&RUN, control line, D15 / D18 / D22, 3 libraries per day: peaks, tracks, peak annotation, ISL1 target genes (TSS and ABC links) | `cutnrun-pipeline` (vendored in `cutnrun_ISL1_timecourse/pipeline/`) | 5 |
+| `CUTnRUN/` | ISL1 CUT&RUN, control line, D15 / D18 / D22, 3 libraries per day: peaks, consensus peaks, tracks (raw reads -> GEO processed files) | `cutnrun-pipeline` (vendored in `CUTnRUN/pipeline/`) | 5 |
+| `figures/Figure5/CUTnRUN/` | ISL1 CUT&RUN analyses for Figure 5: IGV session, HOMER peak annotation, peak classes, ISL1 target genes (TSS and ABC links) | | 5 |
 | `CRISPR_screen/` | Pooled CRISPR KO screen (Brunello), FACS-sorted SC-alpha / SC-beta / SC-EC / SC-delta vs unsorted: UMI-deduplicated sgRNA counts (raw reads -> GEO count tables) | | 1 |
 | `figures/Figure1/` | CRISPR screen statistics (MAGeCK RRA and MLE) and the Figure 1 / Extended Data Figure 1 panels | | 1 |
 | `integration/` | ISL1 binding of the D15 scRNA-seq trajectory gene clusters, candidate TFs | | 5 |

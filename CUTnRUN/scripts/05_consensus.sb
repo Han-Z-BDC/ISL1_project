@@ -21,7 +21,7 @@
 #   sbatch --dependency=afterok:<04 job> scripts/05_consensus.sb
 
 set -euo pipefail
-source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/cutnrun_ISL1_timecourse/study_config/config.sh
+source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/CUTnRUN/study_config/config.sh
 BT=${TOOLS}/bedtools
 C=${OUT_DIR}/consensus; W=${C}/work
 mkdir -p "${W}"

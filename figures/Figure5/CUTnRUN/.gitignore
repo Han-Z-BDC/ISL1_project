@@ -1,0 +1,3 @@
+# Kept outputs (results/) are on /pl/active, never in git.
+results/
+.DS_Store

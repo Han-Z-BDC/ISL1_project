@@ -16,7 +16,7 @@
 #   sbatch --dependency=afterok:<06 job> scripts/07_diffbind.sb
 
 set -euo pipefail
-source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/cutnrun_ISL1_timecourse/study_config/config.sh
+source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/CUTnRUN/study_config/config.sh
 D=${OUT_DIR}/diff; FC=${D}/featurecounts
 mkdir -p "${FC}"
 SITES=${D}/sites/sites.bed
