@@ -15,20 +15,20 @@ Repo (Alpine): `/pl/active/ZhuLab_BDC/GitHub/ISL1_project/cutnrun_ISL1_timecours
 - **Three libraries per day:** one batch 3 library (rep1) and two earlier libraries (rep2-3), the replicates that
   agree best with each other.
 
-| Sample | Day | Batch (model) | Delivery | Original library |
-|---|---|---|---|---|
-| D15_Ctr_rep1 | D15 | batch3 | 7535-0003 (2026-11) | D15_H3CTR_rep1 |
-| D15_Ctr_rep2 | D15 | earlier | 7535-0001 (2026-08) | D12_Ctr_rep1 (Ctr-GFP, electroporated D12) |
-| D15_Ctr_rep3 | D15 | earlier | 7535-0002 (2026-10) | D12_Ctr_rep2 (Ctr-GFP, electroporated D12) |
-| D18_Ctr_rep1 | D18 | batch3 | 7535-0003 | D18_H3CTR_rep1 |
-| D18_Ctr_rep2 | D18 | earlier | 7535-0001 | D15_Ctr_rep1 (Ctr-GFP, electroporated D15) |
-| D18_Ctr_rep3 | D18 | earlier | 7535-0003 | D15_CtrGFP_rep2 (prep batch 2, sequenced with batch 3) |
-| D22_Ctr_rep1 | D22 | batch3 | 7535-0003 | D22_H3CTR_rep2 |
-| D22_Ctr_rep2 | D22 | earlier | 7535-0002 | D22_Ctr_rep2 |
-| D22_Ctr_rep3 | D22 | earlier | 7535-0002 | D22_Ctr_rep3 |
+| Sample | Day | Batch (model) | Delivery |
+|---|---|---|---|
+| D15_Ctr_rep1 | D15 | batch3 | 7535-0003 (2026-11) |
+| D15_Ctr_rep2 | D15 | earlier | 7535-0001 (2026-08) |
+| D15_Ctr_rep3 | D15 | earlier | 7535-0002 (2026-10) |
+| D18_Ctr_rep1 | D18 | batch3 | 7535-0003 |
+| D18_Ctr_rep2 | D18 | earlier | 7535-0001 |
+| D18_Ctr_rep3 | D18 | earlier | 7535-0003 |
+| D22_Ctr_rep1 | D22 | batch3 | 7535-0003 |
+| D22_Ctr_rep2 | D22 | earlier | 7535-0002 |
+| D22_Ctr_rep3 | D22 | earlier | 7535-0002 |
 
-Each ISL1 library has an IgG of the same name (`<sample>_IgG`). Days are collection days; the earlier libraries'
-original names use the electroporation day. Sample sheets: `study_config/samples.tsv` (pipeline format) and
+Each ISL1 library has an IgG of the same name (`<sample>_IgG`). Days are collection days. Library and fastq names
+are the GEO names. Sample sheets: `study_config/samples.tsv` (pipeline format) and
 `study_config/sample_metadata.tsv`.
 
 ## Steps

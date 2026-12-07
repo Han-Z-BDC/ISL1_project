@@ -22,13 +22,13 @@ mkdir -p "${FC}"
 SITES=${D}/sites/sites.bed
 [[ -s "${SITES}" ]] || { echo "ERROR: missing ${SITES} (step 06)" >&2; exit 1; }
 
-# libraries in a fixed order (day, replicate): sample day replicate batch original isl1_bam igg_bam
+# libraries in a fixed order (day, replicate): sample day replicate batch isl1_bam igg_bam
 awk -F'\t' -v o="${OUT_DIR}" 'BEGIN{OFS="\t"} NR>1 && $5=="ISL1" {
     igg = $1; sub(/_ISL1$/, "_IgG", igg)
-    print $1, $3, $4, $6, $8, o"/bam/"$1".filtered.bam", o"/igg_background/"igg".dedup.bam" }' "${METADATA}" \
+    print $1, $3, $4, $6, o"/bam/"$1".filtered.bam", o"/igg_background/"igg".dedup.bam" }' "${METADATA}" \
   | sort -t$'\t' -k2,2V -k3,3n > "${D}/libraries.tsv"
 [[ $(wc -l < "${D}/libraries.tsv") -eq 9 ]] || { echo "ERROR: expected 9 ISL1 libraries" >&2; exit 1; }
-mapfile -t BAMS < <(cut -f6 "${D}/libraries.tsv")
+mapfile -t BAMS < <(cut -f5 "${D}/libraries.tsv")
 
 # featureCounts (fragments, duplicates kept) on the sites and on 15 kb bins of chr1-22/X/Y
 awk 'BEGIN{OFS="\t"; print "GeneID","Chr","Start","End","Strand"} {print $4, $1, $2 + 1, $3, "+"}' "${SITES}" > "${FC}/sites.saf"

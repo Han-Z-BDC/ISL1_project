@@ -41,11 +41,11 @@ set.seed(1)
 
 # ---- libraries
 trio <- fread(file.path(d, "libraries.tsv"), header = FALSE,
-              col.names = c("sample", "day", "replicate", "batch", "original_sample", "isl1_bam", "igg_bam"))
+              col.names = c("sample", "day", "replicate", "batch", "isl1_bam", "igg_bam"))
 stopifnot(all(trio$batch %in% c("batch3", "earlier")))
 trio[, day := factor(day, levels = c("D15", "D18", "D22"))]
 stopifnot(nrow(trio) == 9, all(file.exists(trio$isl1_bam)), all(file.exists(trio$igg_bam)))
-fwrite(trio[, .(sample, day, replicate, batch, original_sample, isl1_bam, igg_bam)], file.path(d, "samples.tsv"), sep = "\t")
+fwrite(trio[, .(sample, day, replicate, batch, isl1_bam, igg_bam)], file.path(d, "samples.tsv"), sep = "\t")
 
 # ---- sites and IgG greylist
 sites <- fread(file.path(d, "sites", "sites.bed"), header = FALSE,

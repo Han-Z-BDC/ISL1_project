@@ -14,10 +14,10 @@ mkdir -p "${LOGS}/pipeline" "${RAW_LINKS}" "${RAW_DIR}" "${OUT_DIR}"
 ln -sfn "${LOGS}/pipeline" "$R/pipeline/logs"
 
 n=0
-while IFS=$'\t' read -r _s library _d _r _a _b delivery _o; do
+while IFS=$'\t' read -r _s library _d _r _a _b delivery; do
   for mate in R1 R2; do
     f=${library}_${mate}_001.fastq.gz
-    src=${RAW_BASE}/${delivery}/${f}
+    src=${RAW_BASE}/${f}
     [[ -s "${src}" ]] || { echo "ERROR: missing ${src}" >&2; exit 1; }
     if [[ "${delivery}" == "${TENX_DELIVERY}" ]]; then ln -sfn "${src}" "${RAW_LINKS}/${f}"; else ln -sfn "${src}" "${RAW_DIR}/${f}"; fi
     n=$((n + 1))

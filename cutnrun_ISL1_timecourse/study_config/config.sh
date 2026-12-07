@@ -10,8 +10,9 @@ STUDY_DIR=$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)
 PIPELINE_DIR=${STUDY_DIR}/pipeline
 
 # --- Study-only paths ----------------------------------------------------
-# Admera deliveries (raw, untouched): batch 1 (2026-08), batch 2 (2026-10), batch 3 (2026-11).
-RAW_BASE=/pl/active/ZhuLab_BDC/raw_data/ISL1_cut_N_run
+# Raw fastqs under their GEO names (<sample>_R{1,2}_001.fastq.gz, as deposited in GEO); sequenced by Admera in
+# three deliveries: batch 1 (2026-08), batch 2 (2026-10), batch 3 (2026-11).
+RAW_BASE=/pl/active/ZhuLab_BDC/GEO_upload/ISL1_project/cutnrun
 TENX_DELIVERY=7535-0003-11022026_200951     # 10x reads leaked into this delivery; filtered (step 01)
 SCRATCH=/scratch/alpine/hzhu10@xsede.org/ISL1_cutnrun_timecourse
 LOGS=${SCRATCH}/logs
