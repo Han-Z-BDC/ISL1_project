@@ -20,12 +20,12 @@
 set -euo pipefail
 source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/crispr_screen/study_config/config.sh
 N=${SLURM_CPUS_PER_TASK}
-read -r sample label rep batch r1 day < <(tail -n +2 "$SAMPLE_SHEET" | sed -n "${SLURM_ARRAY_TASK_ID}p")
+read -r sample label rep batch r1 < <(tail -n +2 "$SAMPLE_SHEET" | sed -n "${SLURM_ARRAY_TASK_ID}p")
 echo "sample ${sample} (${label}, batch ${batch}): ${r1}"
 W=${WORK_DIR}/${sample}; mkdir -p "$W" "$DEDUP_DIR"
 export PATH="${TOOLS}:$PATH"
 
-cutadapt -a "$ADAPTER" --cores="$N" -o "$W/trim1.fastq.gz" "$r1" > "$W/cutadapt_adapter.log"
+cutadapt -a "$ADAPTER" --cores="$N" -o "$W/trim1.fastq.gz" "${FASTQ_DIR}/${r1}" > "$W/cutadapt_adapter.log"
 gunzip -c "$W/trim1.fastq.gz" > "$W/trim1.fastq"
 python "${STUDY_DIR}/scripts/umi_extract.py" "$W/trim1.fastq" "$W/umi.fastq" "$W/umi_extract.log" "$N"
 gzip -f "$W/umi.fastq"; rm -f "$W/trim1.fastq"

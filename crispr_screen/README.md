@@ -8,13 +8,13 @@ from this folder.
 
 ## Data
 
-| Population | Libraries | Raw R1 reads |
-|---|---|---|
-| Unsorted, SC-alpha, SC-beta, SC-EC | 2 screens each (`Screen_1_*`, `Screen_2_*`; batch 2) | `/pl/active/ZhuLab_BDC/raw_data/new_CRISPR_screen_cut_N_run/new_crispr_screen_xiuqing/` |
-| SC-delta | 7 sorts from 3 screens (`Screen_1_Delta_rep1`-`rep3` day 3, `Screen_2_Delta_rep1`-`rep2` day 5, `Screen_3_Delta_rep1`-`rep2` day 7; DMSO arm; batch 1) | `/pl/active/ZhuLab_BDC/raw_data/hESC_CRISPR_screen/` |
+| Population | Libraries |
+|---|---|
+| Unsorted, SC-alpha, SC-beta, SC-EC | 2 screens each (`Screen_1_*`, `Screen_2_*`; batch 2) |
+| SC-delta | 7 sorts from 3 screens (`Screen_1_Delta_rep1`-`rep3`, `Screen_2_Delta_rep1`-`rep2`, `Screen_3_Delta_rep1`-`rep2`; batch 1) |
 
-One row per library in `study_config/samples.tsv` (sample, population label, replicate, batch, R1 file,
-collection day of the SC-delta sorts); sample names are the GEO sample names. All paths, reference files and
+One row per library in `study_config/samples.tsv` (sample, population label, replicate, batch, R1 file);
+sample and file names are the GEO names, and the R1 files are read from `FASTQ_DIR`. All paths, reference files and
 environments in `study_config/config.sh`. Reference: Broad GPP Brunello library (corrected),
 `/pl/active/ZhuLab_BDC/genome/brunello_ref/`.
 

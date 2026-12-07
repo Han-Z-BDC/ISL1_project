@@ -6,6 +6,9 @@ STUDY_DIR=/pl/active/ZhuLab_BDC/GitHub/ISL1_project/crispr_screen
 SAMPLE_SHEET=${STUDY_DIR}/study_config/samples.tsv
 DATA_DIR=${STUDY_DIR}/data                     # MAGeCK tables read by the figure scripts (copied by steps 02 / 03)
 
+# Raw FASTQs under their GEO file names (fastq_r1 in samples.tsv; the files deposited in GEO).
+FASTQ_DIR=/pl/active/ZhuLab_BDC/GEO_upload/ISL1_project/crispr_screen
+
 # Work folders: FastQC, trimmed / UMI / aligned / deduplicated reads, MAGeCK outputs.
 SCRATCH=/scratch/alpine/hzhu10@xsede.org/ISL1_crispr_screen
 LOGS=${SCRATCH}/logs
