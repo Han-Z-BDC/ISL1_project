@@ -9,9 +9,9 @@
 #SBATCH --time=06:00:00
 #SBATCH --output=/scratch/alpine/hzhu10@xsede.org/ISL1_crispr_screen/logs/00_fastqc.%j.out
 # Step 00: FastQC on the raw R1 reads of every library in samples.tsv (R1 carries the UMI + sgRNA read), then
-# MultiQC. Run: sbatch scripts/00_fastqc.sb (from crispr_screen/). Output: ${QC_DIR}/ (reruns overwrite).
+# MultiQC. Run: sbatch scripts/00_fastqc.sb (from CRISPR_screen/). Output: ${QC_DIR}/ (reruns overwrite).
 set -euo pipefail
-source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/crispr_screen/study_config/config.sh
+source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/CRISPR_screen/study_config/config.sh
 mkdir -p "$QC_DIR"
 # FastQC names its output after the input file; link each R1 under its sample name.
 LINKS=${QC_DIR}/links; mkdir -p "$LINKS"

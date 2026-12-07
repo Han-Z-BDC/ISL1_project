@@ -1,7 +1,7 @@
 # Extended Data Figure 1 (CRISPR screen): b, Gini index and c, missed sgRNAs per library (MAGeCK count summary);
 # d-g, MAGeCK RRA rank views of SC-delta vs unsorted, SC-alpha, SC-beta, SC-EC; h, sgRNA count panels of MAFB,
 # FOXA2, PLCE1, ALKBH5, SFMBT2 (with SC-delta).
-# Run from crispr_screen/: Rscript analysis/ext_fig1_screen.R   -> plot/ext_fig1/ (reruns overwrite)
+# Run from figures/Figure1/: Rscript analysis/ext_fig1_screen.R   -> plot/ext_fig1/ (reruns overwrite)
 source("analysis/screen_helpers.R")
 suppressPackageStartupMessages(library(patchwork))
 out_dir <- file.path("plot", "ext_fig1"); dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)

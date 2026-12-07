@@ -1,7 +1,7 @@
 # Figure 1 (CRISPR screen): b, UpSet of the lineage-specifying gene sets from MAGeCK RRA; c, RRA candidates
 # clustered by their scaled MAGeCK MLE beta scores (SC-alpha, SC-beta, SC-EC vs unsorted); sgRNA count panels of
 # ARX, PRKAR1A, PAX4, MAFA, PDX1, ISL1, INSM1, RFX3 (without SC-delta).
-# Run from crispr_screen/: Rscript analysis/fig1_screen.R   -> plot/fig1/ (reruns overwrite)
+# Run from figures/Figure1/: Rscript analysis/fig1_screen.R   -> plot/fig1/ (reruns overwrite)
 source("analysis/screen_helpers.R")
 suppressPackageStartupMessages({ library(UpSetR); library(openxlsx); library(pheatmap); library(RColorBrewer); library(grid) })
 out_dir <- file.path("plot", "fig1"); dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)

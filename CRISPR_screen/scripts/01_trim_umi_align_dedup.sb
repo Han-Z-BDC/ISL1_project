@@ -16,9 +16,9 @@
 #   3. cutadapt: U6 flank off the 5' end, then the scaffold start off the 3' end (leaves the 20-nt protospacer)
 #   4. bowtie2 to the Brunello library (forward strand only, --norc), sort, index
 #   5. umi_tools dedup (reads with the same sgRNA and UMI collapse to one), sort -> ${DEDUP_DIR}/<sample>_dedup_sorted.bam
-# Run: sbatch scripts/01_trim_umi_align_dedup.sb (from crispr_screen/). Reruns overwrite.
+# Run: sbatch scripts/01_trim_umi_align_dedup.sb (from CRISPR_screen/). Reruns overwrite.
 set -euo pipefail
-source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/crispr_screen/study_config/config.sh
+source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/CRISPR_screen/study_config/config.sh
 N=${SLURM_CPUS_PER_TASK}
 read -r sample label rep batch r1 < <(tail -n +2 "$SAMPLE_SHEET" | sed -n "${SLURM_ARRAY_TASK_ID}p")
 echo "sample ${sample} (${label}, batch ${batch}): ${r1}"

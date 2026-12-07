@@ -1,8 +1,8 @@
-# Shared helpers for fig1_screen.R and ext_fig1_screen.R (run from crispr_screen/; read data/, write plot/).
+# Shared helpers for fig1_screen.R and ext_fig1_screen.R (run from figures/Figure1/; read data/, write plot/).
 suppressPackageStartupMessages({
   library(dplyr); library(tibble); library(ggplot2); library(ggrepel); library(ggsignif)
 })
-if (!dir.exists("data/rra_results")) stop("run from crispr_screen/ (data/rra_results not found)")
+if (!dir.exists("data/rra_results")) stop("run from figures/Figure1/ (data/rra_results not found)")
 data_dir <- "data"
 rra_dir <- file.path(data_dir, "rra_results")
 countsummary_file <- file.path(data_dir, "countsummary.txt")

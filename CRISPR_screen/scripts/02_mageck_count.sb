@@ -1,0 +1,33 @@
+#!/bin/bash
+#SBATCH --job-name=isl1_crispr_count
+#SBATCH --account=amc-general
+#SBATCH --partition=acpu
+#SBATCH --qos=cpu-normal
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=30G
+#SBATCH --time=24:00:00
+#SBATCH --output=/scratch/alpine/hzhu10@xsede.org/ISL1_crispr_screen/logs/02_count.%j.out
+# Step 02: MAGeCK count of all 15 deduplicated BAMs, grouped by population (label column of samples.tsv: SC-alpha,
+# SC-beta, SC-EC, unsorted = 2 libraries each; SC-delta = 7), normalised to the non-targeting controls. Writes
+# ${MAGECK_DIR}/count_rra/counts.* (the population count tables deposited in GEO) and copies the count summary and
+# normalised counts into figures/Figure1/data/ (reruns overwrite). Run: sbatch scripts/02_mageck_count.sb (from CRISPR_screen/).
+# Next: figures/Figure1/scripts/01_mageck_rra.sb and 02_mageck_mle.sb.
+set -euo pipefail
+source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/CRISPR_screen/study_config/config.sh
+export PATH="${TOOLS}:$PATH"
+O=${MAGECK_DIR}/count_rra; mkdir -p "$O"
+LABELS=(Alpha Beta Delta EC Unsort)
+groups=()
+for l in "${LABELS[@]}"; do
+  g=$(awk -F'\t' -v l="$l" -v d="$DEDUP_DIR" 'NR > 1 && $2 == l {printf "%s%s/%s_dedup_sorted.bam", s, d, $1; s = ","}' "$SAMPLE_SHEET")
+  [[ -n "$g" ]] || { echo "no libraries for $l"; exit 1; }
+  groups+=("$g")
+done
+mageck count -l "$LIBRARY" -n "$O/counts" --norm-method control --control-sgrna "$NT_CONTROL" \
+  --sample-label "$(IFS=,; echo "${LABELS[*]}")" --fastq "${groups[@]}"
+
+# Tables used by the Figure 1 scripts (Extended Data Fig. 1b, c; sgRNA count panels).
+mkdir -p "$DATA_DIR"
+cp "$O/counts.countsummary.txt" "$DATA_DIR/countsummary.txt"
+cp "$O/counts.count_normalized.txt" "$DATA_DIR/normalized_counts.txt"

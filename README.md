@@ -9,7 +9,8 @@ storage (scratch / `/pl/active`); this repo holds code, configs and small tables
 |---|---|---|---|
 | `scRNAseq/` | scRNA-seq, 10x GEM-X On-Chip Multiplexing: D15, D22 (differentiation 37) and D40 (differentiation 34), control vs ISL1 KO, 2 replicates each | `single-cell-pipeline` (vendored in `scRNAseq/pipeline/`) | 4 (D22 + D40), 5 (D15), 6 (D15 + D22) |
 | `cutnrun_ISL1_timecourse/` | ISL1 CUT&RUN, control line, D15 / D18 / D22, 3 libraries per day: peaks, tracks, peak annotation, ISL1 target genes (TSS and ABC links) | `cutnrun-pipeline` (vendored in `cutnrun_ISL1_timecourse/pipeline/`) | 5 |
-| `crispr_screen/` | Pooled CRISPR KO screen (Brunello), FACS-sorted SC-alpha / SC-beta / SC-EC / SC-delta vs unsorted: UMI-deduplicated sgRNA counts, MAGeCK RRA and MLE | | 1 |
+| `CRISPR_screen/` | Pooled CRISPR KO screen (Brunello), FACS-sorted SC-alpha / SC-beta / SC-EC / SC-delta vs unsorted: UMI-deduplicated sgRNA counts (raw reads -> GEO count tables) | | 1 |
+| `figures/Figure1/` | CRISPR screen statistics (MAGeCK RRA and MLE) and the Figure 1 / Extended Data Figure 1 panels | | 1 |
 | `integration/` | ISL1 binding of the D15 scRNA-seq trajectory gene clusters, candidate TFs | | 5 |
 
 Each folder has its own README with its design, steps and outputs; `scRNAseq/DECISIONS.md` records the scRNA-seq

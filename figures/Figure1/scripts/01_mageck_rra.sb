@@ -1,0 +1,31 @@
+#!/bin/bash
+#SBATCH --job-name=isl1_crispr_rra
+#SBATCH --account=amc-general
+#SBATCH --partition=acpu
+#SBATCH --qos=cpu-normal
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=30G
+#SBATCH --time=24:00:00
+#SBATCH --output=/scratch/alpine/hzhu10@xsede.org/ISL1_crispr_screen/logs/fig1_01_rra.%j.out
+# Figure 1, step 01: MAGeCK RRA (mageck test, normalised to the non-targeting controls) for every population pair
+# below, on the population counts of CRISPR_screen/scripts/02_mageck_count.sb; copies the 10 comparisons the figures
+# use into data/rra_results/ (reruns overwrite). Run: sbatch scripts/01_mageck_rra.sb (from figures/Figure1/).
+set -euo pipefail
+source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/CRISPR_screen/study_config/config.sh
+export PATH="${TOOLS}:$PATH"
+O=${MAGECK_DIR}/count_rra
+[[ -s "$O/counts.count.txt" ]] || { echo "ERROR: missing $O/counts.count.txt (CRISPR_screen step 02)" >&2; exit 1; }
+mkdir -p "$O/rra_results"; cd "$O/rra_results"
+for comp in Alpha:Unsort Beta:Unsort EC:Unsort Delta:Unsort Beta:Alpha Beta:EC Alpha:EC \
+            Delta:Alpha Delta:Beta Delta:EC Alpha:Delta Beta:Delta EC:Delta; do
+  t=${comp%%:*}; c=${comp##*:}
+  mageck test -k "$O/counts.count.txt" -t "$t" -c "$c" --norm-method control --control-sgrna "$NT_CONTROL" -n "${t}_vs_${c}"
+done
+
+# RRA tables used by the figures (Fig. 1b; Extended Data Fig. 1d-h).
+mkdir -p "$DATA_DIR/rra_results"
+for c in Alpha_vs_Delta Alpha_vs_EC Alpha_vs_Unsort Beta_vs_Alpha Beta_vs_Delta Beta_vs_EC Beta_vs_Unsort \
+         Delta_vs_Unsort EC_vs_Delta EC_vs_Unsort; do
+  cp "$O/rra_results/${c}.gene_summary.txt" "$DATA_DIR/rra_results/"
+done

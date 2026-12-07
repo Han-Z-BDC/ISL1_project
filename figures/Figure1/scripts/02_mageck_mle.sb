@@ -7,13 +7,13 @@
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=30G
 #SBATCH --time=24:00:00
-#SBATCH --output=/scratch/alpine/hzhu10@xsede.org/ISL1_crispr_screen/logs/03_mle.%j.out
-# Step 03: MAGeCK count of the 8 batch-2 libraries per replicate (SC-alpha, SC-beta, SC-EC, unsorted x 2; SC-delta
+#SBATCH --output=/scratch/alpine/hzhu10@xsede.org/ISL1_crispr_screen/logs/fig1_02_mle.%j.out
+# Figure 1, step 02: MAGeCK count of the 8 batch-2 libraries per replicate (SC-alpha, SC-beta, SC-EC, unsorted x 2; SC-delta
 # is a separate batch and is not in this model), normalised to the non-targeting controls; then MAGeCK MLE with
 # unsorted as baseline and one beta per sorted population (100 permutation rounds). Writes ${MAGECK_DIR}/mle/ and
-# copies the gene summary into data/mle_results/ (reruns overwrite). Run: sbatch scripts/03_mageck_count_mle.sb.
+# copies the gene summary into data/mle_results/ (reruns overwrite). Run: sbatch scripts/02_mageck_mle.sb (from figures/Figure1/).
 set -euo pipefail
-source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/crispr_screen/study_config/config.sh
+source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/CRISPR_screen/study_config/config.sh
 export PATH="${TOOLS}:$PATH"
 O=${MAGECK_DIR}/mle; mkdir -p "$O"
 LABELS=(Alpha Beta EC Unsort)
