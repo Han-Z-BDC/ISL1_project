@@ -5,17 +5,33 @@ CUT&RUN over differentiation, and a pooled CRISPR knockout screen of SC-islet ce
 and their supplements. Data and large outputs stay on Alpine
 storage (scratch / `/pl/active`); this repo holds code, configs and small tables.
 
-| Folder | Assay | Built on | Figures |
-|---|---|---|---|
-| `scRNAseq/` | scRNA-seq, 10x GEM-X On-Chip Multiplexing: D15, D22 (differentiation 37) and D40 (differentiation 34), control vs ISL1 KO, 2 replicates each | `single-cell-pipeline` (vendored in `scRNAseq/pipeline/`) | 4 (D22 + D40), 5 (D15), 6 (D15 + D22) |
-| `CUTnRUN/` | ISL1 CUT&RUN, control line, D15 / D18 / D22, 3 libraries per day: peaks, consensus peaks, tracks (raw reads -> GEO processed files) | `cutnrun-pipeline` (vendored in `CUTnRUN/pipeline/`) | 5 |
-| `figures/Figure5/CUTnRUN/` | ISL1 CUT&RUN analyses for Figure 5: IGV session, HOMER peak annotation, peak classes, ISL1 target genes (TSS and ABC links) | | 5 |
-| `CRISPR_screen/` | Pooled CRISPR KO screen (Brunello), FACS-sorted SC-alpha / SC-beta / SC-EC / SC-delta vs unsorted: UMI-deduplicated sgRNA counts (raw reads -> GEO count tables) | | 1 |
-| `figures/Figure1/` | CRISPR screen statistics (MAGeCK RRA and MLE) and the Figure 1 / Extended Data Figure 1 panels | | 1 |
-| `figures/Figure5/integration/` | ISL1 binding of the D15 scRNA-seq trajectory gene clusters, candidate TFs | | 5 |
+Two kinds of folders: one per data type, from the raw reads to the processed files deposited in GEO, and
+`figures/`, one folder per figure with the analyses and panel scripts behind it (Extended Data figures with their
+main figure; inside a figure, one subfolder per data source).
 
-Each folder has its own README with its design, steps and outputs; `scRNAseq/DECISIONS.md` records the scRNA-seq
-decisions and results.
+## Data types (raw reads -> GEO processed files)
+
+| Folder | Assay | Built on |
+|---|---|---|
+| `scRNAseq/` | scRNA-seq, 10x GEM-X On-Chip Multiplexing: D15, D22 (differentiation 37) and D40 (differentiation 34), control vs ISL1 KO, 2 replicates each: Cell Ranger, per-sample QC, per-day clustering and cell labels | `single-cell-pipeline` (vendored in `scRNAseq/pipeline/`) |
+| `CUTnRUN/` | ISL1 CUT&RUN, control line, D15 / D18 / D22, 3 libraries per day: alignment, peaks, consensus peaks, tracks | `cutnrun-pipeline` (vendored in `CUTnRUN/pipeline/`) |
+| `CRISPR_screen/` | Pooled CRISPR KO screen (Brunello), FACS-sorted SC-alpha / SC-beta / SC-EC / SC-delta vs unsorted: UMI-deduplicated sgRNA counts | |
+
+## Figures (`figures/`)
+
+| Folder | What |
+|---|---|
+| `figures/Figure1/` | CRISPR screen statistics (MAGeCK RRA and MLE) and the Figure 1 / Extended Data Figure 1 panels |
+| `figures/Figure4/scRNAseq/` | D22 + D40 EC cells: KO vs control EC similarity, KO EC vs control EC vs control beta |
+| `figures/Figure5/scRNAseq/` | D15 trajectory: Slingshot, velocity, CellRank, KO vs control along the lineages, tradeSeq, gene pattern clusters |
+| `figures/Figure5/CUTnRUN/` | ISL1 CUT&RUN analyses: IGV session, HOMER peak annotation, peak classes, ISL1 target genes (TSS and ABC links) |
+| `figures/Figure5/integration/` | ISL1 binding of the D15 trajectory gene clusters, binding mode, candidate TFs |
+| `figures/Figure6/scRNAseq/` | D15 + D22 integration, trajectories, alpha / beta bias, competency DE, regulator heatmap |
+| `figures/shared_plotting_scripts/` | scRNA-seq UMAPs, composition, feature and dot plots used by Figures 4 and 5 |
+
+Each data-type folder and each figure has its own README with its steps and outputs; `scRNAseq/DECISIONS.md`
+records the scRNA-seq decisions and results. The scRNA-seq scripts in `figures/` run from `scRNAseq/` (they read
+its `study_config/` and `reports/` and write its `plot/`).
 
 ## Working in this repo
 

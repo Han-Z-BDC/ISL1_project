@@ -1,8 +1,8 @@
 # scRNA-seq: decisions and results
 
 Decisions made by Han for this analysis, with the reason for each, and the current results. Steps refer to scripts in
-`pipeline/scripts/` (single-cell-pipeline steps 1.0-1.3) and `analysis/<folder>/` (study steps; folder per figure,
-see `README.md`). All paths come from `study_config/config.sh`; `day_analysis/` = `${OUT_DIR}/day_analysis` on scratch.
+`pipeline/scripts/` (single-cell-pipeline steps 1.0-1.3), `analysis/<folder>/` (study steps up to the per-day labels) and
+`figures/Figure{4,5,6}/scRNAseq/` (figure steps; see each figure README). All paths come from `study_config/config.sh`; `day_analysis/` = `${OUT_DIR}/day_analysis` on scratch.
 
 ## Data
 
@@ -96,6 +96,8 @@ speckle::propeller); check: quasi-binomial GLM per label. Effect log2((KO + 0.1%
   0.002-0.08). Non-endocrine decreases in KO are partly compositional (EC labels take ~95% of KO cells).
 
 ## Figure 4: D22 + D40 EC cells
+
+Scripts: `figures/Figure4/scRNAseq/`.
 
 **KO vs control EC similarity (7.1m)**, per day (`day_analysis/ec_similarity/`):
 - Pseudobulk correlation (sample x label, >= 20 cells, TMM logCPM, the day's 3,000 SCT B variable genes,
