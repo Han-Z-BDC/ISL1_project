@@ -216,13 +216,13 @@ ISL1-controlled steps).
   - C9 313 transient mid-path peak in both, a little higher in KO (INSM1, NKX2-2; TUBB3, CDKAL1)
   - C10 189 higher in KO on every lineage, strong EC rise in KO (LHX1, ZEB1, MYC, OTX2; DUSP4, BHMT, NTM, LDHA)
   Outputs `day_analysis/D15/trajectory/pseudobulk/gene_patterns/` (`gene_patterns_k10.csv`, `gene_pattern_curves.csv`).
-- ISL1 binding of the clusters, binding mode and candidate TFs: `integration/README.md`.
+- ISL1 binding of the clusters, binding mode and candidate TFs: `figures/Figure5/integration/README.md`.
 - Which findings depend on CellRank: the ISL1-dependent gene lists (7.3m, 7.3l, the 7.3h clusters, 7.3g windows) use
   Slingshot and expression only; CellRank gives the fates, end states, driver flags and the alpha / beta bias.
 - Human TF list: Lambert et al. 2018 (`study_config/annotation/TF_names_v_1.01.txt`, 1,639 genes). LMO2 is not in it
   (LIM-only).
 
-Figures (`analysis/fig5_D15/`; every pseudotime is Slingshot's, PCs 1-30):
+Figures (`figures/Figure5/scRNAseq/`; every pseudotime is Slingshot's, PCs 1-30):
 - `fig_d15_trajectory.R` -> `plot/D15/trajectory/`: `slingshot_umap.pdf` / `slingshot_umap_all.pdf`,
   `lineage_tree.pdf` (background cells #d0d0d0, outlined nodes, area = cells), `ko_stop_density.pdf`,
   `ko_stop_celltypes.pdf` (cells per pseudotime bin, 20 bins, stacked by subcluster, control / KO rows; dashed stop
@@ -236,7 +236,7 @@ Figures (`analysis/fig5_D15/`; every pseudotime is Slingshot's, PCs 1-30):
   < 15 cells; colour limits +-2.5; heatmap area 2.5 x 3.5 in) and `gene_patterns_curves.pdf` (mean z per cluster,
   control solid / KO dashed, lineage colours of pre_beta2 / pre_alpha / pre_EC, red dashed KO stop).
 - `fig_d15_gene_curves.R GENE ...`: one gene along the three lineages, binned as 7.3h, same style; with the feature
-  plots of `shared_figures/fig_feature_dot.R D15_endocrine` (FEATURE_ONLY=1). Genes must be exported with
+  plots of `figures/shared_plotting_scripts/fig_feature_dot.R D15_endocrine` (FEATURE_ONLY=1). Genes must be exported with
   `fig_export_genes.py D15`.
 
 ## Figure 6: D15 + D22 alpha / beta competence
@@ -344,7 +344,7 @@ both genotypes (IRX2, FOXP2, RORA, NKX2-2, ZBTB7C; XBP1 left out by the user, Y-
   #9e9e9e, Flipped #e08214, Lost #4393c3, Gained #d6604d. Table: all edgeR program regulators plus the NEBULA-only
   heatmap genes, with the NEBULA columns, ko_effect and in_heatmap.
 
-Figures (`analysis/fig6_D15_D22/`): `fig_d15_d22_umap.R` (scVI UMAP by label, stage, genotype, D15 / D22 labels),
+Figures (`figures/Figure6/scRNAseq/`): `fig_d15_d22_umap.R` (scVI UMAP by label, stage, genotype, D15 / D22 labels),
 `fig_d15_d22_trajectory.R` (lineage tree, progenitor groups on the UMAP, per cluster and per pseudotime bin, fate
 UMAPs, alpha-bias UMAP and histograms), `fig_d15_d22_regulator_heatmap.R`.
 

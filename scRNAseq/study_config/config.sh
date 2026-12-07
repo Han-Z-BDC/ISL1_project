@@ -12,6 +12,7 @@ set -euo pipefail
 # md5.admera_full_delivery.txt (Admera's original, all 34 files).
 RAW_DIR=/pl/active/ZhuLab_BDC/raw_data/ISL1_scRNAseq/7535-0002-10082026_215649
 REPO_DIR=/pl/active/ZhuLab_BDC/GitHub/ISL1_project/scRNAseq   # code + configs only, no outputs
+FIG_ROOT=/pl/active/ZhuLab_BDC/GitHub/ISL1_project/figures      # figure analyses (figures/Figure{4,5,6}/scRNAseq)
 # All outputs (logs + results) on scratch -- purged after 90 days, copy keepers to /pl/active.
 SCRATCH_DIR=/scratch/alpine/hzhu10@xsede.org/ISL1_scRNAseq
 LOGS="${SCRATCH_DIR}/logs"

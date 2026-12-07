@@ -1,0 +1,22 @@
+#!/bin/bash
+#SBATCH --job-name=isl1_int_competency_de
+#SBATCH --account=amc-general
+#SBATCH --partition=acpu
+#SBATCH --qos=cpu-normal
+#SBATCH --time=01:00:00
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=15G
+#SBATCH --output=/scratch/alpine/hzhu10@xsede.org/ISL1_scRNAseq/logs/isl1_int_competency_de.%j.out
+# Step 7.4k: gene-level competency analysis of the D15 progenitor groups -- pseudobulks (.py) then edgeR QL (.R); see
+# the script headers. Needs 7.2a (merged_counts.h5ad of the alpha_beta_EC subset) and 7.3i.
+# Run from scRNAseq/: sbatch ../figures/Figure6/scRNAseq/7.4k_competency_de.sb
+set -euo pipefail
+source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/scRNAseq/study_config/config.sh
+export OUT_DIR REPO_DIR
+echo "[$(date '+%F %T')] pseudobulks"
+"${TOOLS}/python" "${FIG_ROOT}/Figure6/scRNAseq/7.4k_competency_pseudobulk.py"
+echo "[$(date '+%F %T')] edgeR, ENP2 + ENP_FEV_high contrasts"
+"${TOOLS}/Rscript" "${FIG_ROOT}/Figure6/scRNAseq/7.4k_competency_edger.R" enp
+echo "[$(date '+%F %T')] flags (line-wide, hepatic ambient)"
+"${TOOLS}/python" "${FIG_ROOT}/Figure6/scRNAseq/7.4k_competency_filter.py"
+echo "[$(date '+%F %T')] done"

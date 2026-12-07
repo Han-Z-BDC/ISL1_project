@@ -3,7 +3,7 @@
 Built on the CUT&RUN outputs of `CUTnRUN/` (consensus peaks of step 05, DiffBind of step 07, tracks of step 08c), on
 scratch (`/scratch/alpine/hzhu10@xsede.org/ISL1_cutnrun_timecourse/results`). Paths and environments come from
 `CUTnRUN/study_config/config.sh`; step numbers continue those of `CUTnRUN/`. The binding of the D15 trajectory gene
-clusters is in `integration/`.
+clusters is in `figures/Figure5/integration/`.
 
 ## Steps (`scripts/`, run from `figures/Figure5/CUTnRUN/` on Alpine)
 
@@ -28,7 +28,7 @@ sbatch --dependency=afterok:<10c> scripts/14_peak_annotation.sb
 
 Tracks for the figure (genome-browser panels): load `CUTnRUN/results/tracks/igv_session.xml` (hg38); the three day
 tracks share one autoscale group, so heights compare across days. The ABC links of the Figure 5 TFs for the same
-panels come from `integration/` (`12_abc_bedpe_TFs.sh`).
+panels come from `figures/Figure5/integration/` (`12_abc_bedpe_TFs.sh`).
 
 ## ISL1 target genes (step 13)
 

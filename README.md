@@ -12,7 +12,7 @@ storage (scratch / `/pl/active`); this repo holds code, configs and small tables
 | `figures/Figure5/CUTnRUN/` | ISL1 CUT&RUN analyses for Figure 5: IGV session, HOMER peak annotation, peak classes, ISL1 target genes (TSS and ABC links) | | 5 |
 | `CRISPR_screen/` | Pooled CRISPR KO screen (Brunello), FACS-sorted SC-alpha / SC-beta / SC-EC / SC-delta vs unsorted: UMI-deduplicated sgRNA counts (raw reads -> GEO count tables) | | 1 |
 | `figures/Figure1/` | CRISPR screen statistics (MAGeCK RRA and MLE) and the Figure 1 / Extended Data Figure 1 panels | | 1 |
-| `integration/` | ISL1 binding of the D15 scRNA-seq trajectory gene clusters, candidate TFs | | 5 |
+| `figures/Figure5/integration/` | ISL1 binding of the D15 scRNA-seq trajectory gene clusters, candidate TFs | | 5 |
 
 Each folder has its own README with its design, steps and outputs; `scRNAseq/DECISIONS.md` records the scRNA-seq
 decisions and results.

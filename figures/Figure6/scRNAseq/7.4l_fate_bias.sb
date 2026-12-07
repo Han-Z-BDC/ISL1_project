@@ -1,0 +1,21 @@
+#!/bin/bash
+#SBATCH --job-name=isl1_int_fate_bias
+#SBATCH --account=amc-general
+#SBATCH --partition=amem
+#SBATCH --qos=mem-normal
+#SBATCH --time=08:00:00
+#SBATCH --cpus-per-task=12
+#SBATCH --mem=256G
+#SBATCH --output=/scratch/alpine/hzhu10@xsede.org/ISL1_scRNAseq/logs/isl1_int_fate_bias.%j.out
+# Step 7.4l: genes that track alpha / beta fate bias in the D15 progenitors (ENP2 + ENP_FEV_high), single-cell NEBULA
+# mixed models + per-replicate partial Spearman; see the script headers. Needs 7.2a (merged_counts.h5ad), 7.3i and the
+# nebula R package in ${NEBULA_LIB} (7.4l_install_nebula.sb).
+# Run from scRNAseq/: sbatch ../figures/Figure6/scRNAseq/7.4l_fate_bias.sb
+set -euo pipefail
+source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/scRNAseq/study_config/config.sh
+export OUT_DIR REPO_DIR NEBULA_LIB
+echo "[$(date '+%F %T')] single-cell inputs"
+"${TOOLS}/python" "${FIG_ROOT}/Figure6/scRNAseq/7.4l_fate_bias_prep.py"
+echo "[$(date '+%F %T')] NEBULA"
+"${TOOLS}/Rscript" "${FIG_ROOT}/Figure6/scRNAseq/7.4l_fate_bias_nebula.R"
+echo "[$(date '+%F %T')] done"

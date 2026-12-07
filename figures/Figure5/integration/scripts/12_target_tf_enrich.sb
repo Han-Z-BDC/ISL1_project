@@ -1,0 +1,19 @@
+#!/bin/bash
+#SBATCH --job-name=int12_target_enrich
+#SBATCH --account=amc-general
+#SBATCH --partition=acpu
+#SBATCH --qos=cpu-normal
+#SBATCH --time=00:30:00
+#SBATCH --cpus-per-task=2
+#SBATCH --mem=8G
+#SBATCH --output=/pl/active/ZhuLab_BDC/GitHub/ISL1_project/figures/Figure5/integration/logs/%x.%j.out
+# Step 12 (after 12_trajectory_binding.sb): TFs among the direct ISL1 targets of each D15 trajectory cluster (see the .R
+# header) and the candidate-TF network diagram (Figure 5).
+# Submit from figures/Figure5/integration/:  sbatch scripts/12_target_tf_enrich.sb
+set -euo pipefail
+source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/figures/Figure5/integration/config.sh
+O=${RESULTS}/12_trajectory_binding
+/projects/hzhu10@xsede.org/software/anaconda/envs/isl1_downstream/bin/Rscript "${INT_DIR}/scripts/12_target_tf_enrich.R" \
+  "${O}" "${PROJECT}/scRNAseq/study_config/annotation/TF_names_v_1.01.txt"
+# candidate TF summary of C1, C4 and C7 + C8 (TFs chosen by the user, 2026-11-25)
+"${R_ENV}/bin/Rscript" "${INT_DIR}/scripts/12_tf_summary.R" "${O}"
