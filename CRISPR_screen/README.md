@@ -26,10 +26,11 @@ environments in `study_config/config.sh`. Reference: Broad GPP Brunello library 
 | 00 | `00_fastqc.sb` | FastQC on every raw R1 file, MultiQC summary |
 | 01 | `01_trim_umi_align_dedup.sb` (array, one task per library) | cutadapt (Illumina adapter) -> `umi_extract.py` (5-nt UMI upstream of the U6 flank and downstream of the scaffold start, each motif with <= 1 mismatch; reads without both UMIs dropped) -> cutadapt (U6 flank, scaffold start) -> bowtie2 to the library (`--norc`) -> `umi_tools dedup` |
 | 02 | `02_mageck_count.sb` | MAGeCK count of the 15 BAMs grouped by population, normalised to the non-targeting controls |
+| 03 | `03_geo_processed.sb` | GEO processed files in `GEO_DIR` (`study_config/config.sh`): MAGeCK count of each library (one column per library; checked to add up to the population counts), its count summary (File = the R1 FASTQ), and the population counts of step 02; md5 sums in `GEO_MD5` |
 
 Run order: `sbatch scripts/00_fastqc.sb`; `sbatch scripts/01_trim_umi_align_dedup.sb`; then `sbatch
-scripts/02_mageck_count.sb` (after 01). Work outputs: `/scratch/alpine/hzhu10@xsede.org/ISL1_crispr_screen/`
-(`fastqc/`, `reads/<sample>/`, `dedup/`, `mageck/count_rra/`).
+scripts/02_mageck_count.sb` (after 01); `sbatch scripts/03_geo_processed.sb` (after 02). Work outputs: `/scratch/alpine/hzhu10@xsede.org/ISL1_crispr_screen/`
+(`fastqc/`, `reads/<sample>/`, `dedup/`, `mageck/count_rra/`, `mageck/library_counts/`).
 
 Outputs:
 

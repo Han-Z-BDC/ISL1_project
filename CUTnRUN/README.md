@@ -43,9 +43,10 @@ are the GEO names. Sample sheets: `study_config/samples.tsv` (pipeline format) a
 | 05 | `scripts/05_consensus.sb` | per day, regions with peaks in >= 2 of 3 libraries (**macs3_ge2**, the consensus peaks) and 3 of 3; shuffled-chance estimate |
 | 06 | `scripts/06_diff_sites.sb` (`diff_sites.py`) | 401 bp sites: each macs3_ge2 region centred on its strongest summit, summit +/- 200 bp, overlaps across days resolved by the stronger summit |
 | 07 | `scripts/07_diffbind.sb` (`diffbind.R`) | IgG greylist (GreyListChIP, p 0.999, 9 IgGs); DiffBind (DESeq2), `~ batch + day`; background normalization (15 kb bins); its size factors scale the tracks of step 08 |
-| 08a-c | `scripts/08{a,b,c}_*.sb` (`tracks_session.py`) | bigWigs (deepTools, fragments, 10 bp): ISL1 scaled to CPM at the mean library size with the DiffBind background size factors, IgG plain CPM; one track per day = mean of its 3 libraries; consensus peak beds |
+| 08a-c | `scripts/08{a,b,c}_*.sb` | bigWigs (deepTools, fragments, 10 bp): ISL1 scaled to CPM at the mean library size with the DiffBind background size factors, IgG plain CPM; one track per day = mean of its 3 libraries; consensus peak beds |
+| 09 | `scripts/09_geo_processed.sb` (acpu, 4 CPUs, 8 GB) | GEO processed files under their GEO names in `GEO_DIR` (`study_config/config.sh`): per-library bigWigs and ISL1 narrowPeaks, consensus peaks per day, per-day mean ISL1 bigWigs; md5 sums in `GEO_MD5` |
 
-All steps run on `amem` (12 CPUs, 240 GB).
+Steps 01-08c run on `amem` (12 CPUs, 240 GB); 09 on acpu.
 
 ## Run (Alpine)
 
@@ -53,10 +54,11 @@ All steps run on `amem` (12 CPUs, 240 GB).
 cd /pl/active/ZhuLab_BDC/GitHub/ISL1_project/CUTnRUN
 bash study_config/setup_links.sh
 bash scripts/run_all.sh                  # 01 -> 08c
+sbatch scripts/09_geo_processed.sb       # after 08c
 ```
 
 ## Outputs
 
 On scratch under `results/`; step 08c copies the tracks to `results/tracks/` in this folder on /pl/active (not
-tracked by git). GEO processed files: per-library bigWigs (`tracks/replicates/`), narrowPeaks (`macs3/`), consensus
-peaks per day (`consensus/*.macs3_ge2.bed`) and per-day mean ISL1 bigWigs (`tracks/groups/ISL1/`).
+tracked by git). Step 09 collects the GEO processed files from `tracks/replicates/`, `macs3/`,
+`consensus/*.macs3_ge2.bed` and `tracks/groups/ISL1/`.

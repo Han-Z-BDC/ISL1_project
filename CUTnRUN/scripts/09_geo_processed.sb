@@ -1,0 +1,33 @@
+#!/bin/bash
+#SBATCH --job-name=tc_geo_processed
+#SBATCH --account=amc-general
+#SBATCH --partition=acpu
+#SBATCH --qos=cpu-normal
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=8G
+#SBATCH --time=02:00:00
+#SBATCH --output=/scratch/alpine/hzhu10@xsede.org/ISL1_cutnrun_timecourse/logs/geo_processed.%j.out
+
+# Step 09: the GEO processed files of the CUT&RUN submission, written to GEO_DIR (study_config/config.sh; reruns
+# overwrite), with their md5 sums in GEO_MD5 (the processed-file MD5 column of the GEO sheet):
+#   <library>.bw                              bigWig of each ISL1 and IgG library (step 08b; ISL1 scaled with the
+#                                             DiffBind background size factors, IgG CPM)
+#   <library>_peaks.filtered.narrowPeak       MACS3 peaks of each ISL1 library vs its IgG, blacklist filtered (step 04)
+#   {D15,D18,D22}_Ctr_ISL1.macs3_ge2.bed      consensus ISL1 peaks per day, in >= 2 of 3 libraries (step 05)
+#   {D15,D18,D22}_Ctr_ISL1.mean.bw            mean ISL1 signal of the day's three libraries (step 08c)
+# Raw FASTQs are deposited under the library names (RAW_BASE). After step 08c.
+# Run from CUTnRUN/: sbatch scripts/09_geo_processed.sb
+
+set -euo pipefail
+source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/CUTnRUN/study_config/config.sh
+mkdir -p "${GEO_DIR}" "$(dirname "${GEO_MD5}")"
+T=${OUT_DIR}/tracks
+src=( "${T}"/replicates/ISL1/*.bw "${T}"/replicates/IgG/*.bw "${OUT_DIR}"/macs3/*_ISL1_peaks.filtered.narrowPeak
+      "${OUT_DIR}"/consensus/D{15,18,22}_Ctr_ISL1.macs3_ge2.bed "${T}"/groups/ISL1/D{15,18,22}_Ctr_ISL1.mean.bw )
+n_lib=$(($(wc -l < "${SAMPLE_SHEET}") - 1)); n_tf=$(awk -F'\t' 'NR > 1 && $3 == "TF"' "${SAMPLE_SHEET}" | wc -l)
+(( ${#src[@]} == n_lib + n_tf + 6 )) || { echo "ERROR: ${#src[@]} files, expected $((n_lib + n_tf + 6))" >&2; exit 1; }
+for f in "${src[@]}"; do [[ -s "${f}" ]] || { echo "ERROR: missing ${f}" >&2; exit 1; }; cp -p "${f}" "${GEO_DIR}/"; done
+cd "${GEO_DIR}"
+for f in "${src[@]}"; do basename "${f}"; done | xargs -P "${SLURM_CPUS_PER_TASK:-1}" -n 1 md5sum | LC_ALL=C sort -k2,2 > "${GEO_MD5}"
+echo "${#src[@]} files in ${GEO_DIR}; md5: ${GEO_MD5}"

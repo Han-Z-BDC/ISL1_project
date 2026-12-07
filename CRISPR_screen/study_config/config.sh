@@ -9,6 +9,9 @@ DATA_DIR=${FIG_DIR}/data                       # tables read by the Figure 1 scr
 
 # Raw FASTQs under their GEO file names (fastq_r1 in samples.tsv; the files deposited in GEO).
 FASTQ_DIR=/pl/active/ZhuLab_BDC/GEO_upload/ISL1_project/crispr_screen
+# GEO processed files (step 03) and their md5 sums; set GEO_DIR / GEO_MD5 to write elsewhere.
+GEO_DIR=${GEO_DIR:-/pl/active/ZhuLab_BDC/GEO_upload/ISL1_project/crispr_screen}
+GEO_MD5=${GEO_MD5:-/pl/active/ZhuLab_BDC/GEO_upload/ISL1_project/_md5/crispr_screen_processed_md5.txt}
 
 # Work folders: FastQC, trimmed / UMI / aligned / deduplicated reads, MAGeCK outputs.
 SCRATCH=/scratch/alpine/hzhu10@xsede.org/ISL1_crispr_screen

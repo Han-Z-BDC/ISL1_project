@@ -16,6 +16,9 @@ FIG_DIR=/pl/active/ZhuLab_BDC/GitHub/ISL1_project/figures/Figure5/CUTnRUN   # Fi
 RAW_BASE=/pl/active/ZhuLab_BDC/GEO_upload/ISL1_project/cutnrun
 TENX_DELIVERY=7535-0003-11022026_200951     # 10x reads leaked into this delivery; filtered (step 01)
 SCRATCH=/scratch/alpine/hzhu10@xsede.org/ISL1_cutnrun_timecourse
+# GEO processed files (step 09) and their md5 sums; set GEO_DIR / GEO_MD5 to write elsewhere.
+GEO_DIR=${GEO_DIR:-/pl/active/ZhuLab_BDC/GEO_upload/ISL1_project/cutnrun}
+GEO_MD5=${GEO_MD5:-/pl/active/ZhuLab_BDC/GEO_upload/ISL1_project/_md5/cutnrun_processed_md5.txt}
 LOGS=${SCRATCH}/logs
 METADATA=${STUDY_DIR}/study_config/sample_metadata.tsv
 RAW_LINKS=${SCRATCH}/raw_links              # links to the batch 3 fastqs (input of step 01)

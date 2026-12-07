@@ -43,6 +43,7 @@ Script names keep their step numbers.
 | `analysis/00_cellranger/` | 00a Admera download, 00 md5 check, 01 `cellranger multi`, 02 copy to PetaLibrary | all |
 | `pipeline/scripts/` | 1.0 nuclear fraction, 1.1 QC, 1.2 SoupX, 1.3 scDblFinder | all |
 | `analysis/01_preprocessing/` | 1.4 cell accounting; 7.1 per-day merge; 7.1c SCT B; 7.1b clustering; 7.1g cluster splits; 7.1h labels; 7.1d D15 endocrine subclustering; 7.1l composition tests; `fig_export_genes.py` | all |
+| `analysis/02_geo/` | 02 GEO processed files in `GEO_DIR` (`study_config/config.sh`): per-sample filtered MEX and raw h5 of Cell Ranger, per-day cell labels (7.1h); md5 sums in `GEO_MD5` | GEO |
 
 ## Run order
 
@@ -53,7 +54,8 @@ Script names keep their step numbers.
    (UMAPs) -> `7.1b_day_cluster.sb <day>` -> `7.1g_split_cluster.sb` (the splits named in the annotation files) ->
    `7.1h_day_labels.sb <day>`; D15 endocrine: `7.1d_subcluster.sb`; then `7.1l_composition_test.sb D15 D22 D40
    D15_endocrine` and `fig_export_genes.py <day> <genes>`.
-4. Figures: the steps and panel scripts of each figure, run from this folder: `figures/Figure4/README.md`,
+4. GEO processed files: `sbatch analysis/02_geo/02_geo_processed.sb` (after 7.1h).
+5. Figures: the steps and panel scripts of each figure, run from this folder: `figures/Figure4/README.md`,
    `figures/Figure5/README.md`, `figures/Figure6/README.md`, `figures/shared_plotting_scripts/README.md`.
 
 Job names start with `isl1_` (D15 + D22 jobs `isl1_int_`). Outputs: `/scratch/alpine/hzhu10@xsede.org/ISL1_scRNAseq/out_all/`

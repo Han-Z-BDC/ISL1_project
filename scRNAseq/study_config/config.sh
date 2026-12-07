@@ -55,6 +55,9 @@ CELLRANGER_SAMPLE_DIRS=(
 )
 IN_DIR="${SCRATCH_DIR}/cellranger_std_all"
 OUT_DIR="${SCRATCH_DIR}/out_all"                          # all pipeline outputs
+# GEO processed files (step 02) and their md5 sums; set GEO_DIR / GEO_MD5 to write elsewhere.
+GEO_DIR=${GEO_DIR:-/pl/active/ZhuLab_BDC/GEO_upload/ISL1_project/scRNAseq}
+GEO_MD5=${GEO_MD5:-/pl/active/ZhuLab_BDC/GEO_upload/ISL1_project/_md5/scRNAseq_processed_md5.txt}
 SAMPLE_SHEET="${REPO_DIR}/study_config/samples.tsv"
 CONFIG_DIR="${REPO_DIR}/pipeline/configs"
 TOOLS=/projects/hzhu10@xsede.org/software/anaconda/envs/single.cell/bin   # same env as diff-multiome

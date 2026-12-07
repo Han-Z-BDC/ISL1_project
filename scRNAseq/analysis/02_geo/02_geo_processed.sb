@@ -1,0 +1,41 @@
+#!/bin/bash
+#SBATCH --job-name=isl1_geo_processed
+#SBATCH --account=amc-general
+#SBATCH --partition=acpu
+#SBATCH --qos=cpu-normal
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=8G
+#SBATCH --time=03:00:00
+#SBATCH --output=/scratch/alpine/hzhu10@xsede.org/ISL1_scRNAseq/logs/geo_processed.%j.out
+
+# Step 02: the GEO processed files of the scRNA-seq submission, written to GEO_DIR (study_config/config.sh; reruns
+# overwrite), with their md5 sums in GEO_MD5 (the processed-file MD5 column of the GEO sheet):
+#   <sample>_filtered_{barcodes.tsv.gz,features.tsv.gz,matrix.mtx.gz}  Cell Ranger multi filtered feature-barcode
+#                                                                       matrix (MEX) of each OCM sample (step 01)
+#   <sample>_raw_feature_bc_matrix.h5                                   Cell Ranger raw matrix, all barcodes
+#   {D15,D22,D40}_cell_labels.csv                                       cells passing QC per day with sample, genotype,
+#                                                                       cluster and final label (step 7.1h labels.csv)
+# Raw FASTQs are deposited as delivered (names in the GEO sheet). After step 7.1h.
+# Run from scRNAseq/: sbatch analysis/02_geo/02_geo_processed.sb
+
+set -euo pipefail
+source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/scRNAseq/study_config/config.sh
+mkdir -p "${GEO_DIR}" "$(dirname "${GEO_MD5}")"
+files=()
+for d in "${CELLRANGER_SAMPLE_DIRS[@]}"; do
+  for p in "${d}"/*/; do
+    s=$(basename "${p}"); c=${p}count
+    for f in barcodes.tsv.gz features.tsv.gz matrix.mtx.gz; do
+      cp "${c}/sample_filtered_feature_bc_matrix/${f}" "${GEO_DIR}/${s}_filtered_${f}"; files+=("${s}_filtered_${f}")
+    done
+    cp "${c}/sample_raw_feature_bc_matrix.h5" "${GEO_DIR}/${s}_raw_feature_bc_matrix.h5"; files+=("${s}_raw_feature_bc_matrix.h5")
+    echo "copied ${s}"
+  done
+done
+for d in D15 D22 D40; do
+  cp "${OUT_DIR}/day_analysis/${d}/labels/labels.csv" "${GEO_DIR}/${d}_cell_labels.csv"; files+=("${d}_cell_labels.csv")
+done
+cd "${GEO_DIR}"
+printf '%s\n' "${files[@]}" | xargs -P "${SLURM_CPUS_PER_TASK:-1}" -n 1 md5sum | LC_ALL=C sort -k2,2 > "${GEO_MD5}"
+echo "${#files[@]} files in ${GEO_DIR}; md5: ${GEO_MD5}"

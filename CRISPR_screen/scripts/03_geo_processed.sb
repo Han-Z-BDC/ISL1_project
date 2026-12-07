@@ -1,0 +1,56 @@
+#!/bin/bash
+#SBATCH --job-name=isl1_crispr_geo
+#SBATCH --account=amc-general
+#SBATCH --partition=acpu
+#SBATCH --qos=cpu-normal
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=15G
+#SBATCH --time=08:00:00
+#SBATCH --output=/scratch/alpine/hzhu10@xsede.org/ISL1_crispr_screen/logs/03_geo_processed.%j.out
+# Step 03: the GEO processed files of the CRISPR screen submission, written to GEO_DIR (study_config/config.sh; reruns
+# overwrite), with their md5 sums in GEO_MD5 (the processed-file MD5 column of the GEO sheet):
+#   CRISPR_screen_library_counts.txt               sgRNA counts per library (MAGeCK count of each of the 15
+#                                                  deduplicated BAMs, one column per library, same library and
+#                                                  normalisation as step 02)
+#   CRISPR_screen_library_countsummary.txt         its MAGeCK count summary (File = the library's R1 FASTQ)
+#   CRISPR_screen_population_counts.txt            sgRNA counts per population (step 02 counts.count.txt)
+#   CRISPR_screen_population_counts_normalized.txt control-normalised population counts (step 02)
+# Checks that the library counts summed per population equal the population counts. After step 02.
+# Run from CRISPR_screen/: sbatch scripts/03_geo_processed.sb
+set -euo pipefail
+source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/CRISPR_screen/study_config/config.sh
+export PATH="${TOOLS}:$PATH"
+P=${MAGECK_DIR}/count_rra/counts
+[[ -s "${P}.count.txt" ]] || { echo "ERROR: missing ${P}.count.txt (step 02)" >&2; exit 1; }
+O=${MAGECK_DIR}/library_counts; mkdir -p "${O}" "${GEO_DIR}" "$(dirname "${GEO_MD5}")"
+names=$(tail -n +2 "${SAMPLE_SHEET}" | cut -f1 | paste -sd,)
+bams=$(tail -n +2 "${SAMPLE_SHEET}" | cut -f1 | awk -v d="${DEDUP_DIR}" '{printf "%s%s/%s_dedup_sorted.bam", s, d, $1; s = " "}')
+mageck count -l "${LIBRARY}" -n "${O}/library_counts" --norm-method control --control-sgrna "${NT_CONTROL}" \
+  --sample-label "${names}" --fastq ${bams}
+
+python - "${SAMPLE_SHEET}" "${O}/library_counts.count.txt" "${P}.count.txt" <<'PY'
+import sys
+import pandas as pd
+sheet = pd.read_csv(sys.argv[1], sep="\t")
+lib = pd.read_csv(sys.argv[2], sep="\t", index_col=0, keep_default_na=False)
+pop = pd.read_csv(sys.argv[3], sep="\t", index_col=0, keep_default_na=False)
+lib = lib.loc[pop.index]
+bad = 0
+for lab, g in sheet.groupby("label", sort=False):
+    d = int((lib[g["sample"].tolist()].sum(axis=1) != pop[lab]).sum())
+    print(f"{lab}: {len(g)} libraries, sgRNAs where the library sum differs from the population count: {d}")
+    bad += d
+sys.exit("ERROR: library counts do not add up to the population counts" if bad else 0)
+PY
+
+cp "${O}/library_counts.count.txt" "${GEO_DIR}/CRISPR_screen_library_counts.txt"
+# count summary: File = the library's R1 FASTQ (GEO name) instead of the BAM path
+awk -F'\t' 'BEGIN {OFS = "\t"} NR == FNR {if (FNR > 1) r1[$1] = $5; next} FNR > 1 {$1 = r1[$2]} {print}' \
+  "${SAMPLE_SHEET}" "${O}/library_counts.countsummary.txt" > "${GEO_DIR}/CRISPR_screen_library_countsummary.txt"
+cp "${P}.count.txt" "${GEO_DIR}/CRISPR_screen_population_counts.txt"
+cp "${P}.count_normalized.txt" "${GEO_DIR}/CRISPR_screen_population_counts_normalized.txt"
+cd "${GEO_DIR}"
+md5sum CRISPR_screen_library_counts.txt CRISPR_screen_library_countsummary.txt CRISPR_screen_population_counts.txt \
+  CRISPR_screen_population_counts_normalized.txt | LC_ALL=C sort -k2,2 > "${GEO_MD5}"
+cat "${GEO_MD5}"
