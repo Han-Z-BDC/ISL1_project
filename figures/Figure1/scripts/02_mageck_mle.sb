@@ -10,7 +10,7 @@
 #SBATCH --output=/scratch/alpine/hzhu10@xsede.org/ISL1_crispr_screen/logs/fig1_02_mle.%j.out
 # Figure 1, step 02: MAGeCK count of the 8 batch-2 libraries per replicate (SC-alpha, SC-beta, SC-EC, unsorted x 2; SC-delta
 # is a separate batch and is not in this model), normalised to the non-targeting controls; then MAGeCK MLE with
-# unsorted as baseline and one beta per sorted population (100 permutation rounds). Writes ${MAGECK_DIR}/mle/ and
+# unsorted as baseline (listed first in the design matrix) and one beta per sorted population (100 permutation rounds). Writes ${MAGECK_DIR}/mle/ and
 # copies the gene summary into data/mle_results/ (reruns overwrite). Run: sbatch scripts/02_mageck_mle.sb (from figures/Figure1/).
 set -euo pipefail
 source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/CRISPR_screen/study_config/config.sh
@@ -26,11 +26,15 @@ done
 mageck count -l "$LIBRARY" -n "$O/counts" --norm-method control --control-sgrna "$NT_CONTROL" \
   --sample-label "$(IFS=,; echo "${names[*]}")" --fastq "${bams[@]}"
 
+# Design rows: unsorted (baseline) libraries first, then SC-alpha, SC-beta, SC-EC. MAGeCK MLE matches rows to count
+# columns by name, but its betas still depend on the row order; this order gives data/mle_results.
 { printf 'Samples\tbaseline\tAlpha\tBeta\tEC\n'
-  for n in "${names[@]}"; do
-    l=${n#*_}
-    printf '%s\t1\t%d\t%d\t%d\n' "$n" "$([[ $l == Alpha ]] && echo 1 || echo 0)" \
-      "$([[ $l == Beta ]] && echo 1 || echo 0)" "$([[ $l == EC ]] && echo 1 || echo 0)"
+  for l in Unsort Alpha Beta EC; do
+    for n in "${names[@]}"; do
+      [[ ${n#*_} == "$l" ]] || continue
+      printf '%s\t1\t%d\t%d\t%d\n' "$n" "$([[ $l == Alpha ]] && echo 1 || echo 0)" \
+        "$([[ $l == Beta ]] && echo 1 || echo 0)" "$([[ $l == EC ]] && echo 1 || echo 0)"
+    done
   done; } > "$O/design_matrix.txt"
 cat "$O/design_matrix.txt"
 mageck mle -k "$O/counts.count.txt" -d "$O/design_matrix.txt" -n "$O/mle" --control-sgrna "$NT_CONTROL" \

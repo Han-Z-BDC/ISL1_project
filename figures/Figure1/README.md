@@ -8,7 +8,7 @@ MAGeCK RRA and MLE on the sgRNA counts of `CRISPR_screen/` and the panel scripts
 | Step | Script | What it does |
 |---|---|---|
 | 01 | `01_mageck_rra.sb` | MAGeCK RRA (`mageck test`, control-normalised) for 13 population pairs on the population counts; copies the 10 comparisons the figures use into `data/rra_results/` |
-| 02 | `02_mageck_mle.sb` | MAGeCK count of the 8 batch-2 libraries per replicate; MAGeCK MLE (baseline = unsorted; one beta each for SC-alpha, SC-beta, SC-EC; 100 permutations); copies the gene summary into `data/mle_results/` |
+| 02 | `02_mageck_mle.sb` | MAGeCK count of the 8 batch-2 libraries per replicate; MAGeCK MLE (baseline = unsorted; one beta each for SC-alpha, SC-beta, SC-EC; 100 permutations); copies the gene summary into `data/mle_results/`. The design matrix lists the unsorted libraries first: MAGeCK MLE betas depend on the row order, and this order gives `data/mle_results/` (betas, z and Wald statistics reproduce exactly; permutation p-values and FDRs vary from run to run) |
 
 ## Tables (`data/`)
 
