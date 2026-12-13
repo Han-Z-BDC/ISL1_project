@@ -1,7 +1,7 @@
 # Figure + table: the transcriptional regulators among the 7.4k competency programs (user, 2026-12-02: "focus on TFs and
 # transcriptional regulators such as LMO4"; regulators = study_config/annotation/regulators.tsv: Lambert TFs, EpiFactors
 # v2.0, AnimalTFDB 4 cofactors + LMO3 / LMO4; one class per gene, TF > epigenetic > cofactor).
-# Programs (7.4k de_*.csv, program_filtered: FDR < 0.05, |log2FC| >= 0.5, same sign in every contributing term, expressed
+# Programs (7.4k de_enp_*.csv, program: FDR < 0.05, |log2FC| >= 0.5, same sign in every contributing term, expressed
 #   in the higher group: logCPM >= 3.5 and >= 10% of cells detected):
 #   alpha   alpha_vs_beta up in control or KO       beta   alpha_vs_beta down in control or KO
 #   EC      EC_vs_beta up in control or KO, not already alpha / beta (table only; not in the heatmap)
@@ -57,7 +57,7 @@ CONS <- c("alpha_vs_beta_ctr", "alpha_vs_beta_KO", "EC_vs_beta_ctr", "EC_vs_beta
 
 # ---- table: edgeR program regulators (7.4k, ENP contrasts) + NEBULA KO effect (7.4l)
 de <- setNames(lapply(CONS, function(n) fread(file.path(CD, sprintf("de_enp_%s.csv", n)))), CONS)
-pc <- function(n, dir) de[[n]][program_filtered == dir & gene %in% reg$gene, gene]
+pc <- function(n, dir) de[[n]][program == dir & gene %in% reg$gene, gene]
 a_c <- pc("alpha_vs_beta_ctr", "up"); a_k <- pc("alpha_vs_beta_KO", "up")
 b_c <- pc("alpha_vs_beta_ctr", "down"); b_k <- pc("alpha_vs_beta_KO", "down")
 rows <- rbind(data.table(gene = union(a_c, a_k), program = "alpha"), data.table(gene = union(b_c, b_k), program = "beta"))
@@ -72,7 +72,7 @@ rows <- rbind(rows, ec)
 stopifnot(nrow(merge(HEAT, rows, by = "gene")[program.x != program.y]) == 0)
 rows <- rbind(rows, HEAT[!gene %in% rows$gene][, called_in := "NEBULA only"])   # heatmap genes selected by NEBULA
 for (n in CONS) {
-  d <- de[[n]][, .(gene, log2FC, FDR, program_filtered)]
+  d <- de[[n]][, .(gene, log2FC, FDR, program)]
   setnames(d, c("gene", paste0(c("log2FC_", "FDR_", "call_"), n)))
   rows <- merge(rows, d, by = "gene", all.x = TRUE)
 }

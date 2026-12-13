@@ -9,7 +9,7 @@ results: `scRNAseq/DECISIONS.md`, section "Figure 6".
 
 | Folder | What |
 |---|---|
-| `scRNAseq/` | 7.2 integration, 7.4 trajectory and fates, 7.3i alpha / beta bias, 7.4j progenitor group tests, 7.4g-i KO vs control along the lineages, 7.4k competency DE, 7.4l NEBULA fate-bias test, regulator list, panel scripts |
+| `scRNAseq/` | 7.2 integration, 7.4 trajectory and fates, 7.3i alpha / beta bias, 7.4j progenitor group tests, 7.4k competency DE, 7.4l NEBULA fate-bias test, regulator list, panel scripts |
 
 ## Steps (`scRNAseq/`)
 
@@ -19,24 +19,20 @@ Jobs run on Alpine from the top-level `scRNAseq/` folder (paths and environments
 
 | Step | Script | What |
 |---|---|---|
-| 7.2a-d | `bash 7.2_integrate_submit.sh alpha_beta_EC` | subset (`study_config/annotation/integration_subset_alpha_beta_EC.txt`), SCT B, Harmony / RPCA / scVI, report; scVI used |
-| 7.4 | `bash 7.4_submit.sh alpha_beta_EC` | prep, Slingshot on the scVI latent (`7.4a`), velocyto D22 (`figures/Figure5/scRNAseq/7.3b_velocyto.sb`), scVelo (`7.4c`), CellRank (`7.4d`) |
+| 7.2a-c | `bash 7.2_integrate_submit.sh` | cells (`study_config/annotation/integration_subset_alpha_beta_EC.txt`), SCT B variable genes, scVI |
+| 7.4 | `bash 7.4_submit.sh` | prep (scVI UMAP), Slingshot on the scVI latent (`7.4a`), CellRank (`7.4d`) |
 | 7.3i | `7.3i_alpha_bias.sb` | alpha / beta bias and progenitor groups (also the D15 panels of Figure 5) |
 | 7.4j | `7.4j_progenitor_group_tests.sb` | progenitor group tests along the trunk and KO vs control |
-| 7.4g-i | `7.4g_lost_in_ko.sb`, `7.4h_ko_along_lineages.sb`, `7.4i_gene_patterns.sb` | KO vs control along the D15 + D22 lineages; KO-line-wide flag |
 | regulators | `python build_regulator_list.py` | `study_config/annotation/regulators.tsv` |
 | 7.4k | `7.4k_competency_de.sb` | competency DE (edgeR) in ENP2 + ENP_FEV_high |
 | 7.4l | `7.4l_install_nebula.sb`, `7.4l_fate_bias.sb` | NEBULA fate-bias test at the single-cell level |
 
 ```
 cd /pl/active/ZhuLab_BDC/GitHub/ISL1_project/scRNAseq
-bash ../figures/Figure6/scRNAseq/7.2_integrate_submit.sh alpha_beta_EC
-bash ../figures/Figure6/scRNAseq/7.4_submit.sh alpha_beta_EC
+bash ../figures/Figure6/scRNAseq/7.2_integrate_submit.sh
+bash ../figures/Figure6/scRNAseq/7.4_submit.sh
 sbatch ../figures/Figure6/scRNAseq/7.3i_alpha_bias.sb
 sbatch ../figures/Figure6/scRNAseq/7.4j_progenitor_group_tests.sb
-sbatch ../figures/Figure6/scRNAseq/7.4g_lost_in_ko.sb
-sbatch ../figures/Figure6/scRNAseq/7.4h_ko_along_lineages.sb
-sbatch ../figures/Figure6/scRNAseq/7.4i_gene_patterns.sb
 python ../figures/Figure6/scRNAseq/build_regulator_list.py
 sbatch ../figures/Figure6/scRNAseq/7.4k_competency_de.sb
 sbatch ../figures/Figure6/scRNAseq/7.4l_install_nebula.sb

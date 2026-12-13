@@ -1,12 +1,9 @@
 """Step 7.2c: scVI on the merged D15 + D22 endocrine cells, batch = stage (after 7.2a and 7.2b).
 
-Decisions (user, 2026-11-19): batch correction on stage (D15 vs D22) only; genotype not corrected. scVI models raw
-counts, so it does not use SCT values: it gets the SoupX counts of the same 3,000 genes as SCT B (7.2b, MT- genes
-removed), batch_key = stage, S - G2M as a continuous covariate (the cell-cycle regression of SCT B). Model as in the
-pipeline's step 5.5: 2 layers, negative binomial; 30 latent dimensions (the 30 dimensions used for every method).
-Writes ${OUT_DIR}/day_analysis/integration_D15_D22_endocrine/emb_scvi.csv.gz (cells x 30; reruns overwrite)
-       and scvi_history.csv (training / validation ELBO per epoch).
-With INT_SUBSET=<name>: the subset folder integration_D15_D22_endocrine_<name> (see 7.2a).
+SoupX counts of the 3,000 SCT B variable genes (7.2b), batch_key = stage, S - G2M as a continuous covariate; 2 layers,
+negative binomial, 30 latent dimensions. Genotype is not corrected.
+Writes ${OUT_DIR}/day_analysis/integration_D15_D22_endocrine_alpha_beta_EC/emb_scvi.csv.gz (cells x 30) and
+scvi_history.csv (training / validation ELBO per epoch); reruns overwrite.
 Run on a GPU (7.2c_integrate_scvi.sb).
 """
 import os
@@ -18,8 +15,7 @@ import pandas as pd
 import scvi
 import torch
 
-SUBSET = os.environ.get("INT_SUBSET", "")
-OUT = Path(os.environ["OUT_DIR"]) / "day_analysis" / ("integration_D15_D22_endocrine" + (f"_{SUBSET}" if SUBSET else ""))
+OUT = Path(os.environ["OUT_DIR"]) / "day_analysis" / "integration_D15_D22_endocrine_alpha_beta_EC"
 SEED, N_LATENT = 1234, 30
 
 

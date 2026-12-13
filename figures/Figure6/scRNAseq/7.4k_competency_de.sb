@@ -16,7 +16,5 @@ export OUT_DIR REPO_DIR
 echo "[$(date '+%F %T')] pseudobulks"
 "${TOOLS}/python" "${FIG_ROOT}/Figure6/scRNAseq/7.4k_competency_pseudobulk.py"
 echo "[$(date '+%F %T')] edgeR, ENP2 + ENP_FEV_high contrasts"
-"${TOOLS}/Rscript" "${FIG_ROOT}/Figure6/scRNAseq/7.4k_competency_edger.R" enp
-echo "[$(date '+%F %T')] flags (line-wide, hepatic ambient)"
-"${TOOLS}/python" "${FIG_ROOT}/Figure6/scRNAseq/7.4k_competency_filter.py"
+"${TOOLS}/Rscript" "${FIG_ROOT}/Figure6/scRNAseq/7.4k_competency_edger.R"
 echo "[$(date '+%F %T')] done"

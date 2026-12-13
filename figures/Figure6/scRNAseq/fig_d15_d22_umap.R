@@ -1,10 +1,10 @@
 # Figure: the D15 + D22 scVI UMAP (step 7.2, alpha_beta_EC subset) in four colourings (user, 2026-12-01: "I will only
 # use the scVI UMAP, 4 of them in your html, can you make pdf and then png of UMAP cores"): stage, genotype, D22 labels
-# (D15 cells grey) and D15 labels (D22 cells grey), as the scVI row of the 7.2d overview; plus all labels (user,
+# (D15 cells grey) and D15 labels (D22 cells grey); plus all labels (user,
 # 2026-12-02: the D15 and D22 label panels put into one UMAP, every cell in its own day's label colour, random order).
 # Style as fig_umap_labels.R: no labels on the UMAP (legend only, with cell numbers), every plotting region a square of
 # PANEL_CM, equal x / y scales (the data range centred in the square), cells drawn in a fixed random order (seed 1234).
-# Colours: stage and genotype as the 7.2d report (D15 #e08214, D22 #5e3c99); genotype control #1b7837, KO #762a83 (as panel D); labels from
+# Colours: stage (D15 #e08214, D22 #5e3c99); genotype control #1b7837, KO #762a83 (as panel D); labels from
 # study_config/annotation/label_colours.tsv (the finalized D15 endocrine and D22 colours), legend in lineage order.
 # Inputs: ${INT_DIR}/umap_scvi.csv and cells.tsv (default out_all/day_analysis/integration_D15_D22_endocrine_alpha_beta_EC).
 # Outputs in ${PLOT_DIR} (default plot/D15_D22; git-ignored):

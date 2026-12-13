@@ -8,7 +8,7 @@
 #SBATCH --time=00:30:00
 #SBATCH --output=/scratch/alpine/hzhu10@xsede.org/ISL1_scRNAseq/logs/alpha_bias.%j.out
 
-# Step 7.3i: alpha vs beta bias of the progenitors from the existing CellRank fates (D15 and D15 + D22) --
+# Step 7.3i: alpha vs beta bias of the progenitors from the CellRank fates (D15 and D15 + D22) --
 # see the .py docstring. Needs 7.3d and 7.4d.
 # Runs in the separate CellRank env (CELLRANK_ENV in study_config/config.sh).
 # Run from scRNAseq/: sbatch ../figures/Figure6/scRNAseq/7.3i_alpha_bias.sb

@@ -1,15 +1,15 @@
 #!/bin/bash
 #SBATCH --job-name=isl1_int_sct
-#SBATCH --partition=amem
-#SBATCH --qos=mem-normal
+#SBATCH --partition=acpu
+#SBATCH --qos=cpu-normal
 #SBATCH --nodes=1
-#SBATCH --cpus-per-task=13
-#SBATCH --mem=256G
-#SBATCH --time=06:00:00
+#SBATCH --cpus-per-task=12
+#SBATCH --mem=45G
+#SBATCH --time=03:00:00
 #SBATCH --output=/scratch/alpine/hzhu10@xsede.org/ISL1_scRNAseq/logs/isl1_int_sct.%j.out
 
-# Step 7.2b_integrate_sct of the D15 + D22 endocrine integration -- see the script's header. Submit all four with
-# bash ../figures/Figure6/scRNAseq/7.2_integrate_submit.sh (from the repo root).
+# Step 7.2b_integrate_sct of the D15 + D22 endocrine integration -- see the script's header. Submit 7.2a-c with
+# bash ../figures/Figure6/scRNAseq/7.2_integrate_submit.sh (from scRNAseq/).
 
 set -euo pipefail
 source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/scRNAseq/study_config/config.sh
