@@ -2,8 +2,8 @@
 
 Code for the ISL1 stem-cell islet differentiation study: single-cell RNA-seq of control and ISL1 KO cells and ISL1
 CUT&RUN over differentiation, and a pooled CRISPR knockout screen of SC-islet cell fate, as used in Figures 1 and 4-6
-and their supplements. Data and large outputs stay on Alpine
-storage (scratch / `/pl/active`); this repo holds code, configs and small tables.
+and their Extended Data figures. This repository holds code, configs and small tables; sequencing data and processed
+files are in GEO (GSE359115).
 
 Two kinds of folders: one per data type, from the raw reads to the processed files deposited in GEO, and
 `figures/`, one folder per figure with the analyses and panel scripts behind it (Extended Data figures with their
@@ -33,8 +33,24 @@ Each data-type folder and each figure has its own README with its steps and outp
 records the scRNA-seq decisions and results. The scRNA-seq scripts in `figures/` run from `scRNAseq/` (they read
 its `study_config/` and `reports/` and write its `plot/`).
 
-## Working in this repo
+## Running the code
 
-Scripts are edited in the Alpine copy (`/pl/active/ZhuLab_BDC/GitHub/ISL1_project`), committed and pushed to
-`Han-Z-BDC/ISL1_project` (private). All jobs run from this repo on Alpine with `sbatch`; every config points at its
-folder here. Scratch outputs keep their original folder names (e.g. `/scratch/alpine/hzhu10@xsede.org/ISL1_scRNAseq/`).
+The analyses were run on the University of Colorado Alpine cluster (Slurm). Every path (raw data, reference genome,
+output folders, software environments) is set in one config file per folder, and the job scripts read it:
+
+| Config | Used by |
+|---|---|
+| `scRNAseq/study_config/config.sh` | `scRNAseq/` and the scRNA-seq scripts in `figures/` |
+| `CUTnRUN/study_config/config.sh` | `CUTnRUN/` and `figures/Figure5/CUTnRUN/` |
+| `CRISPR_screen/study_config/config.sh` | `CRISPR_screen/` and `figures/Figure1/` |
+| `figures/Figure5/integration/config.sh` | `figures/Figure5/integration/` |
+
+To run elsewhere, edit these configs, and the `source .../config.sh` line and `#SBATCH` header (account, partition,
+log path) at the top of each `.sb` job script. The cluster paths in the configs and job scripts (`/pl/active/...`,
+`/scratch/alpine/...`, `/projects/...`) are those of the original runs. Raw reads and the processed files that the
+analyses start from (Cell Ranger outputs, CUT&RUN consensus peaks and tracks, sgRNA counts) can be downloaded from
+GEO (GSE359115). Software versions are given in the Methods of the paper and in the folder READMEs.
+
+## License
+
+MIT (see `LICENSE`).
