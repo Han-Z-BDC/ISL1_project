@@ -3,8 +3,8 @@
 #
 # Decisions (user, 2026-11-21): one simple, comprehensive, replicate-aware test in three comparisons (see the prep
 # header for the samples). Samples with < MIN_REP_CELLS cells are dropped. Per test: filterByExpr on its samples, TMM,
-# ~0 + group, estimateDisp, glmQLFit (robust). A call needs FDR < 0.05 and an effect of |log2FC| >= LFC (0.5, as
-# 7.3f / 7.3g) somewhere.
+# ~0 + group, estimateDisp, glmQLFit (robust). A call needs FDR < 0.05 and an effect of |log2FC| >= LFC (0.5)
+# somewhere.
 #   1 curve       per lineage, windows where all four replicates have >= MIN_REP_CELLS cells ("shared" windows;
 #                 windows without both genotypes are listed as untested, e.g. the late beta / alpha path KO never
 #                 reaches). d_w = KO - control in window w.
@@ -30,13 +30,11 @@
 #   pb_curve_windows.csv  lineage x window: tested, pseudotime range, cells per replicate
 #   pb_after_stop.csv   gene x lineage: rise, gap, stop (log2FC, FDR), call
 #   pb_ko_states.csv    gene x state pair: log2FC, logCPM, F, p, FDR, call
-#   pb_genes.csv        one row per gene called anywhere: calls per comparison, old 7.3h k = 10 cluster and source
-#                       categories (comparison with the 2,656-gene set)
+#   pb_genes.csv        one row per gene called anywhere: calls per comparison; in_curves = curve or past-stop call
 # Usage: Rscript 7.3l_pseudobulk_edger.R
 suppressPackageStartupMessages({ library(edgeR) })
 MIN_REP_CELLS <- 10; LFC <- 0.5; FDR_MAX <- 0.05
 pb <- file.path(Sys.getenv("OUT_DIR"), "day_analysis", "D15", "trajectory", "pseudobulk")
-tr <- dirname(pb)
 st <- read.csv(file.path(pb, "pb_samples.csv"), check.names = FALSE)
 cnt <- as.matrix(read.csv(file.path(pb, "pb_counts.csv.gz"), row.names = 1, check.names = FALSE))
 stopifnot(identical(colnames(cnt), st$sample))
@@ -176,7 +174,7 @@ for (set in unique(st$set[st$comparison == "ko_state"])) {
 ks <- do.call(rbind, kos); ks <- ks[order(ks$state, ks$call == "-", ks$p), ]
 write.csv(ks, file.path(pb, "pb_ko_states.csv"), row.names = FALSE)
 
-# ---- gene summary and comparison with the 7.3h set
+# ---- gene summary
 cc <- cv[cv$call, ]
 g1 <- tapply(paste0(cc$lineage, ": ", cc$direction, " (", cc$pattern, ")"), cc$gene, paste, collapse = "; ")
 aa <- af[af$call != "-", ]; g2 <- tapply(paste0(aa$lineage, ": ", aa$call), aa$gene, paste, collapse = "; ")
@@ -184,27 +182,11 @@ kk <- ks[ks$call != "-", ]; g3 <- tapply(paste0(kk$state, ": ", kk$call), kk$gen
 all_g <- sort(unique(c(names(g1), names(g2), names(g3))))
 gs <- data.frame(gene = all_g, curve = unname(g1[all_g]), after_stop = unname(g2[all_g]), ko_state = unname(g3[all_g]))
 gs[is.na(gs)] <- ""
-gs$in_curves <- gs$curve != "" | gs$after_stop != ""   # genes for the re-clustering (curves on the three lineages)
-old <- read.csv(file.path(tr, "gene_patterns_k10.csv"))[, c("gene", "cluster", "sources")]
-names(old) <- c("gene", "old_k10_cluster", "old_sources")
-gs <- merge(gs, old, by = "gene", all.x = TRUE)
-dr <- read.csv(file.path(tr, "tradeseq_subset_genes.csv"))[, c("gene", "driver_alpha", "driver_beta", "driver_EC")]
-gs <- merge(gs, dr, by = "gene", all.x = TRUE)
-for (c in c("driver_alpha", "driver_beta", "driver_EC")) gs[[c]][is.na(gs[[c]])] <- "-"
+gs$in_curves <- gs$curve != "" | gs$after_stop != ""   # genes for the clustering (curves on the three lineages)
 write.csv(gs, file.path(pb, "pb_genes.csv"), row.names = FALSE)
 
 cat("\n===== summary\n")
 cat("curve calls (any lineage):", length(g1), "| past-the-stop calls:", length(g2), "| KO-state calls:", length(g3), "\n")
-cat("genes with curves for re-clustering (curve or past stop):", sum(gs$in_curves), "\n")
+cat("genes with curves for the clustering (curve or past stop):", sum(gs$in_curves), "\n")
 cat("KO-state-only genes (separate category):", sum(!gs$in_curves), "\n")
-src <- strsplit(old$old_sources, "; ")
-cat_of <- function(s) { g <- any(startsWith(s, "7.3g")); st_ <- any(startsWith(s, "7.3f") & !grepl("on after stop", s))
-  af_ <- any(grepl("on after stop", s)); trimws(paste(if (g) "windows", if (st_) "stop", if (af_) "after-stop")) }
-old$cat <- vapply(src, cat_of, "")
-old$recovered_curves <- old$gene %in% gs$gene[gs$in_curves]
-old$recovered_any <- old$gene %in% gs$gene
-cat("old 2,656 genes recovered (in the re-clustering set / anywhere), by old source:\n")
-print(do.call(rbind, lapply(split(old, old$cat), function(d) data.frame(genes = nrow(d),
-  in_curves = sum(d$recovered_curves), anywhere = sum(d$recovered_any)))))
-cat("new genes (not in the old 2,656), in the re-clustering set:", sum(gs$in_curves & is.na(gs$old_k10_cluster)), "\n")
 cat("wrote", pb, "\n")

@@ -1,14 +1,14 @@
 #!/bin/bash
 #SBATCH --job-name=isl1_cellrank
-#SBATCH --partition=amem
-#SBATCH --qos=mem-normal
+#SBATCH --partition=acpu
+#SBATCH --qos=cpu-normal
 #SBATCH --nodes=1
-#SBATCH --cpus-per-task=13
-#SBATCH --mem=256G
-#SBATCH --time=08:00:00
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=30G
+#SBATCH --time=04:00:00
 #SBATCH --output=/scratch/alpine/hzhu10@xsede.org/ISL1_scRNAseq/logs/cellrank.%j.out
 
-# Step 7.3d: CellRank 2 (velocity and Slingshot pseudotime kernels) on the D15 endocrine cells -- see the .py docstring. Needs 7.3a and 7.3c.
+# Step 7.3d: CellRank 2 (Slingshot pseudotime kernel) on the D15 endocrine cells -- see the .py docstring. Needs 7.3a.
 # Runs in the separate CellRank env (CELLRANK_ENV in study_config/config.sh).
 # Run from scRNAseq/: sbatch ../figures/Figure5/scRNAseq/7.3d_cellrank.sb
 

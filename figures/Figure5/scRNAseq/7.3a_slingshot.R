@@ -1,19 +1,19 @@
 # Step 7.3a: Slingshot trajectories of the D15 endocrine cells (after the 7.1d rerun and the r0.6 names).
 #
 # Decisions (user, 2026-11-19): trajectory on D15 first; Slingshot computed in PCA space (not on a UMAP), shown on the
-# 2D and 3D UMAPs; compared with RNA velocity (7.3b-c). Control and KO share one trajectory (condiments approach).
+# 2D and 3D UMAPs. Control and KO share one trajectory (condiments approach).
 #   input   day_analysis/D15/subcluster_endocrine/: SCT_B_pca.csv.gz (SCT B refit on the 5,994 cells, 50 PCs),
 #           subclusters.csv (sub_r0p6, UMAP1/2, UMAP3D_1-3); names from study_config/annotation/D15_endocrine_r0.6.tsv
-#   runs    PCs 1-30 (the clustering's PCs) and PCs 1-15 (less noise); clusters = the r0.6 names; start = ENP1;
+#   run     PCs 1-30 (the clustering's PCs); clusters = the r0.6 names; start = ENP1;
 #           ends fixed (user, 2026-11-19) to pre_beta2, pre_alpha, pre_delta, pre_EC, ENP_PHOX2A+ (each must end its own
 #           lineage, so pre_delta is not placed after pre_beta2 as in the free-ended tree); KO_only and pre_alpha_KO free
 #   tests   condiments (if installed): progressionTest (does KO progress less far along each lineage?) and
 #           differentiationTest (do control and KO split between lineages differently?)
 # Writes ${OUT_DIR}/day_analysis/D15/trajectory/ (reruns overwrite):
-#   slingshot_pc{n}_cells.csv     barcode, label, genotype, pseudotime and weight per lineage
-#   slingshot_pc{n}_lineages.csv  lineage, cluster order
-#   slingshot_pc{n}_curves_2d.csv / _curves_3d.csv   curves embedded in the 2D / 3D UMAP (embedCurves)
-#   slingshot_pc{n}_tests.csv     condiments tests
+#   slingshot_pc30_cells.csv     barcode, label, genotype, pseudotime and weight per lineage
+#   slingshot_pc30_lineages.csv  lineage, cluster order
+#   slingshot_pc30_curves_2d.csv / _curves_3d.csv   curves embedded in the 2D / 3D UMAP (embedCurves)
+#   slingshot_pc30_tests.csv     condiments tests
 # Run: sbatch ../figures/Figure5/scRNAseq/7.3a_slingshot.sb
 suppressPackageStartupMessages({ library(slingshot) })
 SEED <- 1234; set.seed(SEED)
@@ -49,36 +49,35 @@ curves_out <- function(emb, f, lineages) {
   write.csv(d, f, row.names = FALSE)
 }
 
-for (n in c(30, 15)) {
-  set.seed(SEED)
-  sds <- slingshot(pca[, seq_len(n)], clusterLabels = lab, start.clus = "ENP1", end.clus = END,
-                   approx_points = 150)
-  ln <- slingLineages(sds)
-  cat("\nPCs 1-", n, ": ", length(ln), " lineages\n", sep = "")
-  for (l in names(ln)) cat(" ", l, ":", paste(ln[[l]], collapse = " -> "), "\n")
-  write.csv(data.frame(lineage = names(ln), clusters = sapply(ln, paste, collapse = " -> ")),
-            file.path(out, sprintf("slingshot_pc%d_lineages.csv", n)), row.names = FALSE)
-  pt <- slingPseudotime(sds); w <- slingCurveWeights(sds)
-  colnames(pt) <- paste0("pt_", colnames(pt)); colnames(w) <- paste0("w_", colnames(w))
-  write.csv(data.frame(label = lab, genotype = geno, pt, w, check.names = FALSE),
-            file.path(out, sprintf("slingshot_pc%d_cells.csv", n)))
-  curves_out(embedCurves(sds, u2), file.path(out, sprintf("slingshot_pc%d_curves_2d.csv", n)), names(ln))
-  curves_out(embedCurves(sds, u3), file.path(out, sprintf("slingshot_pc%d_curves_3d.csv", n)), names(ln))
-  if (has_cond) {
-    tests <- list()
-    pr <- tryCatch(condiments::progressionTest(sds, conditions = geno, lineages = TRUE),
-                   error = function(e) { cat("progressionTest failed:", conditionMessage(e), "\n"); NULL })
-    if (!is.null(pr)) tests$progression <- data.frame(test = "progression", as.data.frame(pr))
-    if (length(ln) > 1) {
-      df <- tryCatch(condiments::differentiationTest(sds, conditions = geno, global = TRUE, pairwise = TRUE),
-                     error = function(e) { cat("differentiationTest failed:", conditionMessage(e), "\n"); NULL })
-      if (!is.null(df)) tests$differentiation <- data.frame(test = "differentiation", as.data.frame(df))
-    }
-    if (length(tests)) {
-      cols <- unique(unlist(lapply(tests, names)))
-      tt <- do.call(rbind, lapply(tests, function(d) { d[setdiff(cols, names(d))] <- NA; d[cols] }))
-      print(tt); write.csv(tt, file.path(out, sprintf("slingshot_pc%d_tests.csv", n)), row.names = FALSE)
-    }
+n <- 30   # PCs 1-30
+set.seed(SEED)
+sds <- slingshot(pca[, seq_len(n)], clusterLabels = lab, start.clus = "ENP1", end.clus = END,
+                 approx_points = 150)
+ln <- slingLineages(sds)
+cat("\nPCs 1-", n, ": ", length(ln), " lineages\n", sep = "")
+for (l in names(ln)) cat(" ", l, ":", paste(ln[[l]], collapse = " -> "), "\n")
+write.csv(data.frame(lineage = names(ln), clusters = sapply(ln, paste, collapse = " -> ")),
+          file.path(out, sprintf("slingshot_pc%d_lineages.csv", n)), row.names = FALSE)
+pt <- slingPseudotime(sds); w <- slingCurveWeights(sds)
+colnames(pt) <- paste0("pt_", colnames(pt)); colnames(w) <- paste0("w_", colnames(w))
+write.csv(data.frame(label = lab, genotype = geno, pt, w, check.names = FALSE),
+          file.path(out, sprintf("slingshot_pc%d_cells.csv", n)))
+curves_out(embedCurves(sds, u2), file.path(out, sprintf("slingshot_pc%d_curves_2d.csv", n)), names(ln))
+curves_out(embedCurves(sds, u3), file.path(out, sprintf("slingshot_pc%d_curves_3d.csv", n)), names(ln))
+if (has_cond) {
+  tests <- list()
+  pr <- tryCatch(condiments::progressionTest(sds, conditions = geno, lineages = TRUE),
+                 error = function(e) { cat("progressionTest failed:", conditionMessage(e), "\n"); NULL })
+  if (!is.null(pr)) tests$progression <- data.frame(test = "progression", as.data.frame(pr))
+  if (length(ln) > 1) {
+    df <- tryCatch(condiments::differentiationTest(sds, conditions = geno, global = TRUE, pairwise = TRUE),
+                   error = function(e) { cat("differentiationTest failed:", conditionMessage(e), "\n"); NULL })
+    if (!is.null(df)) tests$differentiation <- data.frame(test = "differentiation", as.data.frame(df))
+  }
+  if (length(tests)) {
+    cols <- unique(unlist(lapply(tests, names)))
+    tt <- do.call(rbind, lapply(tests, function(d) { d[setdiff(cols, names(d))] <- NA; d[cols] }))
+    print(tt); write.csv(tt, file.path(out, sprintf("slingshot_pc%d_tests.csv", n)), row.names = FALSE)
   }
 }
 cat("wrote", out, "\n")

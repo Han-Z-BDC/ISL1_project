@@ -5,7 +5,7 @@ them ISL1 binds. Three sources, one subfolder each:
 
 | Folder | What | Details |
 |---|---|---|
-| `scRNAseq/` | D15 endocrine trajectory: Slingshot, velocity, CellRank, KO vs control along the lineages, tradeSeq, gene pattern clusters, panel scripts | `scRNAseq/DECISIONS.md`, section "Figure 5" |
+| `scRNAseq/` | D15 endocrine trajectory: Slingshot, CellRank, KO vs control along the lineages (pseudobulk edgeR, tradeSeq), gene pattern clusters, panel scripts | `scRNAseq/DECISIONS.md`, section "Figure 5" |
 | `CUTnRUN/` | ISL1 CUT&RUN analyses: IGV session for the browser panels, HOMER peak annotation, peak classes, ISL1 target genes (TSS and ABC links) | `CUTnRUN/README.md` |
 | `integration/` | ISL1 binding of the D15 trajectory gene clusters, binding mode, candidate TFs, ABC links of the TFs | `integration/README.md` |
 | `../shared_plotting_scripts/` | UMAPs, composition, feature and dot plots of the D15 endocrine cells (shared with Figure 4) | |
@@ -25,29 +25,17 @@ environments from `scRNAseq/study_config/config.sh`). Outputs on scratch under
 | Step | Script | What |
 |---|---|---|
 | env | `7.3_install_trajectory_r.sb`, `7.3_install_cellrank.sb` | R trajectory packages; CellRank environment (`CELLRANK_ENV`) |
-| 7.3a | `7.3a_slingshot.sb` | Slingshot on the D15 endocrine cells (SCT B PCs 1-30, start ENP1, fixed ends), one trajectory for control and KO |
-| 7.3b | `7.3b_velocyto.sb D15` | velocyto per sample |
-| 7.3c | `7.3c_scvelo.sb` | scVelo dynamical model |
-| 7.3d | `7.3d_cellrank.sb` | CellRank 2 fates and drivers (all cells, control only, KO only) |
-| 7.3f | `7.3f_lost_in_ko.sb` | KO vs control at the KO stop |
-| 7.3g | `7.3g_ko_along_lineages.sb` | KO vs control in 8 windows per lineage; KO-line-wide genes |
-| 7.3h | `7.3h_gene_patterns.sb 10` | k-means gene pattern clusters (rerun with `GENESET=pseudobulk` after 7.3m) |
-| 7.3j | `python 7.3j_driver_table.py` | driver table from the control-only CellRank runs |
-| 7.3l | `7.3l_pseudobulk.sb` | replicate pseudobulk KO vs control, all genes (edgeR) |
-| 7.3m | `bash 7.3m_tradeseq_submit.sh` | full tradeSeq (prep, fit array, combine), then 7.3h on the 3,118 trajectory genes |
+| 7.3a | `7.3a_slingshot.sb` | Slingshot on the D15 endocrine cells (SCT B PCs 1-30, start ENP1, fixed ends), one trajectory for control and KO; condiments tests |
+| 7.3d | `7.3d_cellrank.sb` | CellRank 2 fate probabilities (pseudotime kernel; all cells, control only, KO only) |
+| 7.3l | `7.3l_pseudobulk.sb` | replicate pseudobulk KO vs control along the lineages, past the KO stop and in the KO states, all genes (edgeR) |
+| 7.3m | `bash 7.3m_tradeseq_submit.sh` | tradeSeq conditionTest (prep, fit array, combine), then 7.3h: k-means (k = 10) of the 3,118 trajectory genes |
 
 7.3i (alpha / beta bias, in `figures/Figure6/scRNAseq/`) also feeds the D15 alpha-bias panels.
 
 ```
 cd /pl/active/ZhuLab_BDC/GitHub/ISL1_project/scRNAseq
 sbatch ../figures/Figure5/scRNAseq/7.3a_slingshot.sb
-sbatch ../figures/Figure5/scRNAseq/7.3b_velocyto.sb D15
-sbatch ../figures/Figure5/scRNAseq/7.3c_scvelo.sb
 sbatch ../figures/Figure5/scRNAseq/7.3d_cellrank.sb
-sbatch ../figures/Figure5/scRNAseq/7.3f_lost_in_ko.sb
-sbatch ../figures/Figure5/scRNAseq/7.3g_ko_along_lineages.sb
-sbatch ../figures/Figure5/scRNAseq/7.3h_gene_patterns.sb 10
-python ../figures/Figure5/scRNAseq/7.3j_driver_table.py
 sbatch ../figures/Figure5/scRNAseq/7.3l_pseudobulk.sb
 bash ../figures/Figure5/scRNAseq/7.3m_tradeseq_submit.sh
 ```

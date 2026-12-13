@@ -9,7 +9,7 @@
 #SBATCH --output=/scratch/alpine/hzhu10@xsede.org/ISL1_scRNAseq/logs/pseudobulk.%j.out
 
 # Step 7.3l: D15 KO vs control on replicate pseudobulk (three comparisons, edgeR) -- see the .py / .R headers.
-# Needs 7.3a, 7.3d, 7.3h, 7.3j. The 7.3h re-clustering of the called genes (GENESET=pseudobulk) runs from the 7.3m submit.
+# Needs 7.3a. The 7.3h clustering of the called genes runs from the 7.3m submit (after tradeSeq).
 # Run from scRNAseq/: sbatch ../figures/Figure5/scRNAseq/7.3l_pseudobulk.sb
 
 set -euo pipefail
