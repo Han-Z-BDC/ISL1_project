@@ -1,15 +1,12 @@
 # Figures for step 7.1o: D22 KO EC vs control EC vs control beta (user, 2026-11-23). Runs locally (R, ggplot2).
-# Inputs (copied from Alpine, git-ignored): reports/ec_beta_D22/ (7.1o outputs: quadrants.csv, beta_shift.csv,
-#   pb_corr.csv, cells.csv.gz)
+# Inputs (copied from Alpine, git-ignored): reports/ec_beta_D22/ (7.1o: quadrants.csv, beta_shift.csv, de_wide.csv,
+#   summary.csv, cells_all.csv.gz), reports/ec_similarity/pb_counts_D22.csv.gz + pb_samples_D22.csv (7.1m),
+#   reports/labels/D22/sct_umaps.csv.gz
 # Outputs (git-ignored) in plot/D22D40/ec_beta/:
 #   ec_beta_quadrant.pdf     per EC type, every gene on the beta axis, selected identity genes (MARK) large and labelled (control beta vs control EC, FDR < 0.05, |log2FC| >= 1,
 #                            INS left out): x = log2FC control beta vs control EC, y = log2FC KO EC vs control EC;
 #                            coloured by quadrant of the KO call; slope (shift toward beta) and Spearman r; markers labelled
 #   ec_beta_de_counts.pdf    DE genes per contrast (bars): KO vs control EC1 / EC2, control EC1 / EC2 vs control beta
-#   ec_beta_scores.pdf       per-cell beta score, EC score and beta index (beta - EC) for the 5 groups; dashed line =
-#                            99th percentile of the control cells of the EC type (beyond = beta-leaning)
-#   ec_beta_vs_INS.pdf       KO EC beta score by INS quintile (INS per 10,000 SoupX counts), control EC / beta medians
-#   ec_beta_corr.pdf         correlation of the 5 group means (TMM logCPM, beta-axis genes, centred)
 #   ec_beta_identity_heatmap.pdf  curated beta / EC identity genes: scaled group means and log2FC KO EC vs control EC
 #   ec_beta_umap_{beta,EC}_score.pdf   beta (blue) / EC (green) score of all D22 cells on the SCT B UMAP, control | KO (needs
 #                            reports/labels/D22/sct_umaps.csv.gz and cells_all.csv.gz); high-resolution cores
@@ -18,13 +15,7 @@
 suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(ggrepel); library(grid) })
 PLOT <- file.path(Sys.getenv("PLOT_DIR", "plot/D22D40"), "ec_beta"); dir.create(PLOT, showWarnings = FALSE, recursive = TRUE)
 D <- "reports/ec_beta_D22"
-pal <- fread("study_config/annotation/label_colours.tsv"); pal <- setNames(pal$colour, pal$label)
 GROUPS <- c("ctr_EC1", "KO_EC1", "ctr_EC2", "KO_EC2", "ctr_beta")
-GLAB <- c(ctr_EC1 = "Control EC1", KO_EC1 = "ISL1 KO EC1", ctr_EC2 = "Control EC2", KO_EC2 = "ISL1 KO EC2",
-          ctr_beta = "Control beta")
-GCOL <- c(ctr_EC1 = pal[["SC_EC1"]], KO_EC1 = pal[["SC_EC1"]], ctr_EC2 = pal[["SC_EC2"]], KO_EC2 = pal[["SC_EC2"]],
-          ctr_beta = pal[["SC_beta"]])
-GALPHA <- c(ctr_EC1 = 0.9, KO_EC1 = 0.35, ctr_EC2 = 0.9, KO_EC2 = 0.35, ctr_beta = 0.9)
 # quadrant plot genes (user, 2026-11-23: show only these, coloured by their category)
 MARK <- c("PDX1", "G6PC2", "IAPP", "PCSK1", "MAFA", "ERO1B", "TPH1", "SLC18A1", "FEV", "LMX1A", "DDC",
           "SLC30A8", "GJD2", "TTR")   # + INS below (user, 2026-11-29)
@@ -112,65 +103,7 @@ p <- ggplot(dc, aes(what, n, fill = kind)) + geom_col(width = 0.7) +
 ggsave(file.path(PLOT, "ec_beta_de_counts.pdf"), p, width = 2.8, height = 2.4, useDingbats = FALSE)
 print(dc[, .(contrast, up, down, n)])
 
-# 2. scores
-x <- fread(cmd = "gzcat reports/ec_beta_D22/cells.csv.gz")
-x[, group := factor(group, levels = GROUPS)]
-sl <- melt(x, id.vars = c("group"), measure.vars = c("beta_score", "EC_score", "beta_index"), variable.name = "score")
-sl[, score := factor(score, levels = c("beta_score", "EC_score", "beta_index"),
-                     labels = c("beta score", "EC score", "beta index (beta - EC)"))]
-thr <- x[group %in% c("ctr_EC1", "ctr_EC2"), .(q99 = quantile(beta_index, 0.99)), by = group]
-thr <- rbind(thr[, .(group = as.character(group), q99)], thr[, .(group = sub("ctr", "KO", group), q99)])
-thr[, group := factor(group, levels = GROUPS)]
-thr[, score := factor("beta index (beta - EC)", levels = levels(sl$score))]
-n <- x[, .N, by = group]
-p <- ggplot(sl, aes(group, value)) +
-  geom_violin(aes(fill = group, alpha = group), colour = NA, scale = "width") +
-  geom_boxplot(width = 0.14, outlier.size = 0.25, outlier.stroke = 0, linewidth = 0.25, fill = "white") +
-  geom_errorbar(data = thr, aes(x = group, ymin = q99, ymax = q99), inherit.aes = FALSE, width = 0.8,
-                linetype = "dashed", linewidth = 0.4) +
-  facet_wrap(~score, nrow = 1, scales = "free_y") +
-  scale_fill_manual(values = GCOL, guide = "none") + scale_alpha_manual(values = GALPHA, guide = "none") +
-  scale_x_discrete(labels = sprintf("%s\n(%s)", GLAB[levels(x$group)], format(n$N[match(levels(x$group), n$group)], big.mark = ","))) +
-  labs(x = NULL, y = "score (scanpy score_genes, log1p)", title = "D22: beta and EC identity scores per cell",
-       subtitle = "100 beta-high and 100 EC-high genes (control beta vs both control EC types, INS left out); dashed = 99th percentile of the control cells of that EC type") +
-  base + theme(axis.text.x = element_text(angle = 40, hjust = 1))
-ggsave(file.path(PLOT, "ec_beta_scores.pdf"), p, width = 9, height = 3.8, useDingbats = FALSE)
-
-# 3. beta score by INS quintile in KO EC
-k <- x[group %in% c("KO_EC1", "KO_EC2")]
-k[, ins_q := cut(frank(INS_per10k, ties.method = "first"), 5, labels = paste0("Q", 1:5)), by = group]
-km <- k[, .(INS = median(INS_per10k)), by = .(group, ins_q)]
-ref <- x[group %in% c("ctr_EC1", "ctr_EC2", "ctr_beta"), .(m = median(beta_score)), by = group]
-ref <- rbind(ref[group != "ctr_beta", .(panel = sub("ctr", "KO", group), m, ref = "control EC median")],
-             ref[group == "ctr_beta", .(panel = c("KO_EC1", "KO_EC2"), m, ref = "control beta median")])
-k[, panel := group]; ref[, panel := factor(panel, levels = levels(k$group))]
-p <- ggplot(k, aes(ins_q, beta_score)) +
-  geom_violin(aes(fill = group), alpha = 0.35, colour = NA, scale = "width") +
-  geom_boxplot(width = 0.15, outlier.size = 0.25, outlier.stroke = 0, linewidth = 0.25, fill = "white") +
-  geom_hline(data = ref, aes(yintercept = m, linetype = ref), linewidth = 0.45) +
-  facet_wrap(~panel, nrow = 1, labeller = labeller(panel = GLAB)) +
-  scale_fill_manual(values = GCOL, guide = "none") +
-  scale_linetype_manual(values = c("control EC median" = "dashed", "control beta median" = "solid"), name = NULL) +
-  geom_text(data = km[, .(panel = group, ins_q, INS)], aes(ins_q, -Inf, label = sprintf("%.0f", INS)), vjust = -0.4,
-            size = 2.1, colour = "grey30") +
-  labs(x = "INS quintile within the KO EC type (numbers = median INS per 10,000 SoupX counts)", y = "beta score",
-       title = "D22 KO EC: does the beta score rise with INS?") +
-  base + theme(legend.position = "top")
-ggsave(file.path(PLOT, "ec_beta_vs_INS.pdf"), p, width = 6.4, height = 3.4, useDingbats = FALSE)
-cat("INS medians per quintile:\n"); print(dcast(km, ins_q ~ group, value.var = "INS"))
-
-# 4. group-mean correlation
-cm <- fread(file.path(D, "pb_corr.csv")); m <- as.matrix(cm[, -1]); rownames(m) <- cm$group
-cl <- as.data.table(as.table(m)); setnames(cl, c("a", "b", "r"))
-cl[, `:=`(a = factor(a, levels = GROUPS, labels = GLAB[GROUPS]), b = factor(b, levels = rev(GROUPS), labels = GLAB[rev(GROUPS)]))]
-p <- ggplot(cl, aes(a, b, fill = r)) + geom_tile(colour = "white") +
-  geom_text(aes(label = sprintf("%.2f", r)), size = 2.4) +
-  scale_fill_gradient2(low = "#2166ac", mid = "white", high = "#b2182b", limits = c(-1, 1), name = "Pearson r") +
-  coord_fixed() + labs(x = NULL, y = NULL, title = "D22 group means, beta-axis genes (centred)") +
-  base + theme(axis.text.x = element_text(angle = 40, hjust = 1), axis.line = element_blank(), axis.ticks = element_blank())
-ggsave(file.path(PLOT, "ec_beta_corr.pdf"), p, width = 4.4, height = 3.6, useDingbats = FALSE)
-
-# 5. beta and EC scores on the D22 UMAP, all D22 cells, control | KO (user, 2026-11-23: "separately for KO and ctr";
+# 2. beta and EC scores on the D22 UMAP, all D22 cells, control | KO (user, 2026-11-23: "separately for KO and ctr";
 #    "score all D22 cells"; gene expression stays red, scores in other colours: beta = blue, EC = green). Style as the
 #    feature plots (fig_feature_dot.R): fixed square panels, the other genotype light grey underneath, low -> high from
 #    grey; one colour scale per score for both panels, 1st to 99th percentile of all D22 cells (ends drawn at the limit)
@@ -181,7 +114,6 @@ SCORE_SCALE <- list(beta_score = c("#d9d9d9", "#9ecae1", "#3182bd", "#08306b"), 
 SCORE_NAME <- c(beta_score = "beta score", EC_score = "EC score")
 SCORE_GENES <- c(beta_score = "100 beta-high genes", EC_score = "100 EC-high genes")
 GENO <- c(ctr = "Control", KO = "ISL1 KO")
-if (file.exists("reports/ec_beta_D22/cells_all.csv.gz")) {
 um <- fread("reports/labels/D22/sct_umaps.csv.gz"); setnames(um, 1, "barcode")
 ca <- fread(cmd = "gzcat reports/ec_beta_D22/cells_all.csv.gz"); setnames(ca, 1, "barcode")
 u <- merge(ca, um[, .(barcode, UMAP1 = SCT_B_UMAP1, UMAP2 = SCT_B_UMAP2)], by = "barcode")
@@ -230,9 +162,8 @@ for (sc_ in names(SCORE_SCALE)) {
            units = "cm", dpi = 600, bg = "white", create.dir = TRUE)
   }
 }
-} else cat("cells_all.csv.gz not there yet: score UMAPs skipped\n")
 
-# 6. identity-gene heatmap (user, 2026-11-23; main-figure version 2026-11-29): curated beta and EC identity genes;
+# 3. identity-gene heatmap (user, 2026-11-23; main-figure version 2026-11-29): curated beta and EC identity genes;
 #    left = group means of the 7.1m pseudobulks (TMM logCPM, >= 20 cells, scaled per gene across the 5 groups); right =
 #    log2FC KO EC vs control EC from the 7.1o model, * = FDR < 0.05 and |log2FC| >= 0.5.
 #    Genes (user, 2026-11-29): beta block without ISL1 (KO allele still detected), NKX2-2 / NEUROD1 / PAX6 / MAFB
