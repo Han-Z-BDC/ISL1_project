@@ -14,3 +14,10 @@ reports/
 __pycache__/
 *.pyc
 plot/
+
+# Third-party gene lists (study_config/annotation/download_lists.sh) and the regulator list built from them
+# (figures/Figure6/scRNAseq/build_regulator_list.py).
+study_config/annotation/TF_names_v_1.01.txt
+study_config/annotation/EpiFactors_v2.0_EpiGenes_main.csv
+study_config/annotation/AnimalTFDB4_Homo_sapiens_Cof.txt
+study_config/annotation/regulators.tsv

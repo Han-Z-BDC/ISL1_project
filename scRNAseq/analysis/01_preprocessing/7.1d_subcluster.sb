@@ -22,5 +22,5 @@ export OUT_DIR
 S="${REPO_DIR}/analysis/01_preprocessing"
 SUB="${OUT_DIR}/day_analysis/${DAY}/subcluster_${NAME}"
 "${TOOLS}/python" "${S}/7.1d_subcluster.py" prep "${DAY}" "${NAME}" "${RES}" "${CLUSTERS}" "${EXCLUDE}"
-"${TOOLS}/Rscript" "${S}/7.1c_day_sct.R" "${DAY}" SCT_B "${SUB}/cells.txt" "${SUB}"
+"${TOOLS}/Rscript" "${S}/7.1c_day_sct.R" "${DAY}" "${SUB}/cells.txt" "${SUB}"
 "${TOOLS}/python" "${S}/7.1d_subcluster.py" cluster "${DAY}" "${NAME}"

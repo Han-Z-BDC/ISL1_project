@@ -6,11 +6,8 @@
 set -euo pipefail
 
 # --- Paths -------------------------------------------------------------
-# Admera project 260924-0015 (delivered 2026-10-08). The delivery also had 32 ISL1 CUT&RUN
-# fastqs; moved 2026-10-16 to /pl/active/ZhuLab_BDC/raw_data/ISL1_cut_N_run/7535-0002-10082026_215649
-# (same folder name). Here: the 2 scRNA fastqs, md5.txt (their 2 lines) and
-# md5.admera_full_delivery.txt (Admera's original, all 34 files).
-RAW_DIR=/pl/active/ZhuLab_BDC/raw_data/ISL1_scRNAseq/7535-0002-10082026_215649
+# The 14 scRNA-seq FASTQs of GEO GSE359115, in one folder (names as deposited; checked by step 00).
+FASTQ_DIR=/pl/active/ZhuLab_BDC/raw_data/ISL1_scRNAseq/fastq_geo
 REPO_DIR=/pl/active/ZhuLab_BDC/GitHub/ISL1_project/scRNAseq   # code + configs only, no outputs
 FIG_ROOT=/pl/active/ZhuLab_BDC/GitHub/ISL1_project/figures      # figure analyses (figures/Figure{4,5,6}/scRNAseq)
 # All outputs (logs + results) on scratch -- purged after 90 days, copy keepers to /pl/active.
@@ -29,11 +26,8 @@ CELLRANGER=/projects/hzhu10@xsede.org/software/cellranger-9.0.1/bin/cellranger
 # --- Samples ---------------------------------------------------------------
 # One OCM channel (GEM well) per entry: <run_id>, multi config in configs/<run_id>.multi.csv.
 # The fastq_id inside each config is the fastq prefix before _S#_L00#_R#_001.fastq.gz.
-# Admera project 261016-0008 (delivered 2026-11-02, raw_data/ISL1_scRNAseq/7535-0003-11022026_200951):
-# extra sequencing of the same D40 library (S268, L003) plus two new OCM channels, Diff37 D15
-# and D22. All channels: OB1 = ctr rep1, OB2 = KO rep1, OB3 = ctr rep2, OB4 = KO rep2.
-# HZ_Diff34_D40_scRNA = first D40 sequencing only (the run the current out/ analysis uses);
-# HZ_Diff34_D40_scRNA_combined = same library, both sequencing runs (two [libraries] rows).
+# All channels: OB1 = ctr rep1, OB2 = KO rep1, OB3 = ctr rep2, OB4 = KO rep2. HZ_Diff34_D40_scRNA_combined = the D40
+# library over both of its sequencing runs.
 RUNS=(
   HZ_Diff34_D40_scRNA_combined
   HZ_Diff37_D15_scRNA

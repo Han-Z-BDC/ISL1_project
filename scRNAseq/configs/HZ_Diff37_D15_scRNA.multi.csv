@@ -1,11 +1,10 @@
 [gene-expression]
-reference,/pl/active/ZhuLab_BDC/genome/refdata-cellranger-arc-GRCh38-2020-A-2.0.0
+reference,<REFERENCE>
 create-bam,true
 
 [libraries]
 fastq_id,fastqs,feature_types
-HZ_Diff37_D15_scRNA,/pl/active/ZhuLab_BDC/raw_data/ISL1_scRNAseq/7535-0003-11022026_200951,Gene Expression
-HZ_Diff37_D15_scRNA,/pl/active/ZhuLab_BDC/raw_data/ISL1_scRNAseq/7535-0003-11132026_164557,Gene Expression
+HZ_Diff37_D15_scRNA,<FASTQ_DIR>,Gene Expression
 
 [samples]
 sample_id,ocm_barcode_ids,description

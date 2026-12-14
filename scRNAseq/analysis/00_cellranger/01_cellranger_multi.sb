@@ -12,7 +12,8 @@
 
 # Step 1: cellranger multi on each OCM channel listed in RUNS (config.sh).
 # OCM data must go through `multi` (not `count`) -- the [samples] section of
-# configs/<run_id>.multi.csv maps OCM barcodes (OB1-OB4) to sample names, and
+# configs/<run_id>.multi.csv maps OCM barcodes (OB1-OB4) to sample names (fastqs: all files of the channel in
+# FASTQ_DIR, step 00), and
 # Cell Ranger demultiplexes into ${CELLRANGER_OUT}/<run_id>/outs/per_sample_outs/<sample_id>/
 # (on scratch, see config.sh).
 # amem per lab convention for cellranger. The amem QOS enforces MinMemory=240G, so
@@ -50,11 +51,9 @@ LOCALMEM=$(( SLURM_MEM_PER_NODE / 1024 - 16 ))
 if [ $# -gt 0 ]; then TODO_RUNS=("$@"); else TODO_RUNS=("${RUNS[@]}"); fi
 
 for run in "${TODO_RUNS[@]}"; do
-  csv="${REPO_DIR}/configs/${run}.multi.csv"
-  if grep -q TODO "${csv}"; then
-    echo "ERROR: ${csv} still has TODO sample names -- fill in the OCM barcode -> sample map first" >&2
-    exit 1
-  fi
+  # configs/<run>.multi.csv with FASTQ_DIR and REFERENCE (config.sh) filled in
+  csv="${CELLRANGER_OUT}/${run}.multi.csv"
+  sed -e "s|<FASTQ_DIR>|${FASTQ_DIR}|" -e "s|<REFERENCE>|${REFERENCE}|" "${REPO_DIR}/configs/${run}.multi.csv" > "${csv}"
 
   # A job killed at its time limit leaves ${run}/_lock behind, and the resume then stops with
   # "locked by another Martian instance" (2026-11-14). Jobs for one run_id never overlap (chain),
