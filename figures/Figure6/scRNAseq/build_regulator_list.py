@@ -1,23 +1,21 @@
-"""Regulator gene list for the 7.4k competency programs (user, 2026-12-02: "focus on TFs and transcriptional regulators
-such as LMO4"; "include cofactors like LMO4 too, and known epigenetic modifiers, such as genes in the PRC2 complex,
-SWI/SNF complex and so on").
+"""Regulator gene list for the 7.4k competency programs: transcription factors, transcriptional cofactors and
+epigenetic modifiers (e.g. PRC2 and SWI/SNF complex members).
 Sources (study_config/annotation/):
   TF_names_v_1.01.txt                      Lambert et al. 2018, Cell 172:650, human TFs (1,639)
-  AnimalTFDB4_Homo_sapiens_Cof.txt         AnimalTFDB 4 human transcription cofactors (1,024; downloaded by the user
-                                           from guolab.wchscu.cn/AnimalTFDB4, 2026-12-02)
+  AnimalTFDB4_Homo_sapiens_Cof.txt         AnimalTFDB 4 human transcription cofactors (1,024; downloaded by hand from
+                                           guolab.wchscu.cn/AnimalTFDB4)
   EpiFactors_v2.0_EpiGenes_main.csv        EpiFactors v2.0 (Marakulina et al. 2023, NAR), epifactors.autosome.org
-                                           public_data/v2.0/EpiGenes_main.csv, downloaded 2026-12-02
-Added by hand (user, 2026-12-02: "Add LMO3 and LMO4"): LMO3, LMO4 as cofactors (family LIM, as LMO1 / LMO2), missing
-  from AnimalTFDB 4.
-Tighter list (option B, user, 2026-12-02: "go with B and add ERBB4"; "just the current ones + ERBB4"; the broad lists
-  brought in kinases, transporters and adhesion genes such as RPS6KA3, SLC26A3, TENM2):
+                                           public_data/v2.0/EpiGenes_main.csv
+Added by hand: LMO3, LMO4 as cofactors (family LIM, as LMO1 / LMO2), missing from AnimalTFDB 4.
+List rules (keep transcriptional regulators; leave out kinases, transporters and adhesion genes such as RPS6KA3,
+  SLC26A3, TENM2 that the full source lists contain):
   EpiFactors   kept only with a core chromatin function (EPI_CORE: histone modification write / read / erase, chromatin
                remodeling, Polycomb, histone chaperone, DNA modification, scaffold); genes listed only as "... cofactor",
                RNA modification, TF or protein modification are left out
   AnimalTFDB   every family except DROP_FAMILIES (the "Others" catch-all and non-transcriptional families)
   ERBB4        added by hand (class cofactor; nuclear 4ICD acts as a transcriptional coregulator)
-One class per gene, in the order TF > epigenetic > cofactor (user, 2026-12-02); the membership columns keep every source
-(epifactors / cofactor_animaltfdb = in the source list, before the B filter).
+One class per gene, in the order TF > epigenetic > cofactor; the membership columns keep every source
+(epifactors / cofactor_animaltfdb = in the full source list, before the rules above).
 Writes study_config/annotation/regulators.tsv (reruns overwrite): gene, class, tf_lambert, epifactors, cofactor_animaltfdb,
   cofactor_family, epi_function, epi_complex, note
 Run (Mac or Alpine, light): python ../figures/Figure6/scRNAseq/build_regulator_list.py   (from scRNAseq/)

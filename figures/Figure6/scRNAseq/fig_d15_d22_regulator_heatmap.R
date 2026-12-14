@@ -1,40 +1,34 @@
-# Figure + table: the transcriptional regulators among the 7.4k competency programs (user, 2026-12-02: "focus on TFs and
-# transcriptional regulators such as LMO4"; regulators = study_config/annotation/regulators.tsv: Lambert TFs, EpiFactors
-# v2.0, AnimalTFDB 4 cofactors + LMO3 / LMO4; one class per gene, TF > epigenetic > cofactor).
+# Figure + table: the transcriptional regulators among the 7.4k competency programs (regulators =
+# study_config/annotation/regulators.tsv: Lambert TFs, EpiFactors v2.0, AnimalTFDB 4 cofactors + LMO3 / LMO4; one class
+# per gene, TF > epigenetic > cofactor).
 # Programs (7.4k de_enp_*.csv, program: FDR < 0.05, |log2FC| >= 0.5, same sign in every contributing term, expressed
 #   in the higher group: logCPM >= 3.5 and >= 10% of cells detected):
 #   alpha   alpha_vs_beta up in control or KO       beta   alpha_vs_beta down in control or KO
 #   EC      EC_vs_beta up in control or KO, not already alpha / beta (table only; not in the heatmap)
-#   "called in" = ctr, KO or both (the user's logic, 2026-12-02: bias regulators should change little in the KO); a gene called alpha in one genotype and beta in the other is kept under its control program and marked
-#   "opposite".
-# Table regulator_programs_enp.csv: every regulator in a program: gene, class, family_complex (AnimalTFDB family or
-#   EpiFactors complex), program, called_in, and per contrast (alpha_vs_beta_ctr / _KO, EC_vs_beta_ctr / _KO / _both)
-#   log2FC, FDR, program call; alpha_beta_KO_specific = the interaction (KO alpha - KO beta) - (ctr alpha - ctr beta)
-#   (user, 2026-12-02: "add the interaction contrast"): FDR < 0.05 there = the alpha / beta difference changes in the KO; expr_logCPM / expr_pct = the higher group's mean logCPM and detected fraction in the
-#   contrast that defined the row (control when called there, otherwise KO).
-# Heatmap regulator_heatmap_enp.pdf (Figure 6k), ENP2 + ENP_FEV_high contrasts (7.4k de_enp_*) with the single-cell
-#   fate-bias test 7.4l (user, 2026-12-03: "1B, group rows by KO effect"; "b": program and colours from edgeR 7.4k, KO effect from NEBULA; "Rule 1"):
-#   KO effect (alpha / beta regulators; s = +1 alpha, -1 beta; NEBULA nebula_{ctr,KO,interaction}.csv in ${NB_DIR}):
-#     changed = NEBULA KO x bias interaction FDR < 0.05; Flipped = changed and NEBULA calls the gene on the other side
-#     (alpha <-> beta) in either genotype; Lost / Gained = changed, not flipped, s x interaction log2FC < 0 / > 0;
-#     Kept = not changed and NEBULA-called on the program's side in either genotype; "none" = neither (table only).
-#   Heatmap rows (user, 2026-12-03, from scratch: "plot genes (transcriptional regulators) that are defining alpha,
-#     beta and ec competency ... use nebula to define KO effect, maximum 28 genes"; "can we include more genes if we
-#     don't show EC genes"; "include SIM1 ... exclude one gene in the beta kept"; "drop XBP1 and build it"): HEAT, 28
-#     alpha / beta regulators, no EC: (1) the 22 regulators that edgeR 7.4k calls in the alpha / beta program and NEBULA
-#     links to the same side in either genotype, or that NEBULA calls changed in the KO; (2) NEBULA-only regulators called
-#     on the same side in both genotypes (IRX2, FOXP2, RORA, NKX2-2, ZBTB7C; XBP1 and the Y-linked TBL1Y left out);
-#     (3) SIM1 (NEBULA only, Flipped). Rows grouped by program (facet label on the left), then by KO effect (Kept,
-#     Flipped, Lost, Gained); one "KO effect" label column right of the gene names (user, 2026-12-03: "label the kept,
-#     Gained, lost and flipped on the right side of the gene name, one each row"); within a KO effect ordered by the
-#     NEBULA control log2FC on the program's side (KO log2FC when not tested in control: ARX), strongest first; no "*".
+#   "called in" = ctr, KO or both; a gene called alpha in one genotype and beta in the other is kept under its control
+#   program and marked "opposite".
+# KO effect (alpha / beta regulators; s = +1 alpha, -1 beta; NEBULA 7.4l nebula_{ctr,KO,interaction}.csv in ${NB_DIR}):
+#   changed = NEBULA KO x bias interaction FDR < 0.05; Flipped = changed and NEBULA calls the gene on the other side
+#   (alpha <-> beta) in either genotype; Lost / Gained = changed, not flipped, s x interaction log2FC < 0 / > 0;
+#   Kept = not changed and NEBULA-called on the program's side in either genotype; "none" = neither (table only).
+# Table regulator_programs_enp.csv: every edgeR program regulator plus the NEBULA-only heatmap genes (called_in
+#   "NEBULA only"): gene, class, family_complex (AnimalTFDB family or EpiFactors complex), program, called_in, per
+#   contrast (alpha_vs_beta_ctr / _KO, EC_vs_beta_ctr / _KO / _both, alpha_beta_KO_specific) log2FC, FDR and program
+#   call (alpha_beta_KO_specific = (KO alpha - KO beta) - (ctr alpha - ctr beta): FDR < 0.05 = the alpha / beta
+#   difference changes in the KO); expr_logCPM / expr_pct = the higher group's mean logCPM and detected fraction in the
+#   contrast that defined the row (control when called there, otherwise KO); nb_{ctr,KO,int}_{log2FC,FDR},
+#   nb_{ctr,KO}_call, nb_{ctr,KO}_convergence, ko_effect (alpha / beta rows; empty for EC rows) and in_heatmap.
+# Heatmap regulator_heatmap_enp.pdf (Figure 6k): HEAT, 28 alpha / beta regulators (program and colours from edgeR
+#   7.4k, KO effect from NEBULA 7.4l), no EC: (1) regulators that edgeR 7.4k calls in the alpha / beta program and
+#   NEBULA links to the same side in either genotype, or that NEBULA calls changed in the KO; (2) NEBULA-only regulators
+#   called on the same side in both genotypes (IRX2, FOXP2, RORA, NKX2-2, ZBTB7C; XBP1 and the Y-linked TBL1Y left out);
+#   (3) SIM1 (NEBULA only, Flipped). Rows grouped by program (facet label on the left), then by KO effect (Kept,
+#   Flipped, Lost, Gained), one KO-effect label per row right of the gene names; within a KO effect ordered by the
+#   NEBULA control log2FC on the program's side (KO log2FC when not tested in control: ARX), strongest first.
 #   Columns = 7.4k pseudobulks (>= 20 cells) of ENP2 and ENP_FEV_high, grouped by genotype and cluster; colour = TMM
 #   logCPM centred within each genotype x cluster block.
-#   Table regulator_programs_enp.csv: all edgeR program regulators plus the NEBULA-only heatmap genes (called_in
-#     "NEBULA only"), with nb_{ctr,KO,int}_{log2FC,FDR}, nb_{ctr,KO}_call, nb_{ctr,KO}_convergence, ko_effect (alpha /
-#     beta rows; empty for EC rows) and in_heatmap.
-# Figure text: Arial (cairo_pdf, embedded), 8 pt throughout (user, 2026-12-02: "Ctr should capitalize C, and make it
-#   narrow (chaning column labels to 8pt)"), no title; 5.1 x 7.6 in at 55 rows x 20 columns, scaled to the rows.
+# Figure text: Arial (cairo_pdf, embedded), 8 pt throughout, no title; 5.1 x 7.6 in at 55 rows x 20 columns, scaled to
+#   the rows and columns.
 # Output: ${PLOT_DIR} (default plot/D15_D22/competency); reruns overwrite.
 # Usage (from scRNAseq/, after 7.4k and 7.4l): Rscript ../figures/Figure6/scRNAseq/fig_d15_d22_regulator_heatmap.R
 suppressPackageStartupMessages({ library(data.table); library(ggplot2) })
@@ -140,8 +134,7 @@ lev(x)
 x[, val := pmax(pmin(wc, 1.5), -1.5)]
 p <- ggplot() + geom_tile(data = x, aes(col, gene, fill = val))
 # KO-effect label column right of the gene names, 3 column units wide (blank units either side) so its labels fit next
-# to the 10 pt-wide data columns (user, 2026-12-03: "label the kept, Gained, lost and flipped on the right side of the
-# gene name, one each row")
+# to the 10 pt-wide data columns
 ann <- rows[, .(gene, geno = "", panel = "gene", col = "   ", lab = ko_effect)]
 ann <- merge(ann, pr, by = "gene"); lev(ann)
 pcols <- c("   ", "KO effect", "    ")
@@ -159,7 +152,7 @@ p <- p + coord_cartesian(clip = "off") +
         strip.text.y.left = element_text(angle = 0, face = "bold", size = 8), strip.placement = "outside",
         panel.spacing = unit(0.06, "cm"), legend.position = "right", legend.text = element_text(size = 8),
         legend.title = element_text(size = 8), legend.key.width = unit(0.25, "cm"), plot.margin = margin(2, 2, 2, 2))
-# size (user, 2026-12-02: "go ahead with 5.6 x 7.6 in" at 55 rows x 20 pseudobulk columns): ~8.5 pt per row, 10 pt per column
+# size: 5.1 x 7.6 in at 55 rows x 20 pseudobulk columns; ~8.5 pt per row, 10 pt per column
 W <- 5.1 + (uniqueN(x$pb) - 20) * 10 / 72; H <- 7.6 + (nrow(rows) - 55) * 8.5 / 72
 stopifnot("Arial" %in% systemfonts::system_fonts()$family)
 f <- file.path(PLOT, "regulator_heatmap_enp.pdf")

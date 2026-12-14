@@ -1,9 +1,8 @@
 """Step 7.4k (part 1): pseudobulks of the D15 progenitor groups for the gene-level competency analysis (after 7.3i).
 
-Request (user, 2026-12-01): "what makes alpha and beta competency at gene level and what makes EC-commitment at gene
-level"; plan accepted ("build and run 7.4k"). Groups (DECISIONS.md, progenitor grouping): all-cells CellRank fates,
-pseudotime kernel, via 7.3i alpha_bias_cells_pseudotime.csv (D15_D22); alpha-leaning = P(alpha) + P(beta) >= 0.05 and
-bias > 0.5, beta-leaning = the same and bias < 0.5, EC-committed = P(alpha) + P(beta) < 0.05.
+Groups: all-cells CellRank fates, pseudotime kernel, via 7.3i alpha_bias_cells_pseudotime.csv (D15_D22);
+alpha-leaning = P(alpha) + P(beta) >= 0.05 and bias > 0.5, beta-leaning = the same and bias < 0.5, EC-committed =
+P(alpha) + P(beta) < 0.05.
 Pseudobulk = SoupX counts (7.2a merged_counts.h5ad of the alpha_beta_EC subset, X = counts) summed per sample x D15
 cluster x group; every combination is written with its cell number (the >= 20 cell filter is in the R part).
 Writes ${OUT_DIR}/day_analysis/integration_D15_D22_endocrine_alpha_beta_EC/trajectory/competency_de/ (reruns overwrite):

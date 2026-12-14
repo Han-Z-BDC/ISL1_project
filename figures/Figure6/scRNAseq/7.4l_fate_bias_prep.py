@@ -1,9 +1,7 @@
 """Step 7.4l (part 1): single-cell inputs for the fate-bias test of the D15 progenitors (after 7.3i and 7.4k).
 
-Request (user, 2026-12-03): find regulators of lineage competency by relating expression to fate bias at single-cell
-level ("can i do this at single cell level?"; "yes, write the NEBULA script"). Cells: D15 ENP2 + ENP_FEV_high with
-P(alpha) + P(beta) >= 0.05 (user, 2026-12-03: "0.05 (as 7.4k)"), fates / bias / pseudotime from 7.3i
-alpha_bias_cells_pseudotime.csv (D15_D22; bias = P(alpha) / (P(alpha) + P(beta)), S = P(alpha) + P(beta)).
+Relates expression to alpha / beta fate bias at the single-cell level. Cells: D15 ENP2 + ENP_FEV_high with
+P(alpha) + P(beta) >= 0.05 (as 7.4k), fates / bias / pseudotime from 7.3i alpha_bias_cells_pseudotime.csv (D15_D22; bias = P(alpha) / (P(alpha) + P(beta)), S = P(alpha) + P(beta)).
 Counts = SoupX counts (7.2a merged_counts.h5ad of the alpha_beta_EC subset, X = counts), all genes; libsize = the
 cell's total count over all genes (NEBULA offset).
 Writes ${OUT_DIR}/day_analysis/integration_D15_D22_endocrine_alpha_beta_EC/trajectory/fate_bias_nebula/ (reruns

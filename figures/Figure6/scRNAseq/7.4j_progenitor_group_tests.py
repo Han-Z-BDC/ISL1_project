@@ -1,11 +1,8 @@
 """Step 7.4j: statistics for the D15 progenitor groups of the D15 + D22 trajectory (after 7.3i).
 
-Request (user, 2026-12-01): "can we make those conclusions with statistics (since we have replicates)" -- (1) along the
-trajectory beta potential increases, alpha potential decreases and EC-locking becomes more significant; (2) in the KO
-EC-locking is stronger, and alpha-leaning cells accumulate in middle progenitors; "run all three tests".
-Groups (DECISIONS.md, progenitor grouping): all-cells CellRank fates, pseudotime kernel (7.4d, via 7.3i
-alpha_bias_cells_pseudotime.csv); alpha-leaning = P(alpha) + P(beta) >= 0.05 and bias > 0.5; beta-leaning = the same
-and bias < 0.5; EC-committed = P(alpha) + P(beta) < 0.05. Replicates = the two D15 samples per genotype.
+Groups: all-cells CellRank fates, pseudotime kernel (7.4d, via 7.3i alpha_bias_cells_pseudotime.csv);
+alpha-leaning = P(alpha) + P(beta) >= 0.05 and bias > 0.5; beta-leaning = the same and bias < 0.5; EC-committed =
+P(alpha) + P(beta) < 0.05. Replicates = the two D15 samples per genotype.
 Units: D15 clusters; pseudotime bins of the weight-averaged Slingshot pseudotime (0-1): 0-0.4, 0.4-0.5, 0.5-0.6,
   0.6-0.7, 0.7-1.
 Tests
@@ -19,12 +16,11 @@ Tests
                not tested when no sample or every sample has the outcome); outcomes:
                EC-committed, beta-leaning, alpha-leaning; odds ratio KO / control; BH within outcome x unit type.
                0.5 added to every count of a unit when any count is 0.
-  4 alpha share  (user, 2026-12-02: "Yes, add it"; the histogram and panel D differ because panel D divides by all
-               cells and KO late-trunk cells are mostly EC-committed): outcome "alpha of alpha + beta" = alpha-leaning
-               among the alpha- + beta-leaning cells (EC-committed cells left out), in the trend (1) and genotype (2)
-               tests; a sample with no alpha- or beta-leaning cell in a unit is not tested.
-  3 alpha potential  as 2, outcome = cells with P(alpha) >= 0.1 (and >= 0.05): are there more cells with alpha
-               potential in the KO, or only more alpha-leaning cells (lost beta)?
+  3 alpha potential  as 2, outcome = cells with P(alpha) >= 0.1 (and >= 0.05): more cells with alpha potential in the
+               KO, or only more alpha-leaning cells (lost beta)
+  4 alpha share  outcome "alpha of alpha + beta" = alpha-leaning among the alpha- + beta-leaning cells (EC-committed
+               cells left out), in the trend (1) and genotype (2) tests; a sample with no alpha- or beta-leaning cell in
+               a unit is not tested.
 Writes ${OUT_DIR}/day_analysis/D15/trajectory/alpha_bias/D15_D22/ (reruns overwrite):
   group_tests_trend.tsv, group_tests_genotype.tsv
 Run: sbatch ../figures/Figure6/scRNAseq/7.4j_progenitor_group_tests.sb   (CELLRANK_ENV python: statsmodels)

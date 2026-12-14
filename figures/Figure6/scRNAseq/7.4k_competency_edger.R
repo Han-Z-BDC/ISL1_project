@@ -9,7 +9,8 @@
 #   the per-cluster log2FC has the same sign in every contributing cluster, and the gene is expressed in the higher
 #   group: mean logCPM >= 3.5 over the higher side's pseudobulks and detected (>= 1 count) in >= 10% of that side's
 #   cells (7.4k part 1 pb_detected.csv.gz); higher side = the groups with positive contrast weights for up calls,
-#   negative for down; for the interaction the gene must pass in any of its four groups.
+#   negative for down; for the interaction the gene must pass in any of its four groups. edgeR's average logCPM is not
+#   used for this rule (it penalises on / off genes such as ARX).
 #   Columns logCPM_up_side / pct_up_side / logCPM_down_side / pct_down_side / expressed give the numbers.
 #   alpha_vs_beta_ctr, alpha_vs_beta_KO   alpha-leaning - beta-leaning within genotype
 #   EC_vs_beta_ctr, EC_vs_beta_KO         EC-committed - beta-leaning within genotype

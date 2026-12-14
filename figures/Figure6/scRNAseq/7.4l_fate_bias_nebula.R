@@ -1,7 +1,6 @@
 # Step 7.4l (part 2): genes whose expression tracks alpha / beta fate bias in the D15 progenitors, single-cell level
-# (user, 2026-12-03: "can i do this at single cell level?"; "yes, write the NEBULA script"; cells: ENP2 + ENP_FEV_high,
-# P(alpha) + P(beta) >= 0.05, "0.05 (as 7.4k)"). Inputs from 7.4l part 1 (fate_bias_nebula/counts.mtx.gz, genes.txt,
-# cells.csv).
+# (cells: ENP2 + ENP_FEV_high, P(alpha) + P(beta) >= 0.05, as 7.4k). Inputs from 7.4l part 1
+# (fate_bias_nebula/counts.mtx.gz, genes.txt, cells.csv).
 # (A) NEBULA negative-binomial mixed models (NBGMM, LN method) on SoupX counts, offset = cell library size, random
 #     intercept per sample (replicate):
 #       ctr / KO (one fit per genotype)   counts ~ bias + pseudotime + cluster

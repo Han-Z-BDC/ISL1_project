@@ -9,11 +9,11 @@
 #SBATCH --time=02:00:00
 #SBATCH --output=/scratch/alpine/hzhu10@xsede.org/ISL1_scRNAseq/logs/install_nebula.%j.out
 
-# One-off (2026-12-03): the nebula R package (CRAN; negative-binomial mixed models for single-cell counts) for step 7.4l,
-# installed into its own R library ${NEBULA_LIB} (config.sh) with the single.cell R (user, 2026-12-03: "Separate library
-# (A)"; the single.cell library is not modified). Dependencies already in single.cell are used from there; the missing
-# ones go to ${NEBULA_LIB}. RcppParallel and nloptr need cmake: the crested env's cmake (4.x) is linked into a temporary
-# bin folder for the build only; CMAKE_POLICY_VERSION_MINIMUM=3.5 lets cmake 4 build their bundled sources.
+# The nebula R package (CRAN, version 1.5.9 used; negative-binomial mixed models for single-cell counts) for step 7.4l,
+# installed into its own R library ${NEBULA_LIB} (config.sh) with the single.cell R; the single.cell library is not
+# modified. Dependencies already in single.cell are used from there; the missing ones go to ${NEBULA_LIB}. RcppParallel
+# and nloptr need cmake: the crested env's cmake (4.x) is linked into a temporary bin folder for the build only;
+# CMAKE_POLICY_VERSION_MINIMUM=3.5 lets cmake 4 build their bundled sources.
 # Run from scRNAseq/: sbatch ../figures/Figure6/scRNAseq/7.4l_install_nebula.sb
 
 set -euo pipefail

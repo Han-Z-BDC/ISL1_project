@@ -1,6 +1,5 @@
 # Figures: D15 + D22 Slingshot trajectory (step 7.4a on the scVI latent, alpha_beta_EC subset) on the scVI UMAP, as the
-# D15 figures 1 and 2 of fig_d15_trajectory.R (user, 2026-12-01: "I need a slingshot trajectory UMAP and a lineage tree
-# plot like what we did for D15"; nothing rerun).
+# D15 figures 1 and 2 of fig_d15_trajectory.R.
 # Style as fig_d15_trajectory.R / fig_d15_d22_umap.R: fixed square UMAP panels (PANEL_CM, equal scales; limits cover the
 # cells and the curves, so the square is slightly larger than in fig_d15_d22_umap.R), label colours
 # from study_config/annotation/label_colours.tsv in lineage order, control | KO with the other genotype grey.
@@ -10,29 +9,26 @@
 #   slingshot_umap.pdf       lineage curves (arrows) on the scVI UMAP, cells by label, control | KO
 #   slingshot_umap_all.pdf   the same, all cells on one panel
 #   lineage_tree.pdf         labels at their UMAP medians (size = cells), edges along the Slingshot paths, arrows
-#   cellrank_fates_umap.pdf  CellRank fate probability per end state (rows) on the scVI UMAP, control | KO (user,
-#                            2026-12-01: "make the cellrank fate UMAP plots like D15"): pseudotime kernel, run on all
-#                            cells (7.4d, the one fate set used); nodes + arrows = the Slingshot path to that end state per
+#   cellrank_fates_umap.pdf  CellRank fate probability per end state (rows) on the scVI UMAP, control | KO: pseudotime
+#                            kernel, run on all cells (7.4d); nodes + arrows = the Slingshot path to that end state per
 #                            genotype (median position, area = that genotype's cells; dashed circle = < 20 cells), as D15
 #   alpha_bias_umap.pdf, alpha_bias_hist.pdf   P(alpha) / (P(alpha) + P(beta)) of every D15 label (7.3i D15_D22, the
-#                            same all-cells pseudotime-kernel fates), as the D15 figure 7
-#                            (user, 2026-12-01); x = P(alpha) + P(beta) < 0.05; histogram: dashed line at the 0.5
-#                            alpha / beta-leaning cut-off; only cells with P(alpha) + P(beta) >= 0.05, EC-committed
-#                            cells counted in the strips
-#   progenitor_groups_umap.pdf  the grouping of the D15 cells on the UMAP, control | KO (user, 2026-12-01: "also plot the
-#                            grouping"): alpha-leaning (bias > 0.5), beta-leaning (bias < 0.5), EC-committed (P(alpha) +
-#                            P(beta) < 0.05); colours SC_alpha / SC_beta label colours, EC-committed dark grey
+#                            same all-cells pseudotime-kernel fates), as the D15 figure 7; x = P(alpha) + P(beta) < 0.05;
+#                            histogram: dashed line at the 0.5 alpha / beta-leaning cut-off; only cells with
+#                            P(alpha) + P(beta) >= 0.05, EC-committed cells counted in the strips
+#   progenitor_groups_umap.pdf  the grouping of the D15 cells on the UMAP, control | KO: alpha-leaning (bias > 0.5),
+#                            beta-leaning (bias < 0.5), EC-committed (P(alpha) + P(beta) < 0.05); colours SC_alpha /
+#                            SC_beta label colours, EC-committed dark grey
 #   progenitor_groups_bars.pdf  % alpha-leaning / beta-leaning / EC-committed per D15 cluster, one stacked bar per
-#                            replicate (control rep1, rep2 | KO rep1, rep2), cells per bar on top (user, 2026-12-01:
-#                            "stacked bar plots per cluster with replicate values"); progenitor_groups_bars.tsv
-#   progenitor_groups_bars_pseudotime.pdf  the same per pseudotime bin (user, 2026-12-01): the weight-averaged Slingshot
-#                            pseudotime (0-1, as the CellRank kernel and 7.3i), bins 0-0.4, 0.4-0.5, 0.5-0.6, 0.6-0.7,
-#                            0.7-1 (0.1 wide, sparse ends merged); progenitor_groups_bars_pseudotime.tsv
+#                            replicate (control rep1, rep2 | KO rep1, rep2), cells per bar on top; progenitor_groups_bars.tsv
+#   progenitor_groups_bars_pseudotime.pdf  the same per pseudotime bin: the weight-averaged Slingshot pseudotime (0-1, as
+#                            the CellRank kernel and 7.3i), bins 0-0.4, 0.4-0.5, 0.5-0.6, 0.6-0.7, 0.7-1 (0.1 wide, sparse
+#                            ends merged); progenitor_groups_bars_pseudotime.tsv
 #   progenitor_groups_trunk.pdf  % alpha-leaning / beta-leaning / EC-committed along the shared trunk ENP1 -> ENP2 ->
 #                            ENP_FEV_high -> pre_EC (facets), control vs KO: replicate values as points, lines through
 #                            the genotype means; control trend (7.4j logistic regression, OR per step and p) in each
 #                            facet; * KO vs control FDR (7.4j replicate-level quasi-binomial): * < 0.05, ** < 0.01,
-#                            . < 0.1 (user, 2026-12-01: "build panel D")
+#                            . < 0.1
 #   progenitor_groups_pseudotime.pdf  the same over the pseudotime bins 0-0.4, 0.4-0.5, 0.5-0.6, 0.6-0.7 (0.7-1 mixes the
 #                            alpha and beta branches and is left out, as in the 7.4j trend test)
 #   png/ UMAP cores (plotting square only, curves / arrows kept, PANEL_CM at PNG_DPI): slingshot_umap_{ctr,KO,all},
@@ -92,7 +88,7 @@ paths <- setNames(lapply(strsplit(ln$clusters, " -> "), function(p) sub("^D15 ",
 lend <- sapply(paths, function(p) p[length(p)]); stopifnot(all(lend %in% names(END_NAME)))
 cv <- fread(file.path(INT, "trajectory", "slingshot_scvi_curves_2d.csv"))
 stopifnot(nrow(cv) > 0, setequal(unique(cv$lineage), names(paths)))
-# square limits over the cells AND the curves (the beta curve extends past the cells; user's figures keep every curve)
+# square limits over the cells AND the curves (the beta curve extends past the cells; every curve is kept)
 X <- c(x$UMAP1, cv$UMAP1); Y <- c(x$UMAP2, cv$UMAP2)
 half <- max(diff(range(X)), diff(range(Y))) / 2 * 1.08
 cx <- mean(range(X)); cy <- mean(range(Y))
@@ -213,19 +209,17 @@ for (e in ENDS) for (gt in names(GENO)) core_png(list(
   FATE_SCALE), file.path(PNG, sprintf("cellrank_fate_%s_%s.png", END_NAME[[e]], gt)))
 # 4. alpha vs beta bias of the D15 progenitors (7.3i, D15_D22), as fig_d15_trajectory.R figure 7
 AB <- Sys.getenv("AB_FILE", file.path(dirname(INT), "D15", "trajectory", "alpha_bias", "D15_D22", "alpha_bias_cells_pseudotime.csv"))
-# bias colours = the SC_beta (0) and SC_alpha (1) label colours (user, 2026-12-01: "ratio = 0 with the SC_beta colour
-# and ratio = 1 with the SC_alpha colour"), 0.5 = a grey a bit darker than the background cells (user, 2026-12-01)
+# bias colours = the SC_beta (0) and SC_alpha (1) label colours, 0.5 = a grey a bit darker than the background cells
 BIAS_MID <- "#a0a0a0"
 BIAS_SCALE <- scale_colour_gradientn(colours = c(pal[["SC_beta"]], BIAS_MID, pal[["SC_alpha"]]), values = c(0, 0.5, 1), limits = c(0, 1),
                                      name = "alpha bias\n0 = beta\n1 = alpha")
-GCOL <- c(ctr = "#1b7837", KO = "#762a83")   # PRGn ends: control green, KO purple (panel D + bias histogram; user, 2026-12-02)
+GCOL <- c(ctr = "#1b7837", KO = "#762a83")   # PRGn ends: control green, KO purple (panel D + bias histogram)
 ab <- fread(AB); setnames(ab, 1, "barcode")
 ab <- merge(x[, .(barcode, panel, UMAP1, UMAP2)], ab[, .(barcode, lab, genotype, bias, S, pseudotime)], by = "barcode")
 stopifnot(nrow(ab) == nrow(fread(AB)))
 ab[, lab := factor(lab, levels = intersect(ORDER, unique(lab)))]
 setorder(ab, -S)
-# x (EC-committed) drawn under the coloured D15 cells, above the grey background (user, 2026-12-01: "x too dark",
-# chose "Option 2, under" over a lighter x on top)
+# x (EC-committed) drawn under the coloured D15 cells, above the grey background
 bias_layers <- function(d) list(
   geom_point(data = d[S < 0.05], aes(UMAP1, UMAP2), colour = "black", shape = 4, size = 0.6, stroke = 0.3),
   geom_point(data = d[S >= 0.05], aes(UMAP1, UMAP2, colour = bias), size = POINT_SIZE, stroke = 0))
@@ -240,9 +234,9 @@ for (gt in names(GENO)) core_png(list(
   bias_layers(ab[genotype == gt]),
   BIAS_SCALE), file.path(PNG, sprintf("alpha_bias_umap_%s.png", gt)))
 # histogram: only the cells grouped as alpha- / beta-leaning (P(alpha) + P(beta) >= 0.05); EC-committed cells (< 0.05)
-# counted in the strip (user, 2026-12-01: "drop EC-leaning"; group named EC-committed by the user)
-# 4b. the grouping on the UMAP (DECISIONS.md, progenitor grouping); grey background = TREE_BG, as the lineage tree
-# (user, 2026-12-02: "the grey cells are too light", "match this background")
+# counted in the strip
+# 4b. the grouping on the UMAP (alpha-leaning bias > 0.5, beta-leaning < 0.5, EC-committed P(alpha) + P(beta) < 0.05);
+# grey background = TREE_BG, as the lineage tree
 GRP <- c("alpha-leaning", "beta-leaning", "EC-committed")
 GCOL3 <- c(`alpha-leaning` = pal[["SC_alpha"]], `beta-leaning` = pal[["SC_beta"]], `EC-committed` = "#3d3d3d")
 ab[, grp := factor(fifelse(S < 0.05, "EC-committed", fifelse(bias > 0.5, "alpha-leaning", "beta-leaning")), levels = GRP)]
@@ -305,7 +299,7 @@ panel_d <- function(cells, unit_col, units, trend_axis, gen_type, title, xlab, f
   setnames(tt, unit_col, "u")
   tt <- CJ(u = units, genotype = c("ctr", "KO"), rep = c("rep1", "rep2"), grp = GRP)[tt, N := i.N, on = .(u, genotype, rep, grp)]
   tt[is.na(N), N := 0L][, pct := 100 * N / sum(N), by = .(u, genotype, rep)]
-  # fourth panel (user, 2026-12-02: "Yes, add it"): alpha-leaning among the alpha- + beta-leaning cells (EC-committed
+  # fourth panel: alpha-leaning among the alpha- + beta-leaning cells (EC-committed
   # left out), the share the bias histogram shows
   sh <- tt[grp != "EC-committed", .(pct = 100 * sum(N[grp == "alpha-leaning"]) / sum(N), N = sum(N)), by = .(u, genotype, rep)][N > 0]
   tt <- rbind(tt, sh[, .(u, genotype, rep, grp = SHARE, N, pct)])
@@ -366,7 +360,7 @@ p <- ggplot(tc, aes(bar, pct, fill = grp)) + geom_col(width = 0.8, colour = "whi
         strip.text = element_text(face = "bold", size = 6.5), panel.spacing = unit(0.15, "cm"),
         plot.title = element_text(face = "bold"), legend.position = "top", legend.key.size = unit(0.3, "cm"))
 ggsave(file.path(PLOT, "progenitor_groups_bars_pseudotime.pdf"), p, width = 5.2, height = 3, useDingbats = FALSE)
-# panel D over the pseudotime bins 0-0.7 (user, 2026-12-01: "make the same plot for pseudotime bins")
+# panel D over the pseudotime bins 0-0.7
 panel_d(abt[, .(tbin = as.character(tbin), genotype, rep, grp)], "tbin", BL2[1:4], "pseudotime bins 0-0.7", "pseudotime bin",
         "D15 progenitor groups along pseudotime", "pseudotime bin (weight-averaged Slingshot, 0-1)",
         "progenitor_groups_pseudotime.pdf")
@@ -381,7 +375,7 @@ print(md)
 p <- ggplot(ab[S >= 0.05], aes(bias, fill = genotype, colour = genotype)) +
   geom_histogram(aes(y = after_stat(density)), binwidth = 0.025, boundary = 0, alpha = 0.35, position = "identity",
                  linewidth = 0.25) +
-  # grouping cut-off (user, 2026-12-01: alpha-leaning bias > 0.5, beta-leaning < 0.5, EC-committed P(alpha) + P(beta) < 0.05)
+  # grouping cut-off: alpha-leaning bias > 0.5, beta-leaning < 0.5, EC-committed P(alpha) + P(beta) < 0.05
   geom_vline(xintercept = 0.5, linetype = "22", linewidth = 0.35, colour = "grey20") +
   geom_text(data = CJ(labf = factor(levels(ab$labf), levels(ab$labf)), side = 1:2)[
               , `:=`(x = c(0.48, 0.52)[side], txt = c("beta-leaning", "alpha-leaning")[side], hj = c(1, 0)[side])],

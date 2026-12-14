@@ -2,8 +2,7 @@
 
 D15 endocrine and D22 alpha, beta and EC lineage cells integrated: lineages from D15 progenitors to D22 alpha, beta
 and EC cells, the alpha / beta bias of the progenitors in control and ISL1 KO, and the regulators of the alpha and beta
-programs. Built on the per-day objects and labels of `scRNAseq/` and the D15 endocrine subclusters (7.1d). Methods and
-results: `scRNAseq/DECISIONS.md`, section "Figure 6".
+programs. Built on the per-day objects and labels of `scRNAseq/` and the D15 endocrine subclusters (7.1d).
 
 ## Contents
 
