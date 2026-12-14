@@ -7,8 +7,8 @@
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=2G
 #SBATCH --output=/pl/active/ZhuLab_BDC/GitHub/ISL1_project/figures/Figure5/integration/logs/%x.%j.out
-# Step 12: ABC enhancer -> gene links (bedpe) of the TFs in the TF summary (user, 2026-11-25: "subset the bedpe only
-# containing enhancers linking to those genes"; groups ENP2, ENP3, early_SC_alpha = the ABC groups of CUT&RUN step 13).
+# Step 12: ABC enhancer -> gene links (bedpe) of the 15 candidate TFs in the TF summary, for the genome-browser panels
+# (groups ENP2, ENP3, early_SC_alpha = the ABC groups of CUT&RUN step 13).
 # Input: diff_multiome ABC <group>/Predictions/EnhancerPredictionsFull_threshold0.02_self_promoter.bedpe.gz
 #   (enhancer chr/start/end, TSS chr/pos/pos, GENE|enhancer, ABC score, ., .).
 # Kept: links whose gene (name before "|") is one of the 15 TFs; the gene's own promoter (element containing its TSS)

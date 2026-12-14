@@ -8,8 +8,8 @@
 #SBATCH --mem=7G
 #SBATCH --output=/scratch/alpine/hzhu10@xsede.org/ISL1_cutnrun_timecourse/logs/peak_annotation.%j.out
 
-# Figure 5, step 14: genomic class of each day's macs3_ge2 consensus peaks (and of the 50,000 random genome windows) for the
-# stacked bar plot (user, 2026-11-28): the step 10c HOMER annotation (no repeats, as it ran with GENES_GTF) plus
+# Figure 5, step 14: genomic class of each day's macs3_ge2 consensus peaks (and of the 50,000 random genome windows)
+# for the stacked bar plot: the step 10c HOMER annotation (no repeats, as it ran with GENES_GTF) plus
 # RepeatMasker (RMSK) at the window centre (the strongest summit), one class per peak in HOMER's priority order
 # promoter-TSS > TTS > exon > repeat > intron > intergenic (5'/3' UTR and non-coding counted as exon).
 # scripts/peak_annotation.R does the classes and the plot. Output: peak_annotation/

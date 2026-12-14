@@ -1,8 +1,7 @@
 """Step 7.3l (prep): replicate pseudobulk counts for the D15 KO vs control tests (after 7.3a; tests in
 7.3l_pseudobulk_edger.R).
 
-Decisions (user, 2026-11-21): one simple, comprehensive KO vs control test on all genes, replicate-aware (pseudobulk,
-edgeR), in three comparisons:
+KO vs control on all genes, replicate-aware (pseudobulk, edgeR), in three comparisons:
   1 curve       per lineage (beta = Slingshot lineage ending in pre_beta2, alpha = pre_alpha, EC = pre_EC; 7.3a PCs
                 1-30; a cell is on a lineage at curve weight >= W_MIN): NWIN windows of equal cell numbers (pseudotime
                 quantiles of the cells on it); one sample = one replicate in one window
@@ -13,13 +12,13 @@ edgeR), in three comparisons:
                 KO pre_alpha_KO vs control pre_alpha, KO ENP_PHOX2A+ vs control ENP_PHOX2A+ (control has its own
                 ENP_PHOX2A+ cells, so that is the nearest state)
 Counts = SoupX counts (summed per sample); genes detected (count > 0) in >= 10 of the cells; labels = the r0.6
-subcluster names (subclusters.csv, D15_endocrine_r0.6.tsv). Samples with < MIN_REP_CELLS cells are written with their
-cell number and dropped in the tests.
+subcluster names (subclusters.csv, D15_endocrine_r0.6.tsv). Every sample is written with its cell number; samples with
+< 10 cells (MIN_REP_CELLS) are dropped in the tests.
 Writes ${OUT_DIR}/day_analysis/D15/trajectory/pseudobulk/ (reruns overwrite):
   pb_counts.csv.gz   gene x sample summed counts
   pb_samples.csv     sample, comparison, set (lineage or state pair), group, window, genotype, replicate, cells,
                      pt_from, pt_to
-Run: sbatch ../figures/Figure5/scRNAseq/7.3l_pseudobulk.sb   (CELLRANK_ENV python; the .sb runs prep, tests, re-clustering)
+Run: sbatch ../figures/Figure5/scRNAseq/7.3l_pseudobulk.sb   (CELLRANK_ENV python; the .sb runs prep and tests)
 """
 import os
 from pathlib import Path

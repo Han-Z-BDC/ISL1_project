@@ -9,11 +9,11 @@
 #SBATCH --time=02:00:00
 #SBATCH --output=/scratch/alpine/hzhu10@xsede.org/ISL1_cutnrun_timecourse/logs/homer_prep.%j.out
 
-# Figure 5, step 10a (after CUTnRUN step 05): HOMER inputs. (1) Per day, the macs3_ge2 consensus peaks as 200 bp windows centred on
-# the strongest summit (target), and the other two days' windows minus those overlapping a target-day
-# region (other-days background); scripts/homer_inputs.py. (2) A soft-masked hg38 FASTA for HOMER
-# (-mask uses lower case): chr1-22/X/Y of GENOME_FA with the RepeatMasker intervals (RMSK) in lower
-# case; built once, reused while present.
+# Figure 5, step 10a (after CUTnRUN step 05): HOMER inputs. (1) Per day, the macs3_ge2 consensus peaks as 200 bp
+# windows centred on the strongest summit (target), and the other two days' windows minus those overlapping a
+# target-day region (other-days background); scripts/homer_inputs.py. (2) A soft-masked hg38 FASTA for HOMER (-mask
+# uses lower case): chr1-22/X/Y of GENOME_FA with the RepeatMasker intervals (RMSK) in lower case; built once, reused
+# while present.
 # Output: homer/inputs/<day>.{target,other_days}.bed, homer/inputs/qc.tsv, ${HOMER_FA}
 #   sbatch scripts/10a_homer_prepare.sb   (from figures/Figure5/CUTnRUN/)
 

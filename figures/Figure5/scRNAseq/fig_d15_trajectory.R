@@ -1,5 +1,5 @@
 # Figures: D15 endocrine trajectory, Slingshot (map, where KO stops) and CellRank (fates, end states, alpha / beta bias),
-# plus gene dynamics along the lineages (user, 2026-11-23: figures 1-8 from the existing outputs; nothing rerun).
+# plus gene dynamics along the lineages; figures 1-8 from the 7.3a / 7.3d / 7.3i outputs.
 # Style as fig_umap_labels.R: fixed square UMAP panels (PANEL_CM, equal scales), label colours from
 # study_config/annotation/label_colours.tsv in lineage order (ENDO_ORDER), control | KO with the other genotype grey.
 # Inputs (copied from Alpine, git-ignored):
@@ -28,12 +28,12 @@
 #                                 as 7.3h: curve weight >= 0.5, 10 equal-width bins, curve-weighted mean log1p, 3-bin
 #                                 moving average, no line where a genotype has < 15 cells in the bin
 # Usage (from scRNAseq/): Rscript ../figures/Figure5/scRNAseq/fig_d15_trajectory.R [GENES for figure 8, comma list]
-#   (GENE_DYN_FILE=<name>.pdf writes figure 8 under another name, e.g. GENE_DYN_FILE=gene_dynamics_LMO.pdf ... LMO4,LMO2)
+#   (GENE_DYN_FILE=<name>.pdf writes figure 8 under another name)
 suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(grid) })
 PLOT <- Sys.getenv("PLOT_DIR", "plot/D15/trajectory"); dir.create(PLOT, showWarnings = FALSE, recursive = TRUE)
 TR <- "reports/trajectory/D15"
 PANEL_CM <- 6; POINT_SIZE <- 1.1; GREY <- "#e3e3e3"; SEED <- 1234
-# POINT_SIZE 1.1 (was 0.6; user, 2026-11-23: dots larger, 5,994 cells looked too sparse; as fig_umap_labels.R D15_endocrine)
+# POINT_SIZE 1.1 as fig_umap_labels.R D15_endocrine
 GENO <- c(ctr = "Control", KO = "ISL1 KO")
 GCOL <- c(ctr = "#2166ac", KO = "#d6604d")
 ENDO_ORDER <- c("ENP1", "ENP2", "ENP_FEV_high", "ENP_PHOX2A+", "pre_EC", "pre_beta1", "pre_beta2", "pre_alpha",
@@ -85,7 +85,7 @@ save_fixed <- function(p, f) {   # every panel PANEL_CM x PANEL_CM (as fig_umap_
   pdf(f, width = w, height = h, useDingbats = FALSE); grid.draw(g); invisible(dev.off())
   cat(sprintf("%s: page %.2f x %.2f in, %d panel(s)\n", f, w, h, nrow(pp)))
 }
-# UMAP cores (user, 2026-11-23: "png of the UMAP core without any labels"): one PNG per panel, the plotting square only
+# UMAP cores: one PNG per panel, the plotting square only
 # (no axes, title, legend, strip or text labels; curves / tree arrows kept), PANEL_CM x PANEL_CM at PNG_DPI, white
 # background, same limits and point size as the PDF panels, in plot/D15/trajectory/png/
 PNG_DPI <- 600
@@ -124,7 +124,7 @@ for (gt in names(GENO)) core_png(list(
   geom_path(data = cv, aes(UMAP1, UMAP2, group = lineage), colour = "black", linewidth = 0.55,
             arrow = arrow(length = unit(0.12, "cm"), type = "closed")),
   scale_colour_manual(values = pal)), file.path(PNG, sprintf("slingshot_umap_%s.png", gt)))
-# 1b. same, all cells together (user, 2026-11-23: "full UMAP, not split by genotype", plus PNG core)
+# 1b. same, all cells together (not split by genotype), plus PNG core
 p <- ggplot(x, aes(UMAP1, UMAP2)) +
   geom_point(aes(colour = label), size = POINT_SIZE, stroke = 0) +
   geom_path(data = cv, aes(group = lineage), colour = "black", linewidth = 0.55,
@@ -146,8 +146,7 @@ ed <- unique(rbindlist(lapply(paths, function(p) data.table(from = head(p, -1), 
 ed <- merge(merge(ed, cen[, .(from = label, x0 = UMAP1, y0 = UMAP2)], by = "from"),
             cen[, .(to = label, x1 = UMAP1, y1 = UMAP2)], by = "to")
 ed[, `:=`(x1s = x0 + 0.82 * (x1 - x0), y1s = y0 + 0.82 * (y1 - y0))]
-# background cells #d0d0d0 and nodes with a white outline (user, 2026-11-23: background "more obvious"; chose the
-# darker grey + outlined nodes of four previewed options)
+# background cells #d0d0d0 and nodes with a white outline
 TREE_BG <- "#d0d0d0"
 node <- function() geom_point(data = cen, aes(UMAP1, UMAP2, fill = label, size = n), shape = 21, colour = "white",
                               stroke = 0.8)
@@ -202,8 +201,7 @@ p <- ggplot(dd, aes(pt, fill = genotype, colour = genotype)) +
 ggsave(file.path(PLOT, "ko_stop_density.pdf"), p, width = 7.8, height = 5.2, useDingbats = FALSE)
 cat("wrote", file.path(PLOT, "ko_stop_density.pdf"), "\n")
 
-# 3b. cell types along each lineage (user, 2026-11-23: "distribution of cell types along the pseudotime for ctrl and
-# KO"; option 1 of three previewed): same cells as 3 (curve weight >= 0.5, so the shared ENP trunk is in every
+# 3b. cell types along each lineage, control and KO: same cells as 3 (curve weight >= 0.5, so the shared ENP trunk is in every
 # lineage), Slingshot pseudotime in 20 equal-width bins per lineage, bars = cells per bin stacked by subcluster,
 # control (top) and KO (bottom)
 NB <- 20
@@ -215,7 +213,7 @@ dl[, `:=`(lo = min(pt), w = (max(pt) - min(pt)) / NB), by = lineage]
 dl[, bin := pmin(NB, floor((pt - lo) / w) + 1)][, mid := lo + (bin - 0.5) * w]
 cb <- dl[, .N, by = .(lineage, genotype, bin, mid, w, label)]
 cb[, lin := factor(lname[lineage], lname[names(paths)])][, geno := factor(GENO[genotype], GENO)]
-# stop lines (user, 2026-11-23): where the KO cells stop on the beta, alpha and delta lineages and where the control
+# stop lines: where the KO cells stop on the beta, alpha and delta lineages and where the control
 # cells stop on the EC and KO_only lineages = 95th percentile of that genotype's pseudotime (as the dashed line in 3),
 # drawn across both rows, coloured by genotype
 STOP_BY <- c(beta = "KO", alpha = "KO", delta = "KO", EC = "ctr", KO_only = "ctr")
@@ -246,12 +244,11 @@ fl[, fate := factor(sprintf("%s (%s)", END_NAME[as.character(fate)], fate), leve
 fl[, gpanel := factor(GENO[genotype], levels = GENO)]
 fbg <- fl[, .(UMAP1, UMAP2, gpanel = factor(GENO[setdiff(names(GENO), genotype)], levels = GENO)), by = .(genotype, fate)]
 setorder(fl, p)
-# lineage nodes on the fate panels (user, 2026-11-24): only the Slingshot path ending at that panel's end state, per
-# genotype: node = that genotype's subcluster at its median UMAP position, area = that genotype's cells (one scale for
-# all panels), label colour with a white outline, dark arrows with a white outline (user, 2026-11-24: bigger and
-# clearer when small: nodes max size 10, dashed circles 1 mm line); a subcluster with < MIN_NODE cells of
-# that genotype (KO: pre_alpha, pre_beta2, pre_delta = 0; control: KO_only = 11) = dashed empty circle at the other
-# genotype's position, with a dashed arrow into it
+# lineage nodes on the fate panels: only the Slingshot path ending at that panel's end state, per genotype:
+# node = that genotype's subcluster at its median UMAP position, area = that genotype's cells (one scale for all
+# panels; max size 10), label colour with a white outline, dark arrows with a white outline; a subcluster with
+# < MIN_NODE cells of that genotype = dashed empty circle (1 mm line) at the other genotype's position, with a dashed
+# arrow into it
 MIN_NODE <- 20
 gc <- x[, .(UMAP1 = median(UMAP1), UMAP2 = median(UMAP2), n = .N), by = .(label, genotype)]
 NODE_MAX <- gc[, max(n)]
@@ -280,7 +277,7 @@ edges <- nodes[, {
     dashed = !present[i + 1], keep = s1 > s0)
 }, by = .(fate, genotype, gpanel)][keep == TRUE]   # nodes that touch get no arrow
 node_layers <- function(nd, ed) list(
-  # arrows with a white outline (user, 2026-11-24): a wider white copy underneath, then the dark arrow
+  # arrows with a white outline: a wider white copy underneath, then the dark arrow
   geom_segment(data = ed, aes(x0, y0, xend = x1, yend = y1), linewidth = 2.1, colour = "white", lineend = "round",
                arrow = arrow(length = unit(0.26, "cm"), type = "closed")),
   geom_segment(data = ed[dashed == FALSE], aes(x0, y0, xend = x1, yend = y1), linewidth = 0.9, colour = "grey15",
@@ -428,7 +425,7 @@ p <- ggplot(cur, aes(mid, smooth, colour = lineage, linetype = genotype)) +
   theme_classic(base_size = 7) + theme(strip.background = element_blank(), strip.text.y.left = element_text(angle = 0, face = "bold"),
                                        strip.text.x = element_text(face = "bold"), strip.placement = "outside",
                                        plot.title = element_text(face = "bold"), legend.position = "top")
-# GENE_DYN_FILE: another file name for another gene set (user, 2026-12-01: LMO4 / LMO2 -> gene_dynamics_LMO.pdf)
+# GENE_DYN_FILE: another file name for another gene set
 GD <- Sys.getenv("GENE_DYN_FILE", "gene_dynamics.pdf")
 ggsave(file.path(PLOT, GD), p, width = 6.2, height = 0.95 * length(GENES) + 1.1, useDingbats = FALSE, limitsize = FALSE)
 cat("wrote", file.path(PLOT, GD), "\n")

@@ -1,5 +1,5 @@
-# Figure: D15 trajectory gene patterns, the final 3,118 KO vs control trajectory genes in k = 10 clusters (7.3h on the
-# 7.3l pseudobulk + 7.3m tradeSeq set; user, 2026-11-24: "drop the sparse start bins and build the figure").
+# Figure: D15 trajectory gene patterns, the KO vs control trajectory genes in k = 10 clusters (7.3h on the 7.3l
+# pseudobulk + 7.3m tradeSeq set).
 # Nothing is recomputed: curves and clusters are read from the 7.3h outputs.
 # Inputs (reports/trajectory/D15 -> ${OUT_DIR}/day_analysis/D15/trajectory):
 #   pseudobulk/gene_patterns/gene_pattern_curves.csv   per gene x lineage x genotype x bin: cells, smoothed (curve-
@@ -7,19 +7,18 @@
 #   pseudobulk/gene_patterns/gene_patterns_k10.csv     cluster per gene
 #   study_config/annotation/TF_names_v_1.01.txt        Lambert 2018 human TFs (TF count per cluster)
 # Columns: 10 equal-width pseudotime bins per lineage (beta, alpha, EC) x genotype. Bins where both genotypes have
-#   < 15 cells (the sparse curve starts: bin 1 on every lineage, bin 2 on EC) are dropped. Remaining bins with < 15
-#   cells of one genotype are grey: "no KO cells" after the KO stop on beta / alpha (bins 8-10), "< 15 cells" for
-#   control EC bin 10. Values = z-score per gene across all kept bins of the six curves (as the clustering input).
+#   < 15 cells (the sparse curve starts) are dropped. Remaining bins with < 15 cells of one genotype are grey: dark
+#   "no KO cells" (after the KO stop on beta / alpha), light "< 15 cells". Values = z-score per gene across all kept
+#   bins of the six curves (as the clustering input).
 # Rows: clusters C1-C10 (7.3h numbering), genes within a cluster ordered by the column of their maximum z (stable).
-# Labelled genes: the user's lineage-gene list (fig_d15_trajectory.R GENES) that are in the set.
+# Labelled genes: the lineage-gene list of fig_d15_trajectory.R (GENES) that are in the set.
 # Outputs in plot/D15/trajectory/ (git-ignored):
 #   gene_patterns_heatmap.pdf   heatmap, cluster strip (genes, TFs), labelled genes at the right; heatmap area
 #                               2.5 x 3.5 in
 #   gene_patterns_curves.pdf    mean z per cluster along beta / alpha / EC (control solid, KO dashed), IQR ribbon;
 #                               panels 0.55 x 0.72 in; red dashed line = KO stop on beta / alpha (KO 95th
 #                               percentile of Slingshot pseudotime, as ko_stop_density.pdf)
-# Other gene sets (user, 2026-11-24: the D15 ISL1 targets re-clustered at k = 10, integration step 12): GP_CLUSTERS = a
-#   csv with gene and cluster (a subset of the 3,118 genes), GP_PREFIX = cluster letter (e.g. T), GP_TAG = file-name
+# Other gene sets (optional): GP_CLUSTERS = a csv with gene and cluster (a subset of the 7.3h genes), GP_PREFIX = cluster letter (e.g. T), GP_TAG = file-name
 #   suffix, GP_TITLE = title; the curves and z-scores are the same 7.3h curves, recomputed for the subset.
 # Usage (from scRNAseq/): Rscript ../figures/Figure5/scRNAseq/fig_d15_gene_patterns.R
 suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(patchwork) })
@@ -31,7 +30,7 @@ LIN <- c("beta", "alpha", "EC")
 LABEL_GENES <- c("ISL1", "PDX1", "FOXO1", "PBX3", "MEIS3", "PAX6", "LMO2", "NKX6-1", "MNX1", "ARX", "ETV1", "PAX4",
                  "MAFB", "NEUROD1", "NEUROD4", "LHX1", "FEV")
 pal <- fread("study_config/annotation/label_colours.tsv"); pal <- setNames(pal$colour, pal$label)
-# lineage colours = the end states on the D15 endocrine UMAP (user, 2026-11-24): pre_beta2, pre_alpha, pre_EC
+# lineage colours = the end states on the D15 endocrine UMAP: pre_beta2, pre_alpha, pre_EC
 LCOL <- c(beta = unname(pal["pre_beta2"]), alpha = unname(pal["pre_alpha"]), EC = unname(pal["pre_EC"]))
 n_fmt <- function(n) trimws(format(as.integer(n), big.mark = ","))
 
@@ -65,8 +64,7 @@ pk[, row := .N - seq_len(.N) + 1]          # C1 at the top
 cv <- merge(cv, pk[, .(gene, row)], by = "gene")
 
 # ---- heatmap
-# small size (user, 2026-11-24: columns narrower, then rows shorter "to put it in a figure"): heatmap area HM_W x HM_H,
-# label column LAB_W (inches)
+# heatmap area HM_W x HM_H, label column LAB_W (inches)
 HM_W <- 2.5; HM_H <- 3.5; LAB_W <- 0.5
 tf <- fread("study_config/annotation/TF_names_v_1.01.txt", header = FALSE)$V1
 cs <- pk[, .(n = .N, tfs = sum(gene %in% tf), top = max(row), bottom = min(row)), by = cluster]
@@ -130,7 +128,7 @@ mc <- cv[!is.na(z), .(mean = mean(z), q1 = quantile(z, 0.25), q3 = quantile(z, 0
          by = .(cluster, lineage, genotype, bin, pseudotime)]
 mc[, `:=`(lineage = factor(lineage, levels = LIN), clab = factor(sprintf("%s%d (%s)", PFX, cluster, n_fmt(cs$n[match(cluster, cs$cluster)])),
                                                                   levels = sprintf("%s%d (%s)", PFX, cs$cluster[order(cs$cluster)], n_fmt(cs$n[order(cs$cluster)]))))]
-# where KO stops (user, 2026-11-24: "as for the pseudotime histogram"): KO 95th percentile of pseudotime on the beta /
+# where KO stops: KO 95th percentile of pseudotime on the beta /
 # alpha lineage (curve weight >= 0.5), the dashed KO line of ko_stop_density.pdf
 TR <- "reports/trajectory/D15"
 sl <- fread(file.path(TR, "slingshot_pc30_cells.csv")); setnames(sl, 1, "barcode")
@@ -162,7 +160,7 @@ pc <- ggplot(mc, aes(pseudotime, mean, colour = lineage, fill = lineage, linetyp
         plot.title.position = "plot", legend.position = "top", panel.spacing.y = unit(0.15, "cm"),
         panel.spacing.x = unit(0.1, "cm"))
 f <- file.path(PLOT, sprintf("gene_patterns_curves%s.pdf", TAG))
-# fixed panel size (user, 2026-11-24: the three lineages together as wide as one lineage was before, ~1.6 in)
+# fixed panel size (the three lineages together ~1.6 in wide)
 CURVE_W <- 0.55; CURVE_H <- 0.72   # inches per panel
 g <- ggplotGrob(pc); pp <- g$layout[grepl("^panel", g$layout$name), ]
 for (i in unique(pp$l)) g$widths[i] <- unit(CURVE_W, "in")

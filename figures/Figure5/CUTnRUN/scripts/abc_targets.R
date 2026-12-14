@@ -1,4 +1,4 @@
-# Step 13: ISL1 target genes from TSS overlap and ABC enhancer-gene links (user, 2026-11-22).
+# Step 13: ISL1 target genes from TSS overlap and ABC enhancer-gene links.
 #
 # ISL1 sites   the macs3_ge2 consensus regions of D15, D18 and D22 (step 05), pooled and merged where they overlap
 #              (bookended regions merged too); each site keeps the days it was called on and the days it is in the
@@ -6,8 +6,8 @@
 # TSS link     the site lies within +/- TSS_WIN bp of any annotated transcript start of a gene (GENES_GTF, the 10x
 #              GRCh38 2020-A / GENCODE v32 annotation the scRNA-seq used, all transcripts, all gene types) -> that gene.
 # ABC link     the site overlaps (>= 1 bp) an ABC element linked to a gene (ABC >= 0.02, own-promoter links included)
-#              in any of the ABC_GROUPS of the diff-multiome ABC run (ENP2, ENP3, early_SC_alpha; PP2 left out by the
-#              user) -> that gene. ABC genes are named through their Ensembl ID with the GTF names (the ABC gene list
+#              in any of the ABC_GROUPS of the diff-multiome ABC run (ENP2, ENP3, early_SC_alpha; PP2 not used)
+#              -> that gene. ABC genes are named through their Ensembl ID with the GTF names (the ABC gene list
 #              uses its own symbols); IDs missing from the GTF keep the ABC symbol.
 # A site can link to several genes; a gene is an ISL1 target when it has >= 1 TSS or ABC link.
 # usage: Rscript abc_targets.R <consensus dir> <genes.gtf> <ABC results dir> <groups, comma-separated> <TSS window bp>

@@ -1,9 +1,8 @@
-# Step 12: candidate TFs among the direct ISL1 targets of C1, C4 and C7 + C8, with ISL1 binding per stage (user,
-# 2026-11-25: "show candidate TFs per cluster, focus on C1, C4 and C8 ... just a summary of TF names"; layout B = names +
-# D15 / D18 / D22 binding dots). TFs chosen by the user from the ranked table (bound at D15 or at >= 2 stages first,
-# then best-lineage FDR of the 7.3l pseudobulk KO test): C1 top 5; C4 PAX6, ETV1, ARX, HHEX, CREB3L2; C7 and C8 shown
-# together: FEV, ASCL2 (C7), LMX1A, MNX1, HEY2 (C8). ISL1 itself left out (user: many of its binding sites come from the
-# ISL1 cDNA).
+# Step 12: candidate TFs among the direct ISL1 targets of C1, C4 and C7 + C8, with ISL1 binding per stage (TF names +
+# D15 / D18 / D22 binding dots). Candidate TFs (PICK) selected from target_TFs.csv ranked by binding (bound at D15 or at
+# >= 2 stages first), then the best-lineage FDR of the 7.3l pseudobulk KO test: C1 SIM1, PDX1, PBX3, FOXO1, TBX3; C4
+# PAX6, ETV1, ARX, HHEX, CREB3L2; C7 and C8 shown together: FEV, ASCL2 (C7), LMX1A, MNX1, HEY2 (C8). ISL1 itself is left
+# out (many of its binding sites come from the ISL1 cDNA).
 # Dots: filled = ISL1 site within +/- 1 kb of the TSS that day; open = site linked only through an ABC enhancer; grey =
 #   no site that day. Header: direct targets (C1-C10 genes bound at any stage), TFs among them (ISL1 not counted),
 #   within-cluster result (within_clusters.tsv: cluster vs the other nine, Fisher two-sided, BH FDR < 0.05).
@@ -72,14 +71,11 @@ fwrite(d[, .(column, cluster, gene, bound_D15, bound_D18, bound_D22, tss_D15, ts
 print(hd)
 cat("wrote", file.path(od, "isl1_target_TF_summary.pdf"), "\n")
 
-# ---- layout D (user, 2026-11-25: "I also want to try D, I need a plot that is narrow but tall"; then "8 pt, 80 wide,
-# 150 tall, upright", no "from D18" labels and no legend; then "horizontal, ISL1 at top and others pointing down"):
-# ISL1 -> cluster -> TF tree drawn top-down; then "try the 45 degree version": TF names below their dots at 45 degrees;
-# C7 and C8 as separate nodes;
-# node colour = within-cluster result (red enriched at any stage, blue depleted, grey n.s.); TF dot filled = TSS site at
+# ---- network: ISL1 -> cluster -> TF tree drawn top-down, TF names below their dots at 45 degrees, C7 and C8 as
+# separate nodes, no legend; node colour = within-cluster result (red enriched at any stage, blue depleted, grey n.s.); TF dot filled = TSS site at
 # any stage, open = enhancer only (explained in the figure legend, not in the plot). Page 194 x 72 pt, TF names Arial
-# regular 8 pt at 45 degrees, node labels Arial bold 5 pt; cairo_pdf with Arial embedded (Arial.ttf / Arial Bold.ttf copied
-# from the Mac to ~/.local/share/fonts on Alpine, found through fontconfig).
+# regular 8 pt at 45 degrees, node labels Arial bold 5 pt; cairo_pdf with Arial embedded (Arial.ttf / Arial Bold.ttf in
+# ~/.local/share/fonts on Alpine, found through fontconfig).
 # Output: <step 12 out dir>/isl1_target_TF_network.pdf
 NODE_COL <- c(enriched = "#b2182b", depleted = "#2166ac", n.s. = "grey60")
 nd <- rbindlist(lapply(names(PICK), function(col) {

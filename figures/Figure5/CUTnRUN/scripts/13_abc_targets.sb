@@ -8,9 +8,10 @@
 #SBATCH --mem=14G
 #SBATCH --output=/scratch/alpine/hzhu10@xsede.org/ISL1_cutnrun_timecourse/logs/abc_targets.%j.out
 
-# Figure 5, step 13 (after CUTnRUN step 05): ISL1 target genes = TSS overlap (+/- 1 kb of any transcript start) or ABC enhancer-gene link (ENP2, ENP3,
-# early_SC_alpha of the diff-multiome ABC run) of the pooled D15 / D18 / D22 macs3_ge2 consensus sites.
-# scripts/abc_targets.R does the analysis. Output: abc_targets/ in OUT_DIR, copied to results/abc_targets/ in this folder.
+# Figure 5, step 13 (after CUTnRUN step 05): ISL1 target genes = TSS overlap (+/- 1 kb of any transcript start) or ABC
+# enhancer-gene link (ENP2, ENP3, early_SC_alpha of the diff-multiome ABC run) of the pooled D15 / D18 / D22
+# macs3_ge2 consensus sites. scripts/abc_targets.R does the analysis. Output: abc_targets/ in OUT_DIR, copied to
+# results/abc_targets/ in this folder.
 #   sbatch scripts/13_abc_targets.sb   (from figures/Figure5/CUTnRUN/)
 
 set -euo pipefail

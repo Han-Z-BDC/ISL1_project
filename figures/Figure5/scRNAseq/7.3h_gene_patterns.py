@@ -57,7 +57,7 @@ def gene_sources():
         tags = [f"pb curve {t}" for t in r.curve.split("; ") if t] + [f"pb past stop {t}" for t in r.after_stop.split("; ") if t]
         tags += [f"pb KO state {t}" for t in r.ko_state.split("; ") if t]
         src[r.gene] = set(tags)
-    # (user, 2026-11-21) also the 7.3m tradeSeq calls (shared-range FDR < 0.05, effect >= 0.5); genes called only by
+    # plus the 7.3m tradeSeq calls (shared-range FDR < 0.05, effect >= 0.5); genes called only by
     # tradeSeq get the tag "tS only"
     t = pd.read_csv(TR / "tradeseq_full" / "tradeseq_condition_wide.csv", keep_default_na=False, low_memory=False)
     t = t[t.tradeseq_lineages != ""]

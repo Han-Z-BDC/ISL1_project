@@ -1,8 +1,6 @@
-# Step 12 (TFs and enrichment of the direct ISL1 targets per trajectory cluster; user, 2026-11-24: "focus on all the
-# direct target genes in each cluster: 1. list all TFs in each gene cluster, write a csv table"; the enrichment part
-# was dropped for publication).
+# Step 12: TFs among the direct ISL1 targets of each trajectory cluster.
 # Direct ISL1 target = a C1-C10 gene bound at any stage (genes.tsv bound_any: a CUT&RUN site at the TSS or ABC-linked,
-#   D15 / D18 / D22); no KO expression criterion (bulk RNA-seq not used in the paper).
+#   D15 / D18 / D22); no KO expression criterion beyond being a trajectory gene.
 # 1. TFs: Lambert 2018 human TFs (scRNAseq study_config/annotation/TF_names_v_1.01.txt, as 7.3h) among the targets.
 #    -> target_TFs.csv: cluster, gene, bound / TSS-bound per stage, first-bound stage, sites; target_TF_counts.csv.
 # Usage: Rscript 12_target_tf_enrich.R <step 12 out dir> <TF list>

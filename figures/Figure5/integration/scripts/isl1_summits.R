@@ -1,7 +1,6 @@
-# Strongest MACS3 summit inside each ISL1 site (user, 2026-12-01: "centre on the strongest summit"), the rule of CUT&RUN
-# steps 06 / 10: max -log10 p (narrowPeak column 8) among the step 04 summits (start + column 10) of the libraries of
-# the days the site was called on; ties go to the leftmost position. Sourced by 12_trajectory_binding.R and
-# 12_element_signal.R.
+# Strongest MACS3 summit inside each ISL1 site (the rule of step 10a): max -log10 p (narrowPeak column 8) among the
+# CUT&RUN step 04 summits (start + column 10) of the libraries of the days the site was called on; ties go to the
+# leftmost position. Sourced by 12_trajectory_binding.R.
 # sites: data.table with chr, start (0-based), end, days ("D15,D18"); macs_dir: CUT&RUN results/macs3
 # returns sites with summit (0-based position) and summit_score (NA and the region midpoint when no summit is inside)
 strongest_summit <- function(sites, macs_dir) {

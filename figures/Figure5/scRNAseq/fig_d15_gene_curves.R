@@ -1,5 +1,5 @@
-# Figure: one gene along the D15 beta, alpha and EC lineages, control vs ISL1 KO (user, 2026-11-24: "single gene, like
-# the average curve plots, coloured as the D15 endocrine UMAP, with lines where the KO cells stop for alpha and beta").
+# Figure: one gene along the D15 beta, alpha and EC lineages, control vs ISL1 KO, coloured as the D15 endocrine UMAP,
+# with lines where the KO cells stop on alpha and beta.
 # Curves as 7.3h / gene_dynamics (fig_d15_trajectory.R figure 8): Slingshot lineage cells with curve weight >= 0.5,
 #   10 equal-width pseudotime bins per lineage, curve-weighted mean log1p per genotype, 3-bin moving average, no point
 #   where a genotype has < 15 cells in the bin. Style as gene_patterns_curves.pdf (fig_d15_gene_patterns.R): colours =

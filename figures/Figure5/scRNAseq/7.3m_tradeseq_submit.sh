@@ -2,7 +2,7 @@
 # Step 7.3m: full D15 tradeSeq (beta / alpha / EC), prep -> fit array (one core per chunk) -> combine, then the 7.3h
 # clustering of the 7.3l pseudobulk and tradeSeq genes (k = 10; needs 7.3l).
 # Run from scRNAseq/:  bash ../figures/Figure5/scRNAseq/7.3m_tradeseq_submit.sh [test]
-#   test: prep + chunk 0 only (to check time and memory before the full array)
+#   test: prep + chunk 0 only
 set -euo pipefail
 S=/pl/active/ZhuLab_BDC/GitHub/ISL1_project/figures/Figure5/scRNAseq
 prep=$(sbatch --parsable "${S}/7.3m_tradeseq_prep.sb")

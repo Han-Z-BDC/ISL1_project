@@ -1,12 +1,12 @@
-# Step 7.3a: Slingshot trajectories of the D15 endocrine cells (after the 7.1d rerun and the r0.6 names).
+# Step 7.3a: Slingshot trajectories of the D15 endocrine cells (after 7.1d).
 #
-# Decisions (user, 2026-11-19): trajectory on D15 first; Slingshot computed in PCA space (not on a UMAP), shown on the
-# 2D and 3D UMAPs. Control and KO share one trajectory (condiments approach).
-#   input   day_analysis/D15/subcluster_endocrine/: SCT_B_pca.csv.gz (SCT B refit on the 5,994 cells, 50 PCs),
+# Slingshot is computed in PCA space (not on a UMAP); the curves are embedded in the 2D and 3D UMAPs for display.
+# Control and KO share one trajectory (condiments approach), so their pseudotimes are comparable.
+#   input   day_analysis/D15/subcluster_endocrine/: SCT_B_pca.csv.gz (SCT B refit on the D15 endocrine cells, 50 PCs),
 #           subclusters.csv (sub_r0p6, UMAP1/2, UMAP3D_1-3); names from study_config/annotation/D15_endocrine_r0.6.tsv
 #   run     PCs 1-30 (the clustering's PCs); clusters = the r0.6 names; start = ENP1;
-#           ends fixed (user, 2026-11-19) to pre_beta2, pre_alpha, pre_delta, pre_EC, ENP_PHOX2A+ (each must end its own
-#           lineage, so pre_delta is not placed after pre_beta2 as in the free-ended tree); KO_only and pre_alpha_KO free
+#           ends fixed to pre_beta2, pre_alpha, pre_delta, pre_EC, ENP_PHOX2A+ (each ends its own lineage);
+#           KO_only and pre_alpha_KO free
 #   tests   condiments (if installed): progressionTest (does KO progress less far along each lineage?) and
 #           differentiationTest (do control and KO split between lineages differently?)
 # Writes ${OUT_DIR}/day_analysis/D15/trajectory/ (reruns overwrite):
@@ -37,8 +37,8 @@ cat(nrow(pca), "cells;", table(geno), "; condiments:", has_cond, "\n")
 
 curves_out <- function(emb, f, lineages) {
   cv <- slingCurves(emb, as.df = FALSE)
-  # embedCurves (slingshot 2.14) returns the curves in lineage order but without names; looping over names(cv)
-  # then wrote an empty file (2026-11-19). Name them from the trajectory's lineages and refuse an empty table.
+  # embedCurves (slingshot 2.14) returns the curves in lineage order but without names: name them from the
+  # trajectory's lineages and refuse an empty table.
   stopifnot(length(cv) == length(lineages))
   if (is.null(names(cv))) names(cv) <- lineages
   d <- do.call(rbind, lapply(names(cv), function(l) {

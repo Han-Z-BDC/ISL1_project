@@ -1,10 +1,10 @@
 """Step 7.3d: CellRank 2 fate probabilities and terminal states of the D15 endocrine cells (after 7.3a).
 
-Decision (user, 2026-11-20): besides the run on all cells, a control-only and a KO-only run. In the shared run the
-graph links KO cells to control neighbours, so KO fates can borrow control paths (e.g. pre_beta1 -> pre_beta2); the
-per-genotype runs use a graph built within the genotype, and their data-driven terminal states show where each
-genotype's flow ends. The Slingshot trajectory stays shared (one pseudotime for both genotypes).
-  cells      all       the 5,994 cells of the D15 endocrine subset (7.1d), labels = the r0.6 subcluster names
+Three runs: all cells, control only and KO only. In the all-cell run the graph links KO cells to control neighbours,
+so KO fates can borrow control paths (e.g. pre_beta1 -> pre_beta2); the per-genotype runs use a graph built within the
+genotype, and their data-driven terminal states show where each genotype's flow ends. The Slingshot pseudotime is
+shared by both genotypes.
+  cells      all       all cells of the D15 endocrine subset (7.1d), labels = the r0.6 subcluster names
              ctr / KO  one genotype
   graph      30 nearest neighbours on the subset's SCT B PCs 1-30 (as 7.1d and Slingshot), built per run
   kernel     0.8 PseudotimeKernel on Slingshot pseudotime (7.3a, PCs 1-30, fixed ends; one value per cell =
@@ -13,7 +13,7 @@ genotype's flow ends. The Slingshot trajectory stays shared (one pseudotime for 
                           when the chosen n would split a complex-conjugate eigenvalue pair, the search is retried with
                           the upper bound lowered by one (12 -> 11 -> ...); the bound used is in the macrostates table
              fixed:       all  the Slingshot ends pre_beta2, pre_alpha, pre_delta, pre_EC, ENP_PHOX2A+, plus KO_only
-                          ctr  pre_beta2, pre_alpha, pre_delta, pre_EC, ENP_PHOX2A+ (KO_only has 11 control cells)
+                          ctr  pre_beta2, pre_alpha, pre_delta, pre_EC, ENP_PHOX2A+ (KO_only: too few control cells)
                           KO   pre_EC, ENP_PHOX2A+, KO_only, pre_alpha_KO (no KO cells in pre_alpha, pre_beta2,
                                pre_delta)
   fates      fate probabilities toward the fixed terminal states for every cell; summary = mean per label x genotype

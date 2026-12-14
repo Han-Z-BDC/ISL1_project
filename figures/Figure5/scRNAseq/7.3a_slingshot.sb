@@ -8,7 +8,7 @@
 #SBATCH --time=02:00:00
 #SBATCH --output=/scratch/alpine/hzhu10@xsede.org/ISL1_scRNAseq/logs/slingshot.%j.out
 
-# Step 7.3a: Slingshot on the D15 endocrine cells -- see the .R header. Needs the 7.1d rerun and the r0.6 names.
+# Step 7.3a: Slingshot on the D15 endocrine cells -- see the .R header. Needs 7.1d (D15 endocrine subclusters).
 # Run from scRNAseq/: sbatch ../figures/Figure5/scRNAseq/7.3a_slingshot.sb
 
 set -euo pipefail

@@ -15,8 +15,8 @@ suppressPackageStartupMessages({
 })
 K <- as.integer(commandArgs(TRUE)[1]); stopifnot(!is.na(K))
 SEED <- 1234; set.seed(SEED)
-# eigenvalue threshold of the Wald test: the default 0.01 left 1,000-2,000 genes per lineage NA in the shared-range
-# test (e.g. FEV); 1e-4 gives every gene a result with the full df (checked 2026-11-21 on FEV's chunk)
+# eigenvalue threshold of the Wald test: 1e-4 gives every gene a result with the full df in the shared-range test
+# (tradeSeq's default 0.01 leaves many genes NA)
 EIG <- 1e-4
 ts <- function(...) cat(format(Sys.time(), "[%Y-%m-%d %H:%M:%S]"), ..., "\n")
 fo <- file.path(Sys.getenv("OUT_DIR"), "day_analysis", "D15", "trajectory", "tradeseq_full")

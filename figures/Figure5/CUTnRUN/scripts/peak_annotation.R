@@ -2,8 +2,8 @@
 # Inputs: <homer annotation dir>/{D15,D18,D22,genome_random}.annotatePeaks.txt (step 10c),
 #   <out dir>/{set}.repeats.tsv (window centre in RepeatMasker; peak, name, family, class).
 # Output in <out dir>: peaks.tsv (set, peak, HOMER annotation, repeat name / family / class, class),
-#   summary.tsv (set, class, n, pct), peak_annotation.pdf (horizontal stacked bars, D15 / D18 / D22: peak counts | % of peaks; the random genome
-#   windows are in summary.tsv only).
+#   summary.tsv (set, class, n, pct), peak_annotation.pdf (horizontal stacked bars, D15 / D18 / D22: peak counts |
+#   % of peaks; the random genome windows are in summary.tsv only).
 #   Rscript peak_annotation.R <homer annotation dir> <out dir>
 suppressPackageStartupMessages({ library(data.table); library(ggplot2) })
 a <- commandArgs(TRUE); A <- a[1]; O <- a[2]

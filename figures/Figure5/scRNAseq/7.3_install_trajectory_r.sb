@@ -8,7 +8,7 @@
 #SBATCH --time=03:00:00
 #SBATCH --output=/scratch/alpine/hzhu10@xsede.org/ISL1_scRNAseq/logs/install_traj.%j.out
 
-# One-off (2026-11-19): add the trajectory R packages for step 7.3 (D15 endocrine trajectory) to the single.cell env:
+# Adds the trajectory R packages for step 7.3 (D15 endocrine trajectory) to the single.cell env:
 # slingshot (curves), condiments (control vs KO along the trajectory), tradeSeq (genes along pseudotime).
 # Bioconductor for the env's R 4.4; update = FALSE so no installed package is changed (adds packages only).
 # Run from scRNAseq/: sbatch ../figures/Figure5/scRNAseq/7.3_install_trajectory_r.sb

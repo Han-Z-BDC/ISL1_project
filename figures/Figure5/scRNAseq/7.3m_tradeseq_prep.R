@@ -1,14 +1,12 @@
 # Step 7.3m (prep): inputs for the full D15 tradeSeq on the beta / alpha / EC lineages, split into gene chunks small
 # enough for one acpu core (3.7 GB) per fit task (after 7.3a).
 #
-# Decisions (user, 2026-11-21): rerun the full tradeSeq (7.3e was cancelled: parallel fitting was the slow part, and it
-# would have stopped at rowData before the tests) as
 #   genes       all genes detected (count > 0) in >= 10 of the cells used (no pre-selection)
 #   lineages    beta (Lineage1 -> pre_beta2), alpha (Lineage2 -> pre_alpha), EC (Lineage3 -> pre_EC) of 7.3a (PCs
-#               1-30); cells with no curve weight on any of the three dropped (as 7.3k)
-#   model       as 7.3e / 7.3k: SoupX counts, offset = log of each cell's total over all genes (all 5,994 cells, before
-#               any subsetting), 6 knots, conditions = genotype
-#   chunks      CHUNK genes per fit task, one core each, fitted serially (timing test: 1.5-4.6 s per gene on one core)
+#               1-30); cells with no curve weight on any of the three dropped
+#   model       SoupX counts, offset = log of each cell's total over all genes (all D15 endocrine cells, before any
+#               subsetting), 6 knots, conditions = genotype
+#   chunks      CHUNK genes per fit task, one core each, fitted serially
 # Writes ${OUT_DIR}/day_analysis/D15/trajectory/tradeseq_full/ (reruns overwrite):
 #   inputs.rds        pseudotime, cell weights, conditions, offset (cells on the three lineages)
 #   ko_range.csv      per lineage: KO cells' 95th percentile of pseudotime on the lineage (curve weight >= 0.5); the

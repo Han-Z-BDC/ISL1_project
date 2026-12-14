@@ -2,8 +2,8 @@
 """Step 10a: HOMER inputs per day, from the macs3_ge2 consensus peaks (step 05).
 
 Target: every macs3_ge2 region of the day, centred on its strongest summit (max -log10 p) among the
-day's three libraries' step 04 MACS3 peaks inside the region (same rule as step 06), summit +/- half
-width (200 bp for half width 100). chr1-22/X/Y; windows touching the blacklist are dropped.
+day's three libraries' step 04 MACS3 peaks inside the region, summit +/- half width (200 bp for half
+width 100). chr1-22/X/Y; windows touching the blacklist are dropped.
 Other-days background: the target windows of the other two days, minus every window that overlaps a
 consensus region of the target day (peaks shared with the target day would cancel out); windows of
 the two days that overlap each other are kept once (the stronger summit; ties by position).

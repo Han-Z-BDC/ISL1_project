@@ -1,8 +1,7 @@
 # Step 7.3l (tests): KO vs control on replicate pseudobulk, all genes, edgeR quasi-likelihood (after
 # 7.3l_pseudobulk_prep.py).
 #
-# Decisions (user, 2026-11-21): one simple, comprehensive, replicate-aware test in three comparisons (see the prep
-# header for the samples). Samples with < MIN_REP_CELLS cells are dropped. Per test: filterByExpr on its samples, TMM,
+# Three comparisons (see the prep header for the samples). Samples with < MIN_REP_CELLS cells are dropped. Per test: filterByExpr on its samples, TMM,
 # ~0 + group, estimateDisp, glmQLFit (robust). A call needs FDR < 0.05 and an effect of |log2FC| >= LFC (0.5)
 # somewhere.
 #   1 curve       per lineage, windows where all four replicates have >= MIN_REP_CELLS cells ("shared" windows;
@@ -12,10 +11,10 @@
 #                   level mean of d_w = 0 (same shape, shifted up / down)
 #                   shape d_w - d_1 = 0 for all w (the difference changes along the lineage: timing / shape)
 #                   per window: d_w with its own FDR
-#                 call = (any FDR < 0.05 and |d_w| >= LFC in at least one window) OR (user, 2026-11-21) at least
-#                 one window with its own FDR < 0.05 and |d_w| >= LFC (a narrow difference the joint test dilutes);
-#                 pattern = level / shape / level + shape / any only / window only; direction from the windows with FDR < 0.05 and |d_w| >= LFC (higher in KO
-#                 / lower in KO / mixed)
+#                 call = (any FDR < 0.05 and |d_w| >= LFC in at least one window) OR at least one window with its
+#                 own FDR < 0.05 and |d_w| >= LFC (a narrow difference the joint test dilutes);
+#                 pattern = level / shape / level + shape / any only / window only; direction from the windows with
+#                 FDR < 0.05 and |d_w| >= LFC (higher in KO / lower in KO / mixed)
 #   2 past stop   beta, alpha: rise = control past the stop - control at the stop; gap = KO at the stop - control past
 #                 the stop; stop = KO at the stop - control at the stop (side column)
 #                   missing in KO      rise >= LFC and gap <= -LFC (both FDR < 0.05): control switches the gene on

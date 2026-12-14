@@ -1,5 +1,5 @@
-# Step 12: ISL1 binding of the D15 scRNA-seq trajectory gene clusters (user, 2026-11-24).
-# Genes: the 3,118 KO vs control trajectory genes in k = 10 clusters (scRNAseq 7.3h, gene_patterns_k10.csv).
+# Step 12: ISL1 binding of the D15 scRNA-seq trajectory gene clusters.
+# Genes: the KO vs control trajectory genes in k = 10 clusters (scRNAseq 7.3h, gene_patterns_k10.csv).
 # Background: the other genes tested along the D15 lineages (scRNAseq 7.3l pb_curve.csv), i.e. expressed in the D15
 #   endocrine cells but not called.
 # Binding: CUT&RUN step 13 links (figures/Figure5/CUTnRUN, abc_targets/links.tsv): a merged ISL1 site (pooled
@@ -14,28 +14,27 @@
 #   within a cluster by the mean signal over +/- 500 bp and the three days (highest at the top); sized to match the
 #   scRNAseq gene-pattern heatmap (3.5 in tall, each day as wide as one beta / alpha curve). Profiles: clusters and
 #   background.
-#   Heatmap rows (user, 2026-12-01: "only plot the heatmap on direct target genes ... include those enhancers too"):
-#   the C1-C10 genes with an ISL1 site at any stage, each centred on its strongest ISL1 site (peak score; ties by site
-#   name; user, 2026-12-01: "centre the TSS rows on their strongest site") of the kind that makes it a target: a site
-#   within +/- 1 kb of a TSS for TSS-bound genes, else a site in a linked ABC element; the row is centred on that site's
-#   strongest MACS3 summit (isl1_summits.R, the CUT&RUN step 06 rule; user, 2026-12-01: "centre on the strongest
-#   summit") (target_sites.bed = 1 bp summits, computeMatrix reference-point center -> target_sites_matrix.gz);
-#   TSS-bound rows first in each cluster, marked by a bar on the
-#   left (dark = TSS, light = enhancer only).
+#   Heatmap rows: the direct targets (C1-C10 genes with an ISL1 site at any stage), each at its strongest ISL1 site
+#   (peak score; ties by site name) of the kind that makes it a target: a site within +/- 1 kb of a TSS for TSS-bound
+#   genes, else a site in a linked ABC element; the row is centred on that site's strongest MACS3 summit
+#   (isl1_summits.R; target_sites.bed = 1 bp summits, computeMatrix reference-point center -> target_sites_matrix.gz);
+#   TSS-bound rows first in each cluster, marked by a bar on the left (dark = TSS, light = enhancer only).
 # usage: Rscript 12_trajectory_binding.R prep <gene_patterns_k10.csv> <pb_curve.csv> <links.tsv> <genes.gtf> <out dir>
 #          <CUT&RUN macs3 dir>
 #        Rscript 12_trajectory_binding.R plot <out dir>
-#        Rscript 12_trajectory_binding.R mode <out dir> <links.tsv> <pb_curve.csv> <ABC results dir> <groups, comma-separated>
-# mode (user, 2026-11-24: which clusters are bound at the TSS or through enhancers; per stage only): per gene and
+#        Rscript 12_trajectory_binding.R mode <out dir> <links.tsv> <pb_curve.csv> <ABC results dir>
+#          <groups, comma-separated>
+# mode (which clusters are bound at the TSS or through enhancers; per stage only): per gene and
 #   stage, from the sites called that day: TSS = >= 1 site within +/- 1 kb of a TSS of the gene (step 13 source TSS
 #   or TSS+ABC), enhancer = >= 1 site linked only through an ABC element (source ABC); categories TSS only, TSS +
 #   enhancer, enhancer only, and all (any of the three). Each category: Fisher's exact test cluster vs background
-#   (category vs not, all genes), BH within a category over cluster x stage. Adjusted check: logistic regression per stage and
-#   category, category ~ group (background = reference) + log2(1 + ABC elements linked to the gene) + mean logCPM
-#   along the D15 lineages (7.3l), BH within a category over the cluster x stage terms. ABC elements = distinct non-self-promoter elements
-#   linked to the gene (ABC >= 0.02) in any of the ABC groups (the opportunity for an enhancer site).
+#   (category vs not, all genes), BH within a category over cluster x stage. Adjusted check: logistic regression per
+#   stage and category, category ~ group (background = reference) + log2(1 + ABC elements linked to the gene) + mean
+#   logCPM along the D15 lineages (7.3l), BH within a category over the cluster x stage terms. ABC elements = distinct
+#   non-self-promoter elements linked to the gene (ABC >= 0.02) in any of the ABC groups (the opportunity for an
+#   enhancer site).
 #        Rscript 12_trajectory_binding.R within <out dir>
-# within (user, 2026-11-24): universe = the C1-C10 genes only (no background). Per stage (target = TSS or ABC-enhancer
+# within: universe = the C1-C10 genes only (no background). Per stage (target = TSS or ABC-enhancer
 #   site called that day) and cluster: is the cluster's share of the targets different from its share of the cluster
 #   genes, i.e. 2 x 2 Fisher's exact test, two-sided, cluster vs the other nine clusters x target vs not; BH over
 #   10 clusters x 3 stages. Per stage also a 10 x 2 chi-square (does the target fraction differ among the clusters).
@@ -79,7 +78,7 @@ if (mode == "prep") {
   }
   g[, n_sites := ln[, uniqueN(site), by = gene_id][match(g$gene_id, gene_id), V1]][is.na(n_sites), n_sites := 0L]
   fwrite(g, file.path(od, "genes.tsv"), sep = "\t")
-  # heatmap sites (user, 2026-12-01): per C1-C10 target the strongest ISL1 site (peak score; ties by site name) of the
+  # heatmap sites: per C1-C10 target the strongest ISL1 site (peak score; ties by site name) of the
   # kind that makes it a target: a TSS site (within +/- 1 kb of a TSS) for TSS-bound genes, else an ABC-element site
   tg <- g[group != "background" & bound_any == TRUE]
   es <- ln[gene_id %in% tg$gene_id]
@@ -180,7 +179,7 @@ if (mode == "plot") {
   hm[s, group := factor(i.group, levels = GROUPS), on = "gene"]   # profile: legend C1-C10, background
 
   # heatmap rows: the direct targets of C1-C10 (any stage), each centred on its strongest TSS site (TSS-bound) or
-  # ABC-element site (enhancer only; target_sites_matrix.gz); no background (user, 2026-11-24)
+  # ABC-element site (enhancer only; target_sites_matrix.gz); no background
   CL <- setdiff(GROUPS, "background")
   tg <- g[group %in% CL & bound_any == TRUE]
   em <- fread(cmd = sprintf("zcat %s | tail -n +2", file.path(od, "target_sites_matrix.gz")), header = FALSE)
@@ -207,8 +206,7 @@ if (mode == "plot") {
   # bins over 6 curves with 0.06 cm gaps, 0.04 cm gaps between clusters): each day as wide as one beta / alpha curve
   # there (9 bins), panel area 3.5 in tall, cluster heights in proportion to their genes, same gaps; plus a narrow
   # element bar on the left, with the number of TSS-bound and enhancer-only targets of each cluster next to its two
-  # segments (user, 2026-12-01: "label separately for the number of targets that has a TSS ISL1 binding and enhancer
-  # only ISL1 binding"); strips = cluster names only
+  # segments; strips = cluster names only
   GAP_X <- 0.06; GAP_Y <- 0.04                                   # cm
   DAY_W <- (2.5 - 5 * GAP_X / 2.54) / 52 * 9; HM_H <- 3.5; BAR_W <- 0.2   # inches
   ECOL <- c(TSS = "#08306b", enhancer = "#9ecae1")
@@ -363,8 +361,7 @@ if (mode == "mode") {
     theme(strip.background = element_blank(), strip.text = element_text(face = "bold"), legend.position = "bottom",
           plot.title = element_text(face = "bold"), plot.title.position = "plot", legend.key.size = unit(0.3, "cm"),
           panel.spacing.x = unit(0.25, "cm"))
-  # bar plot only (user, 2026-11-24: "make the bar plot only, keep the current size"): stage panels fixed at the size
-  # they had above the odds-ratio tiles (1.32 x 1.58 in); the odds ratios stay in binding_mode.tsv
+  # bar plot only: stage panels 1.32 x 1.58 in; the odds ratios are in binding_mode.tsv
   ga <- ggplotGrob(pa); pp <- ga$layout[grepl("^panel", ga$layout$name), ]
   for (i in unique(pp$l)) ga$widths[i] <- unit(1.32, "in")
   for (i in unique(pp$t)) ga$heights[i] <- unit(1.58, "in")
@@ -396,5 +393,5 @@ if (mode == "within") {
   print(res[, .(stage, group, frac = round(frac, 3), others = round(frac_other, 3), share_t = round(share_of_targets, 3),
                 share_g = round(share_of_genes, 3), OR = round(odds_ratio, 2), padj = signif(padj, 2))])
 
-  # table only: read by 12_tf_summary.R (network diagram, Figure 5); the within-cluster plot is not in the figures
+  # table only: read by 12_tf_summary.R (network diagram, Figure 5)
 }

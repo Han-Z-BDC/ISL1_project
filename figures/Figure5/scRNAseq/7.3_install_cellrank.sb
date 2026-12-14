@@ -8,9 +8,8 @@
 #SBATCH --time=02:00:00
 #SBATCH --output=/scratch/alpine/hzhu10@xsede.org/ISL1_scRNAseq/logs/env_cellrank.%j.out
 
-# One-off (user, 2026-11-19): a separate env for CellRank 2 (step 7.3d), so the single.cell env is not changed
-# (CellRank 2.0.7 pins Jinja2 < 3.1; single.cell has 3.1.5). Built with the lab micromamba bootstrap (no miniforge
-# module on Alpine), conda-forge + bioconda only. Env path: CELLRANK_ENV in study_config/config.sh.
+# Separate env for CellRank 2 (steps 7.3d, 7.3h, 7.3l prep): CellRank 2.0.7 pins Jinja2 < 3.1, which the single.cell
+# env does not allow. Built with the lab micromamba bootstrap, conda-forge + bioconda only. Env path: CELLRANK_ENV in study_config/config.sh.
 # Run from scRNAseq/: sbatch ../figures/Figure5/scRNAseq/7.3_install_cellrank.sb   (rerun rebuilds the env from scratch)
 
 set -euo pipefail

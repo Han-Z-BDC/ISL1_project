@@ -5,9 +5,8 @@
 # < 0.05 on any lineage, the 7.3l pseudobulk genes with curves (pb_genes.csv in_curves), and the endocrine markers.
 # Effect size from those curves: max |log2((KO + 1) / (control + 1))| over the well-populated KO range of the lineage:
 # from the later of the two genotypes' 5th percentile of pseudotime on the lineage (curve weight >= 0.5) to the KO
-# cells' 95th percentile (ko_range.csv). (user, 2026-11-21: the first version measured from the curve start, where
-# few cells sit and the smoothers are unreliable; 255 of 362 beta calls peaked there.) Signed log2FC and pseudotime of
-# that maximum are kept; tradeSeq call = shared FDR < 0.05 and effect >= 0.5 (as 7.3l).
+# cells' 95th percentile (ko_range.csv), so the sparsely populated curve start is left out. Signed log2FC and
+# pseudotime of that maximum are kept; tradeSeq call = shared FDR < 0.05 and effect >= 0.5 (as 7.3l).
 # Writes ${OUT_DIR}/day_analysis/D15/trajectory/tradeseq_full/ (reruns overwrite):
 #   tradeseq_condition.csv        gene, test, which, lineage_name, range, stat, df, p, FDR
 #   tradeseq_condition_wide.csv   one row per gene: FDR (shared range), effect, signed log2FC, direction and
