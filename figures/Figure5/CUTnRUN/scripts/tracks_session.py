@@ -3,7 +3,7 @@
   python tracks_session.py <results/tracks>
 Writes <tracks>/igv_session.xml with paths relative to it: per-day ISL1 means (one autoscale
 group, so heights compare across days), per-day IgG means (own group), then the bed tracks:
-consensus peaks per day, the tested sites, differential sites (DiffBind, background normalization).
+consensus peaks per day.
 """
 import os
 import sys
@@ -34,10 +34,6 @@ for d in DAYS:
 for d in DAYS:
     p = f"beds/{d}_Ctr_ISL1.macs3_ge2.bed"
     entries.append((p, bed(p, f"{d} peaks (macs3_ge2)")))
-entries.append(("beds/sites.bed", bed("beds/sites.bed", "tested sites (401 bp)")))
-for c in ["D18_vs_D15", "D22_vs_D18", "D22_vs_D15"]:
-    p = f"beds/diff_{c}.bed"
-    entries.append((p, bed(p, f"diff {c.replace('_', ' ')}")))
 missing = [p for p, _ in entries if not os.path.exists(os.path.join(T, p))]
 if missing:
     sys.exit("missing: " + ", ".join(missing))

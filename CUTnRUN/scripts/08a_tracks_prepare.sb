@@ -12,7 +12,7 @@
 # Step 08a (browser tracks, part 1): library table and scale factors.
 #   ISL1: scale = 1e6 / (G x size factor), size factor = DiffBind background normalization (step 07,
 #         DESeq2 on 15 kb genome bins), G = geometric mean of the 9 libraries' fragments: CPM at the
-#         mean library size, scaled as in the differential test.
+#         mean library size.
 #   IgG (deduplicated, the peak-calling background): plain CPM, 1e6 / fragments.
 #   fragments = mapped reads / 2 (samtools idxstats; BAMs hold properly paired reads only)
 # Output: tracks/scale_factors.tsv (name kind bam day fragments size_factor scale)

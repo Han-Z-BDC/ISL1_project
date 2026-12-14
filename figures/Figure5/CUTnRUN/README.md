@@ -1,6 +1,6 @@
 # Figure 5: ISL1 CUT&RUN analyses
 
-Built on the CUT&RUN outputs of `CUTnRUN/` (consensus peaks of step 05, DiffBind of step 07, tracks of step 08c), on
+Built on the CUT&RUN outputs of `CUTnRUN/` (consensus peaks of step 05, tracks of step 08c), on
 scratch (`/scratch/alpine/hzhu10@xsede.org/ISL1_cutnrun_timecourse/results`). Paths and environments come from
 `CUTnRUN/study_config/config.sh`; step numbers continue those of `CUTnRUN/`. The binding of the D15 trajectory gene
 clusters is in `figures/Figure5/integration/`.
@@ -9,7 +9,7 @@ clusters is in `figures/Figure5/integration/`.
 
 | Step | Script | What |
 |---|---|---|
-| 08d | `scripts/08d_igv_session.sb` (acpu; `tracks_session.py`) | bed tracks (tested 401 bp sites; DiffBind differential sites, background normalization, FDR < 0.05) and the IGV session, written next to the tracks of CUTnRUN step 08c |
+| 08d | `scripts/08d_igv_session.sb` (acpu; `tracks_session.py`) | the IGV session (per-day mean ISL1 / IgG tracks, consensus peaks), written next to the tracks of CUTnRUN step 08c |
 | 10a | `scripts/10a_homer_prepare.sb` (`homer_inputs.py`) | each day's macs3_ge2 consensus peaks as 200 bp windows centred on the strongest summit; soft-masked hg38 FASTA (RepeatMasker) |
 | 10c | `scripts/10c_homer_annotate.sb` (`homer_annotation.py`) | HOMER annotatePeaks.pl (10x GRCh38 2020-A GTF) of each day's windows and of 50,000 random genomic windows (seed 1, blacklist excluded) |
 | 13 | `scripts/13_abc_targets.sb` (acpu, 4 CPUs, 14 GB; `abc_targets.R`) | ISL1 target genes (user, 2026-11-22): the D15 / D18 / D22 macs3_ge2 regions pooled and merged (14,300 sites, days kept); a site links to a gene by **TSS** (within +/- 1 kb of any transcript start, 10x GRCh38 2020-A GTF as the scRNA-seq) or **ABC** (overlaps an ABC element with ABC >= 0.02, own-promoter links included, in ENP2, ENP3 or early_SC_alpha of the diff-multiome ABC run, `/pl/active/ZhuLab_BDC/Han_analysis/diff_multiome_2026/out/abc/results`; PP2 left out); several genes per site allowed; `abc_targets/`: `links.tsv`, `genes.tsv`, `sites.tsv`, `summary.tsv`, `unmatched.tsv` |

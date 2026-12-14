@@ -38,15 +38,12 @@ IGG_METHOD=matched                           # each library against its own dedu
 BOWTIE2_INDEX=/pl/active/ZhuLab_BDC/genome/hg38_bt2/hg38
 BLACKLIST=/pl/active/ZhuLab_BDC/genome/GRCh38_unified_blacklist.bed
 
-# Environments: cutnrun (pipeline/environment.yml; also deepTools, bedtools, python), featureCounts,
-# DiffBind / DESeq2 / GreyListChIP.
+# Environments: cutnrun (pipeline/environment.yml; also deepTools, bedtools, python), DiffBind.
 TOOLS=/projects/hzhu10@xsede.org/software/anaconda/envs/cutnrun/bin
-FEATURECOUNTS=/projects/hzhu10@xsede.org/software/anaconda/envs/isl1_downstream/bin/featureCounts
 DIFFBIND_TOOLS=/projects/hzhu10@xsede.org/software/anaconda/envs/diffbind/bin
 
 MAPQ=20
 MACS_QVALUE=0.01
-SITE_HALF_WIDTH=200                          # differential sites: summit +/- 200 bp = 401 bp
 TRACK_BIN=10                                 # bigWig bin (bp)
 
 # HOMER motifs (step 10): consensus peaks as summit +/- HOMER_HALF_WIDTH (200 bp windows), on hg38

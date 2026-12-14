@@ -41,8 +41,7 @@ are the GEO names. Sample sheets: `study_config/samples.tsv` (pipeline format) a
 | 03 | `pipeline/scripts/02_build_igg_background.sb` | each IgG deduplicated (matched IgG) |
 | 04 | `scripts/04_call_peaks.sb` | MACS3 per ISL1 library vs its own IgG: BAMPE, q 0.01, `--call-summits`, duplicates kept, blacklist filtered; FRiP |
 | 05 | `scripts/05_consensus.sb` | per day, regions with peaks in >= 2 of 3 libraries (**macs3_ge2**, the consensus peaks) and 3 of 3; shuffled-chance estimate |
-| 06 | `scripts/06_diff_sites.sb` (`diff_sites.py`) | 401 bp sites: each macs3_ge2 region centred on its strongest summit, summit +/- 200 bp, overlaps across days resolved by the stronger summit |
-| 07 | `scripts/07_diffbind.sb` (`diffbind.R`) | IgG greylist (GreyListChIP, p 0.999, 9 IgGs); DiffBind (DESeq2), `~ batch + day`; background normalization (15 kb bins); its size factors scale the tracks of step 08 |
+| 07 | `scripts/07_diffbind.sb` (`diffbind.R`) | background size factors: DiffBind (DESeq2) background normalization on 15 kb genome bins, from the pooled consensus peaks; they scale the ISL1 tracks of step 08 |
 | 08a-c | `scripts/08{a,b,c}_*.sb` | bigWigs (deepTools, fragments, 10 bp): ISL1 scaled to CPM at the mean library size with the DiffBind background size factors, IgG plain CPM; one track per day = mean of its 3 libraries; consensus peak beds |
 | 09 | `scripts/09_geo_processed.sb` (acpu, 4 CPUs, 8 GB) | GEO processed files under their GEO names in `GEO_DIR` (`study_config/config.sh`): per-library bigWigs and ISL1 narrowPeaks, consensus peaks per day, per-day mean ISL1 bigWigs; md5 sums in `GEO_MD5` |
 

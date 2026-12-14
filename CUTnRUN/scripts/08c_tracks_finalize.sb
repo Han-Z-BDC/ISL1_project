@@ -13,7 +13,7 @@
 #   groups/{ISL1,IgG}/<day>_Ctr_<kind>.mean.bw  deepTools bigwigAverage of the day's 3 replicate
 #       bigWigs (each replicate weighted equally; TRACK_BIN bp)
 #   beds/<day>_Ctr_ISL1.macs3_ge2.bed  consensus peaks (chr start end name score=max -log10 p)
-# The tested sites, the differential sites and the IGV session for the Figure 5 browser panels are added by
+# The IGV session for the Figure 5 browser panels is added by
 # figures/Figure5/CUTnRUN/scripts/08d_igv_session.sb.
 # Everything is copied to the folder's results/tracks on /pl/active (untracked; not purged).
 #   sbatch --dependency=afterok:<08b> scripts/08c_tracks_finalize.sb
