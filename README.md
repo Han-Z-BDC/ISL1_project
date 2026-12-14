@@ -13,7 +13,7 @@ main figure; inside a figure, one subfolder per data source).
 
 | Folder | Assay | Built on |
 |---|---|---|
-| `scRNAseq/` | scRNA-seq, 10x GEM-X On-Chip Multiplexing: D15, D22 (differentiation 37) and D40 (differentiation 34), control vs ISL1 KO, 2 replicates each: Cell Ranger, per-sample QC, per-day clustering and cell labels | `single-cell-pipeline` (vendored in `scRNAseq/pipeline/`) |
+| `scRNAseq/` | scRNA-seq, 10x GEM-X On-Chip Multiplexing: D15, D22 (differentiation 37) and D40 (differentiation 34), control vs ISL1 KO, 2 replicates each: md5 check of the GEO FASTQs, Cell Ranger, per-sample QC, per-day clustering and cell labels | `single-cell-pipeline` (vendored in `scRNAseq/pipeline/`) |
 | `CUTnRUN/` | ISL1 CUT&RUN, control line, D15 / D18 / D22, 3 libraries per day: alignment, peaks, consensus peaks, tracks | `cutnrun-pipeline` (vendored in `CUTnRUN/pipeline/`) |
 | `CRISPR_screen/` | Pooled CRISPR KO screen (Brunello), FACS-sorted SC-alpha / SC-beta / SC-EC / SC-delta vs unsorted: UMI-deduplicated sgRNA counts | |
 
@@ -29,9 +29,8 @@ main figure; inside a figure, one subfolder per data source).
 | `figures/Figure6/scRNAseq/` | D15 + D22 integration, trajectories, alpha / beta bias, competency DE, regulator heatmap |
 | `figures/shared_plotting_scripts/` | scRNA-seq UMAPs, composition, feature and dot plots used by Figures 4 and 5 |
 
-Each data-type folder and each figure has its own README with its steps and outputs; `scRNAseq/DECISIONS.md`
-records the scRNA-seq decisions and results. The scRNA-seq scripts in `figures/` run from `scRNAseq/` (they read
-its `study_config/` and `reports/` and write its `plot/`).
+Each data-type folder and each figure has its own README with its steps and outputs. The scRNA-seq scripts in
+`figures/` run from `scRNAseq/` (they read its `study_config/` and `reports/` and write its `plot/`).
 
 ## Running the code
 
@@ -49,7 +48,9 @@ To run elsewhere, edit these configs, and the `source .../config.sh` line and `#
 log path) at the top of each `.sb` job script. The cluster paths in the configs and job scripts (`/pl/active/...`,
 `/scratch/alpine/...`, `/projects/...`) are those of the original runs. Raw reads and the processed files that the
 analyses start from (Cell Ranger outputs, CUT&RUN consensus peaks and tracks, sgRNA counts) can be downloaded from
-GEO (GSE359115). Software versions are given in the Methods of the paper and in the folder READMEs.
+GEO (GSE359115); scRNA-seq starts from the GEO FASTQs (checked against `scRNAseq/study_config/fastq_md5.txt`).
+Third-party gene lists used by the scRNA-seq analyses are not stored here; they are fetched by
+`scRNAseq/study_config/annotation/download_lists.sh`. Software versions are given in the Methods of the paper and in the folder READMEs.
 
 ## License
 

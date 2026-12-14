@@ -1,6 +1,6 @@
 from itertools import islice
-import gzip  # Import gzip for handling gzipped files
-import regex  # Import regex instead of re
+import gzip
+import regex  # fuzzy motif matching ({e<=1})
 import sys
 from multiprocessing import Pool, cpu_count
 import gc
@@ -8,7 +8,7 @@ import gc
 # Motif patterns with up to 1 base pair mismatches
 start_motif = "GTTTTAGAGCTAGAAATAGCA"
 front_motif = "GGAAAGGACGAAACACCG"
-# Fixed UMI lengths after trimming (choose conservatively)
+# UMI lengths kept: the 5 bases next to each motif
 FRONT_UMI_LEN = 5   # bases immediately upstream of front_motif
 START_UMI_LEN = 5   # bases immediately downstream of start_motif
 # UMI extraction patterns with mismatches

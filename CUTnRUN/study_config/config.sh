@@ -11,8 +11,8 @@ PIPELINE_DIR=${STUDY_DIR}/pipeline
 FIG_DIR=/pl/active/ZhuLab_BDC/GitHub/ISL1_project/figures/Figure5/CUTnRUN   # Figure 5 steps 08d, 10a, 10c, 13, 14
 
 # --- Study-only paths ----------------------------------------------------
-# Raw fastqs under their GEO names (<sample>_R{1,2}_001.fastq.gz, as deposited in GEO); sequenced by Admera in
-# three deliveries: batch 1 (2026-08), batch 2 (2026-10), batch 3 (2026-11).
+# Raw fastqs under their GEO names (<sample>_R{1,2}_001.fastq.gz, as deposited in GEO); sequenced in three
+# deliveries (7535-0001, 7535-0002, 7535-0003; delivery column of sample_metadata.tsv).
 RAW_BASE=/pl/active/ZhuLab_BDC/GEO_upload/ISL1_project/cutnrun
 TENX_DELIVERY=7535-0003-11022026_200951     # 10x reads leaked into this delivery; filtered (step 01)
 SCRATCH=/scratch/alpine/hzhu10@xsede.org/ISL1_cutnrun_timecourse

@@ -10,17 +10,17 @@ Figure 5 analyses built on them (IGV session, peak annotation, ISL1 target genes
 Repo (Alpine): `/pl/active/ZhuLab_BDC/GitHub/ISL1_project/CUTnRUN`. Scratch:
 `/scratch/alpine/hzhu10@xsede.org/ISL1_cutnrun_timecourse`.
 
-## Design (decided 2026-11-12)
+## Design
 
-- **Control ISL1 only**, D15, D18 and D22; no KO, no histone marks, no D9.
+- **Control ISL1**, D15, D18 and D22.
 - **Three libraries per day:** one batch 3 library (rep1) and two earlier libraries (rep2-3), the replicates that
   agree best with each other.
 
-| Sample | Day | Batch (model) | Delivery |
+| Sample | Day | Batch | Delivery |
 |---|---|---|---|
-| D15_Ctr_rep1 | D15 | batch3 | 7535-0003 (2026-11) |
-| D15_Ctr_rep2 | D15 | earlier | 7535-0001 (2026-08) |
-| D15_Ctr_rep3 | D15 | earlier | 7535-0002 (2026-10) |
+| D15_Ctr_rep1 | D15 | batch3 | 7535-0003 |
+| D15_Ctr_rep2 | D15 | earlier | 7535-0001 |
+| D15_Ctr_rep3 | D15 | earlier | 7535-0002 |
 | D18_Ctr_rep1 | D18 | batch3 | 7535-0003 |
 | D18_Ctr_rep2 | D18 | earlier | 7535-0001 |
 | D18_Ctr_rep3 | D18 | earlier | 7535-0003 |

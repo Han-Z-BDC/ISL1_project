@@ -19,7 +19,7 @@ LOGS=${SCRATCH}/logs
 QC_DIR=${SCRATCH}/fastqc
 WORK_DIR=${SCRATCH}/reads                      # <sample>/ trimmed, umi_extracted, aligned, log files
 DEDUP_DIR=${SCRATCH}/dedup                     # <sample>_dedup_sorted.bam (input of MAGeCK)
-MAGECK_DIR=${SCRATCH}/mageck                   # count_rra/ (step 02), mle/ (step 03)
+MAGECK_DIR=${SCRATCH}/mageck                   # count_rra/ (step 02), library_counts/ (step 03), mle/ (Figure 1 MLE)
 
 # Brunello library (Broad GPP, corrected): bowtie2 index, MAGeCK library and the non-targeting control sgRNAs.
 BREF=/pl/active/ZhuLab_BDC/genome/brunello_ref

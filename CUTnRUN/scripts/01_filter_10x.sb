@@ -12,8 +12,7 @@
 # Step 01: remove 10x Genomics 3' GEX reads from the batch 3 fastqs (TENX_DELIVERY; 8 libraries:
 # 4 ISL1 + 4 IgG). The 10x libraries on the same lane leaked into the CUT&RUN libraries with the
 # CUT&RUN index. A 10x 3' GEX R1 is 16 bp cell barcode + 12 bp UMI, then oligo-dT; a pair is removed
-# when R1 has >= 10 T at bases 29-38 OR >= 24 T in bases 29-58 (both mates removed). On libraries
-# without 10x reads on the lane this removes ~0.1% of pairs (the floor). Batch 1/2 fastqs are not
+# when R1 has >= 10 T at bases 29-38 OR >= 24 T in bases 29-58 (both mates removed). Batch 1/2 fastqs are not
 # filtered (no 10x library on their lanes); setup_links.sh links them straight into RAW_DIR.
 # QC per library: pairs in, removed, removed whose R1 starts with a cell barcode seen in the 10x
 # data (TENX_FASTQ_DIR; >= 3 reads in the first 2 M reads of each 10x library), pairs out.
