@@ -2,7 +2,8 @@
 
 Input of 7.1m_ec_similarity_edger.R (pseudobulk correlation) and of 7.1o (the R steps drop sample x label groups with
 < 20 cells).
-Writes ${OUT_DIR}/day_analysis/ec_similarity/ (reruns overwrite): pb_counts_{day}.csv.gz, pb_samples_{day}.csv
+Writes ${OUT_DIR}/day_analysis/ec_similarity/ (reruns overwrite): pb_counts_{day}.csv.gz, pb_detected_{day}.csv.gz
+(cells with SoupX count > 0 per gene and group, for the 7.1o expression filter), pb_samples_{day}.csv
 Run: sbatch ../figures/Figure4/scRNAseq/7.1m_ec_similarity.sb D22 D40
 """
 import os
@@ -33,6 +34,11 @@ def main():
         pb = pb.toarray() if sp.issparse(pb) else np.asarray(pb)
         pd.DataFrame(np.rint(pb).astype(np.int64).T, index=a.var_names, columns=cats).to_csv(
             OUT / f"pb_counts_{day}.csv.gz")
+        X = a.layers["soupx_counts"]
+        X = X.tocsr() if sp.issparse(X) else sp.csr_matrix(X)
+        det = (M @ (X > 0).astype(np.float64)).toarray()
+        pd.DataFrame(np.rint(det).astype(np.int64).T, index=a.var_names, columns=cats).to_csv(
+            OUT / f"pb_detected_{day}.csv.gz")
         smp = pd.DataFrame({"pb": cats})
         smp[["sample", "label"]] = smp.pb.str.split("|", n=1, expand=True)
         smp["genotype"] = np.where(smp["sample"].str.upper().str.startswith("KO"), "KO", "ctr")
