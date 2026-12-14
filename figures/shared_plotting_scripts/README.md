@@ -3,8 +3,8 @@
 Panels drawn the same way for any day, used by Figures 4 and 5. They plot the per-day outputs of `scRNAseq/`
 (labels 7.1h, SCT B UMAPs 7.1c, composition test 7.1l, genes exported with
 `scRNAseq/analysis/01_preprocessing/fig_export_genes.py`). Run from `scRNAseq/` on the outputs copied to
-`scRNAseq/reports/`; output under `scRNAseq/plot/` (both git-ignored). Style and markers: `scRNAseq/DECISIONS.md`,
-"Figure conventions".
+`scRNAseq/reports/`; output under `scRNAseq/plot/` (both git-ignored). Colours: `scRNAseq/study_config/annotation/
+label_colours.tsv`; dot-plot markers per day: header of `fig_feature_dot.R`.
 
 | Script | Panels | Figure 4 (D22, D40) | Figure 5 (D15 endocrine) |
 |---|---|---|---|

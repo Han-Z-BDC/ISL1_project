@@ -1,14 +1,15 @@
-# Figures for step 7.1o: D22 KO EC vs control EC vs control beta (user, 2026-11-23). Runs locally (R, ggplot2).
+# Figures for step 7.1o: D22 KO EC vs control EC vs control beta. Runs locally (R, ggplot2).
 # Inputs (copied from Alpine, git-ignored): reports/ec_beta_D22/ (7.1o: quadrants.csv, beta_shift.csv, de_wide.csv,
 #   summary.csv, cells_all.csv.gz), reports/ec_similarity/pb_counts_D22.csv.gz + pb_samples_D22.csv (7.1m),
 #   reports/labels/D22/sct_umaps.csv.gz
 # Outputs (git-ignored) in plot/D22D40/ec_beta/:
-#   ec_beta_quadrant.pdf     per EC type, every gene on the beta axis, selected identity genes (MARK) large and labelled (control beta vs control EC, FDR < 0.05, |log2FC| >= 1,
-#                            INS left out): x = log2FC control beta vs control EC, y = log2FC KO EC vs control EC;
-#                            coloured by quadrant of the KO call; slope (shift toward beta) and Spearman r; markers labelled
+#   ec_beta_quadrant.pdf     per EC type, every gene on the beta axis (control beta vs control EC, FDR < 0.05,
+#                            |log2FC| >= 1, INS left out): x = log2FC control beta vs control EC, y = log2FC KO EC vs
+#                            control EC; coloured by quadrant of the KO call; slope (shift toward beta) and Spearman r;
+#                            selected identity genes (MARK, + INS) larger and labelled; panels 120 x 120 pt
 #   ec_beta_de_counts.pdf    DE genes per contrast (bars): KO vs control EC1 / EC2, control EC1 / EC2 vs control beta
 #   ec_beta_identity_heatmap.pdf  curated beta / EC identity genes: scaled group means and log2FC KO EC vs control EC
-#   ec_beta_umap_{beta,EC}_score.pdf   beta (blue) / EC (green) score of all D22 cells on the SCT B UMAP, control | KO (needs
+#   ec_beta_umap_{beta,EC}_score.pdf   (Fig. 4i) beta (blue) / EC (green) score of all D22 cells on the SCT B UMAP, control | KO (needs
 #                            reports/labels/D22/sct_umaps.csv.gz and cells_all.csv.gz); high-resolution cores
 #                            png/umap_{beta,EC}_score_{ctr,KO}.png (6 cm at 600 dpi, panel only)
 # Usage (from scRNAseq/): Rscript ../figures/Figure4/scRNAseq/fig_ec_beta.R
@@ -16,9 +17,9 @@ suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(
 PLOT <- file.path(Sys.getenv("PLOT_DIR", "plot/D22D40"), "ec_beta"); dir.create(PLOT, showWarnings = FALSE, recursive = TRUE)
 D <- "reports/ec_beta_D22"
 GROUPS <- c("ctr_EC1", "KO_EC1", "ctr_EC2", "KO_EC2", "ctr_beta")
-# quadrant plot genes (user, 2026-11-23: show only these, coloured by their category)
+# quadrant plot: genes labelled
 MARK <- c("PDX1", "G6PC2", "IAPP", "PCSK1", "MAFA", "ERO1B", "TPH1", "SLC18A1", "FEV", "LMX1A", "DDC",
-          "SLC30A8", "GJD2", "TTR")   # + INS below (user, 2026-11-29)
+          "SLC30A8", "GJD2", "TTR")   # + INS below
 base <- theme_classic(base_size = 8) + theme(strip.background = element_blank(), strip.text = element_text(face = "bold"),
                                              plot.title = element_text(face = "bold"))
 
@@ -29,9 +30,9 @@ QCOL <- c("beta-high, up in KO EC" = "#d6604d", "beta-high, down in KO EC (check
 q[, quadrant := factor(quadrant, levels = names(QCOL))]
 q[, panel := factor(sprintf("%s: shift toward beta %.2f, Spearman %.2f (%s axis genes)", ec, sh$slope[match(ec, sh$ec)],
                             sh$spearman[match(ec, sh$ec)], format(sh$axis_genes[match(ec, sh$ec)], big.mark = ",")))]
-# all axis genes coloured by quadrant; the selected genes (MARK) larger, outlined and labelled (user, 2026-11-23)
-# + SLC30A8, GJD2, TTR and INS (user, 2026-11-29). INS is not an axis gene (left out of the axis and the shift fit
-# because of ambient INS), so it is added as a labelled point only, from de_wide.csv with the same KO call
+# all axis genes coloured by quadrant; the selected genes (MARK) larger, outlined and labelled. INS is not an axis
+# gene (left out of the axis and the shift fit because of ambient INS), so it is added as a labelled point only, from
+# de_wide.csv with the same KO call
 qm <- q[gene %in% MARK]
 w_ins <- fread(file.path(D, "de_wide.csv"))[gene == "INS"]
 ins <- rbindlist(lapply(c("EC1", "EC2"), function(k) {
@@ -51,7 +52,7 @@ q[, panel := factor(sprintf("%s (%s genes)\nshift %.2f, r = %.2f", ec, format(sh
                             sh$slope[match(ec, sh$ec)], sh$spearman[match(ec, sh$ec)]))]
 qm[, panel := q$panel[match(ec, q$ec)]]
 setorder(q, -quadrant)
-# size (user, 2026-11-29): each panel 80 x 80 pt, then "too busy, how about 120pt x 120pt"; axis titles 8 pt, gene labels 8 pt; legend and notes outside the panels
+# size: each panel 120 x 120 pt; axis titles 8 pt, gene labels 8 pt; legend and notes outside the panels
 PANEL_PT <- 120
 p <- ggplot(q, aes(beta_vs_EC, KO_vs_ctr_EC)) +
   geom_hline(yintercept = 0, linewidth = 0.25, colour = "grey50") + geom_vline(xintercept = 0, linewidth = 0.25, colour = "grey50") +
@@ -81,16 +82,16 @@ w <- convertWidth(sum(g$widths), "in", valueOnly = TRUE); h <- convertHeight(sum
 pdf(file.path(PLOT, "ec_beta_quadrant.pdf"), width = w, height = h, useDingbats = FALSE, bg = "white"); grid.draw(g)
 invisible(dev.off()); cat(sprintf("ec_beta_quadrant.pdf: %.2f x %.2f in, panels %d x %d pt\n", w, h, PANEL_PT, PANEL_PT))
 
-# 1b. DE gene counts (user, 2026-11-30: "compare diff gene number comparing KO EC1 vs ctr EC1, KO EC2 vs ctr EC2, and
-#   then ctr EC1 vs beta and ctr EC2 vs beta"): the 7.1o model (summary.csv; FDR < 0.05, |log2FC| >= 0.5), total
-#   DE genes per contrast, KO contrasts red, reference contrasts grey, as ec_de_counts.pdf (7.1m)
+# 1b. DE gene counts: KO vs control EC1, KO vs control EC2, control EC1 vs control beta, control EC2 vs control beta,
+#   from the 7.1o model (summary.csv; FDR < 0.05, |log2FC| >= 0.5); total DE genes per contrast, KO contrasts red,
+#   reference contrasts grey
 dc <- fread(file.path(D, "summary.csv"))
 CON <- c(KO_EC1_vs_ctr_EC1 = "KO vs ctr\nEC1", KO_EC2_vs_ctr_EC2 = "KO vs ctr\nEC2",
          ctr_beta_vs_ctr_EC1 = "EC1 vs\nbeta (ctr)", ctr_beta_vs_ctr_EC2 = "EC2 vs\nbeta (ctr)")
 dc <- dc[match(names(CON), contrast)]; stopifnot(!anyNA(dc$contrast))
 dc[, `:=`(n = up + down, what = factor(CON[contrast], levels = CON),
           kind = fifelse(grepl("^KO", contrast), "KO vs control", "reference"))]
-# vertical bars (user, 2026-11-30: "plot it perpendicular")
+# vertical bars
 p <- ggplot(dc, aes(what, n, fill = kind)) + geom_col(width = 0.7) +
   geom_text(aes(label = format(n, big.mark = ",")), vjust = -0.4, size = 7 / .pt) +
   scale_fill_manual(values = c(`KO vs control` = "#b2182b", reference = "grey65"), name = NULL) +
@@ -103,8 +104,8 @@ p <- ggplot(dc, aes(what, n, fill = kind)) + geom_col(width = 0.7) +
 ggsave(file.path(PLOT, "ec_beta_de_counts.pdf"), p, width = 2.8, height = 2.4, useDingbats = FALSE)
 print(dc[, .(contrast, up, down, n)])
 
-# 2. beta and EC scores on the D22 UMAP, all D22 cells, control | KO (user, 2026-11-23: "separately for KO and ctr";
-#    "score all D22 cells"; gene expression stays red, scores in other colours: beta = blue, EC = green). Style as the
+# 2. beta and EC scores on the D22 UMAP, all D22 cells, control | KO (Fig. 4i); beta = blue, EC = green (gene
+#    expression plots use red). Style as the
 #    feature plots (fig_feature_dot.R): fixed square panels, the other genotype light grey underneath, low -> high from
 #    grey; one colour scale per score for both panels, 1st to 99th percentile of all D22 cells (ends drawn at the limit)
 suppressPackageStartupMessages(library(grid))
@@ -148,7 +149,7 @@ for (sc_ in names(SCORE_SCALE)) {
   f <- file.path(PLOT, sprintf("ec_beta_umap_%s.pdf", sc_))
   pdf(f, width = convertWidth(sum(g$widths), "in", valueOnly = TRUE), height = convertHeight(sum(g$heights), "in", valueOnly = TRUE),
       useDingbats = FALSE); grid.draw(g); invisible(dev.off())
-  # high-resolution cores (user, 2026-11-23; as the feature plots): plotting square only, one PNG per genotype, same
+  # high-resolution cores (as the feature plots): plotting square only, one PNG per genotype, same
   # limits, scale and point size as the PDF, other genotype light grey underneath; the colour bar is in the PDF
   for (gt in names(GENO)) {
     pc <- ggplot(d[genotype == gt], aes(UMAP1, UMAP2)) +
@@ -163,24 +164,22 @@ for (sc_ in names(SCORE_SCALE)) {
   }
 }
 
-# 3. identity-gene heatmap (user, 2026-11-23; main-figure version 2026-11-29): curated beta and EC identity genes;
+# 3. identity-gene heatmap: curated beta and EC identity genes;
 #    left = group means of the 7.1m pseudobulks (TMM logCPM, >= 20 cells, scaled per gene across the 5 groups); right =
 #    log2FC KO EC vs control EC from the 7.1o model, * = FDR < 0.05 and |log2FC| >= 0.5.
-#    Genes (user, 2026-11-29): beta block without ISL1 (KO allele still detected), NKX2-2 / NEUROD1 / PAX6 / MAFB
-#    (pan-endocrine or not beta-specific), ADCYAP1 (higher in EC) and NKX6-1 (TMM logCPM 7.2-7.4 in control EC vs 6.6 in
-#    control beta, both replicates: real, so not a beta-vs-EC discriminator here); + GJD2 as in the quadrant plot; EC
-#    block without CHGA (pan-endocrine). INS kept (ambient INS in control samples: its control EC level is partly background).
-#    Size (user, 2026-11-29): group-mean grid 100 pt wide, 8 pt per gene row, gene names and legends 8 pt, other text 10 pt
+#    Genes: beta block without ISL1 (KO allele still detected), NKX2-2 / NEUROD1 / PAX6 / MAFB (pan-endocrine or not
+#    beta-specific), ADCYAP1 (higher in EC) and NKX6-1 (higher in these SC-EC than in control beta, so not a beta-vs-EC
+#    discriminator here); + GJD2 as in the quadrant plot; EC block without CHGA (pan-endocrine). INS kept (ambient INS
+#    in control samples: its control EC level is partly background).
+#    Size: group-mean grid GRID_W x GRID_H pt (default 80 x 155, env HM_W / HM_H), gene names and legends 8 pt, other
+#    text 10 pt
 suppressPackageStartupMessages({ library(edgeR); library(patchwork) })
 ID_GENES <- list(beta = c("INS", "PDX1", "MAFA", "IAPP", "G6PC2", "GCK", "HADH", "PCSK1", "ERO1B", "ABCC8", "SLC30A8", "GJD2"),
                  EC = c("TPH1", "SLC18A1", "DDC", "FEV", "LMX1A", "TAC1", "ADRA2A"))
-SETLAB <- c(beta = "\u03b2", EC = "EC")   # short block labels: the 80 pt grid leaves ~30 pt for the EC block
+SETLAB <- c(beta = "\u03b2", EC = "EC")   # short block labels
 HLAB <- c(ctr_EC1 = "Ctrl EC1", KO_EC1 = "KO EC1", ctr_EC2 = "Ctrl EC2", KO_EC2 = "KO EC2", ctr_beta = "Ctrl \u03b2")
-# then (2026-11-29) "smaller, I want 80pt x 80pt": the grid is 80 x 80 pt, so a gene row is ~4 pt; gene names shrink to
-# the row height (8 pt names cannot fit) and the log2FC cells show the * only (no room for the numbers)
-GRID_W <- 80; GRID_H <- 100   # then "80 (W) x 100 (H)", block labels dropped (blocks kept apart by a gap)
-# then "gene name at 8pt and keep the heatmap height at 80pt, others don't count in the size"; 80 pt height overlaps
-# the 8 pt names (19 rows), so the user chose 80 (W) x 155 (H) pt (~8 pt per gene)
+GRID_W <- 80; GRID_H <- 100
+# grid size in pt (~8 pt per gene row at 155 pt height, room for 8 pt gene names); blocks kept apart by a gap
 GRID_W <- as.numeric(Sys.getenv("HM_W", 80)); GRID_H <- as.numeric(Sys.getenv("HM_H", 155))
 cnt <- fread("reports/ec_similarity/pb_counts_D22.csv.gz"); gn <- cnt[[1]]; cm2 <- as.matrix(cnt[, -1]); rownames(cm2) <- gn
 ps <- fread("reports/ec_similarity/pb_samples_D22.csv")[match(colnames(cm2), pb)]

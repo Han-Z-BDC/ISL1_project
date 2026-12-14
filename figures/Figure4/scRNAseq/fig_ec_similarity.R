@@ -4,11 +4,11 @@
 #   on the day's variable genes), endocrine labels, ordered by label then genotype
 # Usage (from scRNAseq/): Rscript ../figures/Figure4/scRNAseq/fig_ec_similarity.R
 suppressPackageStartupMessages({ library(data.table); library(ggplot2) })
-# output folder: plot/D22D40 (user, 2026-11-22: D22 / D40 figures in their own subfolder); override with PLOT_DIR
+# output folder: plot/D22D40; override with PLOT_DIR
 PLOT <- Sys.getenv("PLOT_DIR", "plot/D22D40"); dir.create(PLOT, showWarnings = FALSE, recursive = TRUE)
 D <- "reports/ec_similarity"
 pal <- fread("study_config/annotation/label_colours.tsv"); pal <- setNames(pal$colour, pal$label)
-ENDO <- c("SC_alpha", "SC_beta", "SC_delta", "SC_delta_GHRL", "GHRL+", "ENP", "SC_EC1", "SC_EC2")   # SC_delta_GHRL = D40 (2026-11-22)
+ENDO <- c("SC_alpha", "SC_beta", "SC_delta", "SC_delta_GHRL", "GHRL+", "ENP", "SC_EC1", "SC_EC2")   # SC_delta_GHRL: D40 only
 th <- theme_classic(base_size = 8) + theme(plot.title = element_text(face = "bold"),
                                            strip.background = element_blank(), strip.text = element_text(face = "bold"))
 days <- c("D22", "D40")
@@ -18,8 +18,8 @@ for (d in days) {
   c <- fread(file.path(D, sprintf("corr_%s.csv", d))); m <- as.matrix(c[, -1]); rownames(m) <- c$pb
   info <- data.table(pb = rownames(m))   # "<label> <genotype> <rep>"; labels may contain spaces
   info[, `:=`(label = sub(" \\S+ \\S+$", "", pb), geno = sub("^.* (\\S+) \\S+$", "\\1", pb), rep = sub("^.* ", "", pb))]
-  # GHRL+ (D22, 1 control pseudobulk) left out of the heatmap (user, 2026-11-22); the correlations themselves are
-  # unchanged (7.1m centres each gene over all of the day's pseudobulks, incl. the non-endocrine ones not shown)
+  # GHRL+ (D22: one control pseudobulk) left out of the heatmap (display only; 7.1m centres each gene over all of the
+  # day's pseudobulks, incl. the non-endocrine ones not shown)
   info <- info[label %in% setdiff(ENDO, "GHRL+")][, label := factor(label, intersect(names(pal), ENDO))]
   setorder(info, label, geno, rep)
   info[, name := sprintf("%s %s %s", label, ifelse(geno == "KO", "KO", "ctr"), rep)]

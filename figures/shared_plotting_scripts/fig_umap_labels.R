@@ -1,28 +1,27 @@
-# Figure: UMAPs of one day coloured by the final cell labels (user, 2026-11-22). Runs locally (R, ggplot2).
+# Figure: UMAPs of one day coloured by the final cell labels. Runs locally (R, ggplot2).
 #
-# Style (user): no labels on the UMAP (legend only); bigger dots; every plotting region is a square of fixed size,
+# Style: no labels on the UMAP (legend only); every plotting region is a square of fixed size,
 # identical for every UMAP (PANEL_CM), with equal x / y scales (the data range is centred in the square); colours from
 # study_config/annotation/label_colours.tsv (one colour per label name, shared by all days), legend in that order.
-# Split by genotype (user, 2026-11-22): control and KO side by side on the same axes; on each panel the other
+# Split by genotype: control and KO side by side on the same axes; on each panel the other
 # genotype's cells are drawn light grey underneath.
 # Inputs (copied from Alpine, git-ignored): reports/labels/{day}/labels.csv (7.1h) and reports/labels/{day}/
 #   sct_umaps.csv.gz (7.1c, SCT B UMAP = the UMAP of the labels).
 # Output (git-ignored): plot/D22D40/umap_{day}.pdf (all cells), plot/D22D40/umap_{day}_genotype.pdf (control | KO)
-# High-resolution UMAP cores (user, 2026-11-22): the plotting square only (no axes, title, legend), PANEL_CM x PANEL_CM
+# High-resolution UMAP cores: the plotting square only (no axes, title, legend), PANEL_CM x PANEL_CM
 #   at PNG_DPI, white background: plot/D22D40/umap_core/umap_{day}.png, umap_{day}_ctr.png, umap_{day}_KO.png
-# D15 endocrine compartment (user, 2026-11-22): "day" D15_endocrine = the 7.1d subset (5,994 cells) on its own 2D
+# D15 endocrine compartment: "day" D15_endocrine = the 7.1d subset (5,994 cells) on its own 2D
 #   UMAP, labels = r0.6 names (study_config/annotation/D15_endocrine_r0.6.tsv) from reports/labels/D15/
-#   endocrine_subclusters.csv; colours (label_colours.tsv, user 2026-11-23): dark / saturated hues of their own, none
-#   from the D22 SC_alpha / SC_beta / SC_EC1 / SC_EC2 blue, orange, red, purple, so they stay distinct on the
-#   D15 + D22 integration UMAP.
+#   endocrine_subclusters.csv; colours (label_colours.tsv): hues not used by D22 SC_alpha / SC_beta / SC_EC1 / SC_EC2
+#   (CIEDE2000 distance >= 21), so they stay distinct on the D15 + D22 integration UMAP.
 #   Legend in ENDO_ORDER (lineage order). PLOT_DIR=plot/D15 Rscript ../figures/shared_plotting_scripts/fig_umap_labels.R D15_endocrine
 # Usage (from scRNAseq/): Rscript ../figures/shared_plotting_scripts/fig_umap_labels.R D22 D40
 suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(grid) })
-# output folder: plot/D22D40 (user, 2026-11-22: D22 / D40 figures in their own subfolder); override with PLOT_DIR
+# output folder: plot/D22D40; override with PLOT_DIR
 PLOT <- Sys.getenv("PLOT_DIR", "plot/D22D40"); dir.create(PLOT, showWarnings = FALSE, recursive = TRUE)
 PANEL_CM <- 6          # side of the square plotting region, all UMAPs
 POINT_SIZE <- 0.6
-POINT_SIZE_ENDO <- 1.1   # D15_endocrine (5,994 cells; user, 2026-11-23: dots larger, 0.6 looked too sparse)
+POINT_SIZE_ENDO <- 1.1   # D15_endocrine (5,994 cells)
 GREY <- "#e3e3e3"      # the other genotype on the split UMAPs
 GENO <- c(ctr = "Control", KO = "ISL1 KO")
 SEED <- 1234

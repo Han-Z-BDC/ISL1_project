@@ -1,19 +1,19 @@
-# Figure: label proportions KO vs control per day, from step 7.1l (user, 2026-11-22). Runs locally (R, ggplot2).
+# Figure: label proportions KO vs control per day, from step 7.1l. Runs locally (R, ggplot2).
 #
 # 1. plot/D22D40/composition_{day}.pdf: one small panel per label (label order and colours from label_colours.tsv); x =
 #    genotype, bar = mean proportion of the genotype, dots = the two replicate samples; propeller FDR on top
-#    (*** < 0.001, ** < 0.01, * < 0.05, ns). Free y axis per label (labels differ 1,000-fold in size).
-# 2. plot/D22D40/composition_log2ratio.pdf: log2(KO / control) mean proportion per label (0.1% offset), D22 and D40 side by
-#    side, filled = propeller FDR < 0.05.
+#    (*** < 0.001, ** < 0.01, * < 0.05, ns). Free y axis per label.
+# 2. plot/D22D40/composition_log2ratio_{day}.pdf: log2(KO / control) mean proportion per label (0.1% offset, from 7.1l),
+#    one PDF per day on the same x range; dot size = propeller FDR bin, hollow = FDR >= 0.05.
 # Inputs (copied from Alpine, git-ignored): reports/composition/{proportions,tests}.csv (7.1l)
-# Days: DAYS env (comma list, default D22,D40); D15 (user, 2026-11-22) is drawn on its own:
+# Days: DAYS env (comma list, default D22,D40); another day is drawn on its own, e.g.
 #   DAYS=D15 PLOT_DIR=plot/D15 Rscript ../figures/shared_plotting_scripts/fig_composition.R (stacked bar: composition_stacked_D15.pdf)
 # Usage (from scRNAseq/): Rscript ../figures/shared_plotting_scripts/fig_composition.R
 suppressPackageStartupMessages({ library(data.table); library(ggplot2) })
-# output folder: plot/D22D40 (user, 2026-11-22: D22 / D40 figures in their own subfolder); override with PLOT_DIR
+# output folder: plot/D22D40; override with PLOT_DIR
 PLOT <- Sys.getenv("PLOT_DIR", "plot/D22D40"); dir.create(PLOT, showWarnings = FALSE, recursive = TRUE)
 pal <- fread("study_config/annotation/label_colours.tsv"); pal <- setNames(pal$colour, pal$label)
-# D15_endocrine (user, 2026-11-22): legend / panel order = lineage order (as fig_umap_labels.R), not the tsv order:
+# D15_endocrine: legend / panel order = lineage order (ENDO_ORDER, as fig_umap_labels.R):
 #   DAYS=D15_endocrine PLOT_DIR=plot/D15 Rscript ../figures/shared_plotting_scripts/fig_composition.R
 ENDO_ORDER <- c("ENP1", "ENP2", "ENP_FEV_high", "ENP_PHOX2A+", "pre_EC", "pre_beta1", "pre_beta2", "pre_alpha",
                 "pre_alpha_KO", "pre_delta", "KO_only")
@@ -55,8 +55,8 @@ for (d in unique(te$day)) {
   cat("wrote", f, "\n")
 }
 
-# log2 ratio summary, one PDF per day with only that day's labels (user, 2026-11-22): plot/D22D40/composition_log2ratio_{day}.pdf;
-# dot size = propeller FDR in 4 bins (user, 2026-11-22), hollow = not significant
+# log2 ratio summary, one PDF per day with only that day's labels: plot/D22D40/composition_log2ratio_{day}.pdf;
+# dot size = propeller FDR in 4 bins, hollow = not significant
 lv <- rev(intersect(names(pal), unique(te$label)))
 FB <- c("ns", "< 0.05", "< 0.01", "< 0.001")
 te[, label := factor(label, lv)]
@@ -69,7 +69,7 @@ for (d in unique(te$day)) {
     geom_vline(xintercept = 0, colour = "grey60", linewidth = 0.3) +
     geom_segment(aes(x = 0, xend = log2_ratio, yend = label), colour = "grey70", linewidth = 0.4) +
     geom_point(aes(colour = label, size = fdr_bin, shape = fdr_bin), stroke = 0.7) +
-    # one invisible point per FDR bin so the legend always shows all 4 bins (D22 has no ns label)
+    # one invisible point per FDR bin so the legend always shows all 4 bins
     geom_point(data = data.table(log2_ratio = 0, label = levels(td$label)[1], fdr_bin = factor(FB, FB)),
                aes(size = fdr_bin, shape = fdr_bin), alpha = 0) +
     scale_size_manual(values = setNames(c(1.6, 1.6, 2.6, 3.8), FB), name = "FDR", breaks = FB) +
@@ -84,9 +84,9 @@ for (d in unique(te$day)) {
   cat("wrote", f, "\n")
 }
 
-# 3. plot/D22D40/composition_stacked.pdf (user, 2026-11-22): one stacked bar per sample (100% of its cells), coloured by
+# 3. plot/D22D40/composition_stacked.pdf: one stacked bar per sample (100% of its cells), coloured by
 #    label in the label_colours.tsv order, control then KO replicates, D22 and D40 side by side (each day's own labels).
-#    The legend is a table (user): colour key, label, and per day the propeller FDR stars with the KO direction
+#    The legend is a table: colour key, label, and per day the propeller FDR stars with the KO direction
 #    (up / down arrow; "-" = label not present that day).
 suppressPackageStartupMessages(library(patchwork))
 sm <- copy(pr)

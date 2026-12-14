@@ -1,4 +1,4 @@
-# Figures: marker feature plots and dot plots, split by genotype, one day at a time (user, 2026-11-22). Runs locally.
+# Figures: marker feature plots and dot plots, split by genotype, one day at a time. Runs locally (R, ggplot2).
 #
 # Feature plots (plot/D22D40/feature_{day}/{gene}.pdf): control | ISL1 KO on the day's SCT B UMAP, each panel the same
 #   fixed square as every UMAP (PANEL_CM, fig_umap_labels.R); the other genotype's cells in light grey underneath;
@@ -6,20 +6,24 @@
 #   at the 99th percentile of the expressing cells of both genotypes (values above drawn at the cap); expressing
 #   cells drawn on top. High-resolution cores (no axes / title / legend): plot/D22D40/feature_{day}/png/{gene}_{ctr,KO}.png.
 # Dot plot (plot/D22D40/dotplot_{day}.pdf): cell types (label_colours.tsv order) x genes, each gene with its control and KO
-#   column side by side (user, 2026-11-22: no grid, no cell numbers); size = % cells with log1p > 0, colour = mean
-#   log1p scaled to the gene's maximum over all cell type x genotype groups shown; a group with < MIN_CELLS cells
-#   (e.g. KO SC_alpha) is drawn as a small grey cross.
+#   column side by side; size = % cells with log1p > 0, colour = mean log1p scaled to the gene's maximum over all
+#   cell type x genotype groups shown; a group with < MIN_CELLS cells is drawn as a small grey cross.
 # Inputs (copied from Alpine, git-ignored): reports/labels/{day}/labels.csv, reports/labels/{day}/sct_umaps.csv.gz,
 #   reports/figure_data/{day}_genes.csv.gz (fig_export_genes.py)
-# D15_endocrine (user, 2026-11-22): the 7.1d D15 endocrine subset with its r0.6 names (reports/labels/D15/
+# D15_endocrine: the 7.1d D15 endocrine subset with its r0.6 names (reports/labels/D15/
 #   endocrine_subclusters.csv + study_config/annotation/D15_endocrine_r0.6.tsv), its own 2D UMAP, expression from
 #   reports/figure_data/D15_genes.csv.gz; rows in lineage order (ENDO_ORDER, as fig_umap_labels.R).
-# DOT_ONLY=1: dot plot only, no feature plots. FEATURE_ONLY=1: feature plots only, no dot plot (user, 2026-11-24:
-#   single-gene D15 feature plots without overwriting the D15 endocrine dot plot).
-# D15_endocrine point size 1.1, as the D15 endocrine UMAPs (fig_umap_labels.R; user, 2026-11-23).
+# DOT_ONLY=1: dot plot only, no feature plots. FEATURE_ONLY=1: feature plots only, no dot plot (the dot plot file is
+#   not overwritten).
+# D15_endocrine point size 1.1, as the D15 endocrine UMAPs (fig_umap_labels.R).
+# Markers (dot plots, in this order):
+#   D22: GCG ARX INS G6PC2 NKX6-1 SST GHRL NEUROG3 SLC18A1 TPH1 FEV AFP SOX9 COL3A1
+#   D40: GCG ARX INS G6PC2 NKX6-1 SST GHRL SLC18A1 TPH1 FEV AFP SOX9 PRSS1 COL3A1 SOX2
+#   D15_endocrine: NEUROG3 NEUROD1 SOX4 DLK1 TNFRSF11B PIEZO2 FEV PHOX2A LMX1A ADRA2A NKX6-1 MNX1 PDX1 INS ISL1 HADH NPTX2
+#     FXYD2 ARX GCG SST HHEX
 # Usage (from scRNAseq/): Rscript ../figures/shared_plotting_scripts/fig_feature_dot.R D22 GCG ARX INS ...
 suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(grid) })
-# output folder: plot/D22D40 (user, 2026-11-22: D22 / D40 figures in their own subfolder); override with PLOT_DIR
+# output folder: plot/D22D40; override with PLOT_DIR
 PLOT <- Sys.getenv("PLOT_DIR", "plot/D22D40"); dir.create(PLOT, showWarnings = FALSE, recursive = TRUE)
 PANEL_CM <- 6; POINT_SIZE <- 0.6; MIN_CELLS <- 20; SEED <- 1234
 PNG_DPI <- 600   # feature-plot cores: plot/feature_{day}/png/{gene}_{ctr,KO}.png, 6 cm at 600 dpi
@@ -90,7 +94,7 @@ for (gn in if (Sys.getenv("DOT_ONLY") == "1") character(0) else genes) {
           legend.key.height = unit(0.5, "cm"), legend.key.width = unit(0.25, "cm"), panel.spacing = unit(0.4, "cm"),
           plot.margin = margin(4, 4, 4, 4))
   save_fixed(p, file.path(fd, sprintf("%s.pdf", gn)))
-  # high-resolution cores (user, 2026-11-22): plotting square only, one PNG per genotype, same scale as the PDF;
+  # high-resolution cores: plotting square only, one PNG per genotype, same scale as the PDF;
   # the colour bar is in the PDF (log1p 0 to the cap above)
   for (gt in names(GENO)) {
     pc <- ggplot(d[genotype == gt], aes(UMAP1, UMAP2)) +
