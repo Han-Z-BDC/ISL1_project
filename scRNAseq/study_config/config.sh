@@ -50,10 +50,3 @@ NEBULA_LIB=/projects/hzhu10@xsede.org/software/R_libs/nebula   # R library with 
 _ENV_LIB=/projects/hzhu10@xsede.org/software/anaconda/envs/single.cell/lib
 export LD_LIBRARY_PATH="${_ENV_LIB}:${LD_LIBRARY_PATH:-}"
 export R_HOME="${_ENV_LIB}/R"
-
-# --- Cross-sample merge + integration (pipeline 5.2-5.4) ------------------
-# Samples merged by pipeline step 5.2, sample name map ({diff_batch}_{stage}_{tech_batch}), Harmony thetas.
-INTEGRATION_SAMPLES_FILE="${REPO_DIR}/study_config/integration/samples_for_integration.txt"
-INTEGRATION_SAMPLE_MAP_CSV="${REPO_DIR}/study_config/rename_manifest.csv"
-HARMONY_THETA_DIFF_BATCH=3.0
-HARMONY_THETA_TECH_BATCH=0.5

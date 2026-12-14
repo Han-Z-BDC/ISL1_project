@@ -3,7 +3,7 @@ raw_data/
 
 # Outputs are rebuilt from the raw data by the scripts; not tracked.
 results/
-logs/  # (now on scratch; kept as a safety net)
+logs/
 
 # Reports and panels built locally (reports/, plot/).
 reports/
