@@ -5,7 +5,7 @@ Multiplexing (OCM)** platform: 4 samples per chip channel, each tagged with an O
 by Cell Ranger. This folder goes from the raw reads to the per-day cell labels (and the GEO
 processed files); the analyses and panels of Figures 4 (D22 + D40), 5 (D15) and 6 (D15 + D22) are in
 `figures/Figure4/scRNAseq/`, `figures/Figure5/scRNAseq/`, `figures/Figure6/scRNAseq/` and
-`figures/shared_plotting_scripts/`; they run from this folder. Decisions, methods and results: `DECISIONS.md`.
+`figures/shared_plotting_scripts/`; they run from this folder.
 
 ## Data
 
@@ -17,7 +17,7 @@ Download them into one folder, `FASTQ_DIR` in `study_config/config.sh`; step 00 
 |---|---|---|
 | `HZ_Diff37_D15_scRNA` | 37 | Diff37_D15 ctr_1, KO_1, ctr_2, KO_2 |
 | `HZ_Diff37_D22_scRNA` | 37 | Diff37_D22 ctr_1, KO_1, ctr_2, KO_2 |
-| `HZ_Diff34_D40_scRNA` | 34 | OB1 Diff34_D40_ctr_1, OB2 KO_1, OB3 ctr_2, OB4 KO_2 (order confirmed from the data: OB2 / OB4 show the ISL1 KO signature) |
+| `HZ_Diff34_D40_scRNA` | 34 | OB1 Diff34_D40_ctr_1, OB2 KO_1, OB3 ctr_2, OB4 KO_2 |
 
 Sample names and order: `study_config/samples.tsv`, `study_config/rename_manifest.csv`.
 
@@ -27,8 +27,7 @@ Sample names and order: `study_config/samples.tsv`, `study_config/rename_manifes
 - `configs/<channel>.multi.csv`: one `cellranger multi` config per OCM channel (`[samples]` maps OCM barcodes to
   sample names; FASTQ folder and reference filled in from `config.sh`); `HZ_Diff34_D40_scRNA_combined` = the D40
   library over both of its sequencing runs.
-- Reference `refdata-cellranger-arc-GRCh38-2020-A-2.0.0` (as the diff-multiome data, so genes match); Cell Ranger
-  9.0.1 (OCM needs >= 9.0).
+- Reference `refdata-cellranger-arc-GRCh38-2020-A-2.0.0`; Cell Ranger 9.0.1 (OCM needs >= 9.0).
 - `pipeline/`: the lab `single-cell-pipeline`, vendored (steps 1.0-1.3 are used).
 - `study_config/annotation/`: cluster annotation rules (`{D15,D22,D40}_annotation.tsv`, `D15_endocrine_r0.6.tsv`,
   `D15_endocrine_excluded_cells.txt`), the D15 + D22 integration subset, label colours. Third-party gene lists (human

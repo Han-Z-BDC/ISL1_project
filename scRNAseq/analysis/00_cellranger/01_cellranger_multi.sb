@@ -10,37 +10,23 @@
 #SBATCH --output=/scratch/alpine/hzhu10@xsede.org/ISL1_scRNAseq/logs/cellranger_multi.%j.out
 #SBATCH --error=/scratch/alpine/hzhu10@xsede.org/ISL1_scRNAseq/logs/cellranger_multi.%j.err
 
-# Step 1: cellranger multi on each OCM channel listed in RUNS (config.sh).
-# OCM data must go through `multi` (not `count`) -- the [samples] section of
-# configs/<run_id>.multi.csv maps OCM barcodes (OB1-OB4) to sample names (fastqs: all files of the channel in
-# FASTQ_DIR, step 00), and
-# Cell Ranger demultiplexes into ${CELLRANGER_OUT}/<run_id>/outs/per_sample_outs/<sample_id>/
-# (on scratch, see config.sh).
-# amem per lab convention for cellranger. The amem QOS enforces MinMemory=240G, so
-# 256G (same as earlier cr_migl runs) even though Cell Ranger itself needs ~64G;
-# --localmem leaves headroom under the Slurm limit.
-# Time: with 16 CPUs / 24 h the 2026-11-05 runs (D40 2 deliveries, D15/D22 1) timed out and needed a resume
-# (30-37 h in total). With all deliveries (2026-11-13) the data is 1.6-2.8x larger (est.
-# 60-95 h at 16 CPUs), so 32 CPUs. mem-long (7 d) was blocked by its 618-CPU group cap, so
-# mem-normal (max 1 d) with a chain of 24 h jobs per channel: each later job waits on the
-# previous one with --dependency=afternotok and resumes the run in place; leftovers are
-# cancelled when a run finishes (--kill-on-invalid-dep=yes), e.g. 2026-11-13:
-#   for r in HZ_Diff34_D40_scRNA_combined HZ_Diff37_D15_scRNA HZ_Diff37_D22_scRNA; do
-#     j=$(sbatch --parsable analysis/00_cellranger/01_cellranger_multi.sb $r)
-#     for i in 2 3 4; do j=$(sbatch --parsable --dependency=afternotok:$j --kill-on-invalid-dep=yes analysis/00_cellranger/01_cellranger_multi.sb $r); done
-#   done
-# Rerunning resumes an interrupted run in place (same --id, same cwd).
-# Optional arguments: run_id(s) to process (default: all of RUNS). Lets each OCM channel
-# go in its own job, e.g. 2026-11-05:
+# Step 01: cellranger multi on each OCM channel listed in RUNS (config.sh). configs/<run_id>.multi.csv maps the OCM
+# barcodes (OB1-OB4) to sample names ([samples]); FASTQs = all files of the channel in FASTQ_DIR (step 00).
+# Writes ${CELLRANGER_OUT}/<run_id>/outs/per_sample_outs/<sample_id>/.
+# Optional arguments: run_id(s) to process (default: all of RUNS), e.g. one job per channel:
 #   for r in HZ_Diff34_D40_scRNA_combined HZ_Diff37_D15_scRNA HZ_Diff37_D22_scRNA; do sbatch analysis/00_cellranger/01_cellranger_multi.sb $r; done
+# A channel can need more than 24 h; rerunning resumes an interrupted run in place (same --id, same cwd), so chain
+# jobs per channel:
+#   j=$(sbatch --parsable analysis/00_cellranger/01_cellranger_multi.sb $r)
+#   for i in 2 3 4; do j=$(sbatch --parsable --dependency=afternotok:$j --kill-on-invalid-dep=yes analysis/00_cellranger/01_cellranger_multi.sb $r); done
+# amem requires >= 240G; --localmem leaves 16G headroom under the Slurm limit.
 
 set -euo pipefail
 
 source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/scRNAseq/study_config/config.sh
 
-# GPFS scratch reports an overflowed inode count on compute nodes (df -i shows
-# IUsed ~ -9e18), which Cell Ranger preflight reads as "only N free inodes" and
-# aborts. Real usage is ~36%. Same workaround as HERV_pancreatic_differentiation.
+# GPFS scratch reports an overflowed inode count on compute nodes, which makes the Cell Ranger preflight disk check
+# abort; the check is disabled.
 export MRO_DISK_SPACE_CHECK=disable
 
 mkdir -p "${CELLRANGER_OUT}" "${LOGS}"
@@ -55,9 +41,8 @@ for run in "${TODO_RUNS[@]}"; do
   csv="${CELLRANGER_OUT}/${run}.multi.csv"
   sed -e "s|<FASTQ_DIR>|${FASTQ_DIR}|" -e "s|<REFERENCE>|${REFERENCE}|" "${REPO_DIR}/configs/${run}.multi.csv" > "${csv}"
 
-  # A job killed at its time limit leaves ${run}/_lock behind, and the resume then stops with
-  # "locked by another Martian instance" (2026-11-14). Jobs for one run_id never overlap (chain),
-  # so a lock found here is stale.
+  # A job killed at its time limit leaves ${run}/_lock behind, which blocks the resume. Jobs for one run_id never
+  # overlap (chain), so a lock found here is stale.
   if [ -f "${run}/_lock" ]; then echo "[$(date)] removing stale ${run}/_lock"; rm -f "${run}/_lock"; fi
 
   echo "[$(date)] cellranger multi: ${run} (${SLURM_CPUS_PER_TASK} cores, ${LOCALMEM}G)"

@@ -1,17 +1,17 @@
 """Step 7.1: one time point on its own -- merge its 4 samples, process to UMAP. No batch correction.
 
-Decisions (user, 2026-11-17):
+Method:
   - each day on its own, the 4 samples merged; no batch correction (one differentiation batch and
-    OCM channel per day);
-  - damaged cells removed here, after doublet removal: nuclear fraction > MAX_NF (0.6). Steps 1.0-1.3
-    (NF < 0.10, 4 MAD + 2,000 genes + 10% MT, SoupX, scDblFinder) are upstream and unchanged;
+    OCM channel per day; sample is confounded with genotype);
+  - damaged cells removed here, after doublet removal (steps 1.0-1.3: NF >= 0.10, 4 MAD + 2,000 genes + 10% MT,
+    SoupX, scDblFinder): nuclear fraction > MAX_NF (0.6);
   - log1p normalization + scaling on the merged object (not per sample: per-sample scaling would act
     as a batch correction and remove real ctr vs KO mean differences);
   - 3,000 HVGs, ranked within each sample and combined (batch_key="sample");
   - cell-cycle: regress out the S - G2M difference (keeps cycling vs non-cycling apart, removes the
     S vs G2M split), on the merged object, before scaling. Regression and scaling feed PCA only;
     X stays unregressed log1p for genes, markers and DE;
-  - stop at UMAP; clustering is done day by day afterwards.
+  - the clustering graph and UMAP are rebuilt on SCT B (7.1c) and clustered in 7.1b.
 
 Inputs: ${OUT_DIR}/detect_doublets/h5ad/{sample}.doublets_removed.h5ad (X = SoupX counts; layers counts,
 soupx_counts; obs carries nuclear_fraction from step 1.0).

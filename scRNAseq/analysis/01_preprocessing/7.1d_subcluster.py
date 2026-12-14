@@ -1,7 +1,8 @@
 """Step 7.1d: subcluster one compartment of one day (cells taken from 7.1b clusters), with 2D and 3D UMAPs.
 
-Request (user, 2026-11-18): D15, resolution 0.2 kept for the overview; the endocrine compartment (7.1b clusters
-0, 1, 5 at r = 0.2) taken out and subclustered, with a 3D UMAP as well.
+Used for D15: the endocrine compartment (7.1b clusters 0, 1, 5 at r = 0.2) minus the non-endocrine carry-over cells
+in study_config/annotation/D15_endocrine_excluded_cells.txt; subclusters named at r = 0.6
+(study_config/annotation/D15_endocrine_r0.6.tsv).
 
 Two stages, run in order by 7.1d_subcluster.sb:
   prep     write the subset's barcodes (cells.txt) from 7.1b clusters.csv, minus the cells listed in an optional
@@ -23,7 +24,7 @@ Writes ${OUT_DIR}/day_analysis/{day}/subcluster_{name}/ (reruns overwrite):
   composition_r*.png, dotplot_genes_r*.png, dotplot_markers_r*.png
   umap3d.html                interactive 3D UMAP (colour by parent / genotype / sample / each resolution / genes)
   {day}_{name}_subclusters.html
-Run: sbatch analysis/01_preprocessing/7.1d_subcluster.sb D15 endocrine 0.2 0,1,5
+Run: sbatch analysis/01_preprocessing/7.1d_subcluster.sb D15 endocrine 0.2 0,1,5 study_config/annotation/D15_endocrine_excluded_cells.txt
 """
 import base64
 import importlib.util

@@ -1,7 +1,7 @@
 # Step 7.1l: does the share of each cell label differ between ISL1 KO and control? (after 7.1h for each day)
 #
-# Request (user, 2026-11-22): per day (D22, D40), compare each label's proportion between genotypes with statistics,
-# using the 2 control and 2 KO samples as replicates. Tested within a day only (each day = one differentiation and
+# Per day, each label's proportion compared between genotypes, with the 2 control and 2 KO samples as replicates
+# (not paired across genotypes). Tested within a day only (each day = one differentiation and
 # one 10x OCM reaction, so the replicates are wells of the same differentiation, not separate differentiations).
 #   propeller (main; Phipson et al. 2022, as speckle::propeller, written out here with limma): per sample the
 #     proportion of its cells in each label, arcsine square-root transformed; limma lmFit ~ genotype, eBayes(robust =
@@ -12,7 +12,7 @@
 # Writes ${OUT_DIR}/day_analysis/composition_genotype/ (reruns overwrite):
 #   proportions.csv   day, label, sample, genotype, cells, total, proportion
 #   tests.csv         day, label, mean proportion control / KO, log2 ratio, propeller t / p / FDR, GLM log2 OR / p / FDR
-# D15_endocrine (user, 2026-11-22): the 7.1d D15 endocrine subset (5,994 cells) with its r0.6 names
+# D15_endocrine: the 7.1d D15 endocrine subset (5,994 cells) with its r0.6 names
 #   (day_analysis/D15/subcluster_endocrine/subclusters.csv + study_config/annotation/D15_endocrine_r0.6.tsv); proportions
 #   are of the subset's cells per sample, not of all D15 cells.
 # Usage: Rscript 7.1l_composition_test.R D15 D22 D40 D15_endocrine

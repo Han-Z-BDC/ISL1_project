@@ -1,6 +1,6 @@
 """Step 7.1h: per-cell labels for one day from its annotation rules (after 7.1b and any 7.1g splits).
 
-Rules: study_config/annotation/{day}_annotation.tsv (user decisions), columns rule, source, cluster, label.
+Rules: study_config/annotation/{day}_annotation.tsv, columns rule, source, cluster, label.
   rule "base":     source "r<res>" = a 7.1b resolution; every cell gets the label of its cluster there.
   rule "override": source "r<res>_c<cluster>_s<sub_res>" = a 7.1g split; cells of the listed subclusters take this
                    label instead of their earlier label (overrides are applied in file order; an override may list
@@ -71,7 +71,7 @@ def main():
 
     um = pd.read_csv(DAY_DIR / "sct" / "sct_umaps.csv.gz", index_col=0).reindex(cl.index)
     u = um[["SCT_B_UMAP1", "SCT_B_UMAP2"]].to_numpy()
-    # One colour per label name, shared by all days (user, 2026-11-19): study_config/annotation/label_colours.tsv
+    # One colour per label name, shared by all days: study_config/annotation/label_colours.tsv
     cols = pd.read_csv(REPO_DIR / "study_config" / "annotation" / "label_colours.tsv", sep="\t", dtype=str)
     pal = dict(zip(cols.label, cols.colour))
     assert set(order) <= set(pal), f"labels without a colour in label_colours.tsv: {sorted(set(order) - set(pal))}"

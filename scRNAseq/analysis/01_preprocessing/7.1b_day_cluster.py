@@ -1,10 +1,9 @@
 """Step 7.1b: cluster one day (after 7.1_day_merged), Leiden resolution sweep.
 
-Decisions (user): cluster day by day, starting with D15, on the per-day merge from 7.1 (no batch correction;
-damaged cells removed) (2026-11-17). The graph is built from SCT B (2026-11-18): SCTransform v2 on the merged
-day, S-G2M regressed, 3,000 variable features without MT- genes (7.1c, sct/SCT_B_pca.csv.gz); 30 PCs,
-15 neighbours, seed 1234. The UMAP is 7.1c's SCT B UMAP (sct/sct_umaps.csv.gz), made from the same graph.
-Leiden: igraph, n_iterations 2, undirected, seed 1234, at RESOLUTIONS (6.1 / earlier 7.1 convention).
+Each day on its own, on the per-day merge from 7.1 (no batch correction; damaged cells removed). The graph is built
+from SCT B: SCTransform v2 on the merged day, S-G2M regressed, 3,000 variable features without MT- genes (7.1c,
+sct/SCT_B_pca.csv.gz); 30 PCs, 15 neighbours, seed 1234. The UMAP is 7.1c's SCT B UMAP (sct/sct_umaps.csv.gz),
+made from the same graph. Leiden: igraph, n_iterations 2, undirected, seed 1234, at RESOLUTIONS.
 Markers: Wilcoxon on the unregressed log1p data (X), each cluster vs the rest.
 
 Writes ${OUT_DIR}/day_analysis/{day}/clustering/ (reruns overwrite):
@@ -17,7 +16,7 @@ Writes ${OUT_DIR}/day_analysis/{day}/clustering/ (reruns overwrite):
   composition_r*.png         % of each sample's cells per cluster
   dotplot_genes_r*.png       fixed gene list by cluster;  dotplot_markers_r*.png  top 3 markers per cluster
   feature_genes.png          UMAP feature plots of the fixed gene list (log1p, capped at the 99th percentile of
-                             expressing cells);  feature_markers_r*.png  top 2 markers of each cluster (user, 2026-11-18)
+                             expressing cells);  feature_markers_r*.png  top 2 markers of each cluster
   {day}_clusters.html
 and adds leiden_r* to obs, obsm X_pca_SCT_B / X_umap_SCT_B and the SCT_B graph to {day}_merged.h5ad
 (overwritten in place; X_pca / X_umap from the 7.1 log1p route are kept).

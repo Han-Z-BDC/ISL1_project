@@ -1,9 +1,9 @@
 """Step 7.1g: split one 7.1b cluster on the day's SCT B graph (Leiden restricted to that cluster's cells).
 
-Purpose (user, 2026-11-18): D22 r1.0 cluster 1 has two arms on the UMAP, an SST / HHEX delta-like arm and a
-GHRL / ARX / NEUROG3 stem; split it without a gene threshold. The day's graph and UMAP are not refitted: Leiden
-(igraph, 2 iterations, seed 1234, as in 7.1b) runs on the stored SCT_B graph restricted to the cluster's cells,
-at SUB_RES resolutions. Gene values are the unregressed log1p data (X).
+Splits a cluster without a gene threshold (used for the splits named in study_config/annotation/{day}_annotation.tsv,
+e.g. D22 r1.0 cluster 1: SST / HHEX delta-like arm and GHRL / ARX / NEUROG3 stem). The day's graph and UMAP are not
+refitted: Leiden (igraph, 2 iterations, seed 1234, as in 7.1b) runs on the stored SCT_B graph restricted to the
+cluster's cells, at SUB_RES resolutions. Gene values are the unregressed log1p data (X).
 
 Writes ${OUT_DIR}/day_analysis/{day}/clustering/split_r{res}_c{cluster}/ (reruns overwrite):
   subclusters.csv         barcode -> subcluster at each sub-resolution (cells of the cluster only)

@@ -16,7 +16,7 @@
 #   <sample>_raw_feature_bc_matrix.h5                                   Cell Ranger raw matrix, all barcodes
 #   {D15,D22,D40}_cell_labels.csv                                       cells passing QC per day with sample, genotype,
 #                                                                       cluster and final label (step 7.1h labels.csv)
-# Raw FASTQs are deposited as delivered (names in the GEO sheet). After step 7.1h.
+# After step 7.1h.
 # Run from scRNAseq/: sbatch analysis/02_geo/02_geo_processed.sb
 
 set -euo pipefail
