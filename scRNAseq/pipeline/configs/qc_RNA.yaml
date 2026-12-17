@@ -67,8 +67,7 @@ min_nuclear_fraction: 0.10
 # there's no lower bound -- same one-sidedness as step 1's MAD filter.
 #
 # Replaced a single fixed mt_pct_max (previously 3.0 for every sample)
-# after checking real per-cell pct_counts_mt distributions on this project
-# (scripts/_check_mt_distributions.py): several samples' MEDIAN %MT was
+# after checking real per-cell pct_counts_mt distributions: several samples' MEDIAN %MT was
 # already at or above 3.0% (e.g. HZ015_D0_rep1: median 8.15%; several
 # HZ021/HZ019 samples: median 2.9-3.3%) -- meaning a fixed 3.0% cutoff was
 # slicing through the BULK of those samples' distributions, not a

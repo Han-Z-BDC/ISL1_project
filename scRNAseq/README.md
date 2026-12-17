@@ -28,7 +28,7 @@ Sample names and order: `study_config/samples.tsv`, `study_config/rename_manifes
   sample names; FASTQ folder and reference filled in from `config.sh`); `HZ_Diff34_D40_scRNA_combined` = the D40
   library over both of its sequencing runs.
 - Reference `refdata-cellranger-arc-GRCh38-2020-A-2.0.0`; Cell Ranger 9.0.1 (OCM needs >= 9.0).
-- `pipeline/`: the lab `single-cell-pipeline`, vendored (steps 1.0-1.3 are used).
+- `pipeline/`: the per-sample RNA QC steps 1.0-1.3 of the lab `single-cell-pipeline` (its other steps are not used and not included).
 - `study_config/annotation/`: cluster annotation rules (`{D15,D22,D40}_annotation.tsv`, `D15_endocrine_r0.6.tsv`,
   `D15_endocrine_excluded_cells.txt`), the D15 + D22 integration subset, label colours. Third-party gene lists (human
   TFs, EpiFactors, AnimalTFDB 4 cofactors): `bash study_config/annotation/download_lists.sh` (AnimalTFDB by hand, see

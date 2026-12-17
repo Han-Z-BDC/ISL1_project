@@ -11,8 +11,7 @@ Design (agreed lab default -- see configs/qc_RNA.yaml for the full rationale):
     MAD-based adaptive threshold now -- median(pct_counts_mt) + n_mads *
     MAD(pct_counts_mt), clamped to [mt_pct_floor, mt_pct_cap] -- not a
     single fixed percentage for every sample. Replaced a fixed 3.0% after
-    checking real per-cell distributions (see
-    scripts/_check_mt_distributions.py): several samples' MEDIAN MT% was
+    checking real per-cell distributions: several samples' MEDIAN MT% was
     already at or above 3% (e.g. HZ015_D0_rep1's median was 8.15%) --
     meaning the fixed cutoff was slicing through the bulk of the
     distribution, not a dying-cell tail -- while other samples (e.g.
